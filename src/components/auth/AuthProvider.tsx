@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -65,6 +66,7 @@ export function AuthProvider({children}: {children: ReactNode}) {
   const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const isLoggingOutRef = useRef(false);
 
   const refreshSession = useCallback(async (): Promise<AuthUser | null> => {
     try {
@@ -105,7 +107,10 @@ export function AuthProvider({children}: {children: ReactNode}) {
     }
 
     const channel = new BroadcastChannel(AUTH_BROADCAST_CHANNEL);
-    channel.onmessage = () => {
+    channel.onmessage = (event: MessageEvent<{type?: 'login' | 'logout'}>) => {
+      if (event.data?.type === 'logout') {
+        isLoggingOutRef.current = true;
+      }
       void refreshSession();
     };
 
@@ -145,6 +150,7 @@ export function AuthProvider({children}: {children: ReactNode}) {
           };
         }
 
+        isLoggingOutRef.current = false;
         setUser(data.user);
         setIsLoading(false);
         broadcastAuthChange('login');
@@ -154,7 +160,6 @@ export function AuthProvider({children}: {children: ReactNode}) {
           DEFAULT_AUTHENTICATED_ROUTE,
         );
         router.replace(destination);
-        router.refresh();
         return {ok: true};
       } catch {
         return {
@@ -167,6 +172,7 @@ export function AuthProvider({children}: {children: ReactNode}) {
   );
 
   const logout = useCallback(async (): Promise<void> => {
+    isLoggingOutRef.current = true;
     try {
       await fetch('/api/auth/logout', {
         method: 'POST',
@@ -182,7 +188,6 @@ export function AuthProvider({children}: {children: ReactNode}) {
       setIsLoading(false);
       broadcastAuthChange('logout');
       router.replace(LOGIN_ROUTE);
-      router.refresh();
     }
   }, [router]);
 
@@ -200,7 +205,7 @@ export function AuthProvider({children}: {children: ReactNode}) {
 
   return (
     <AuthContext.Provider value={value}>
-      <AuthGuard>{children}</AuthGuard>
+      <AuthGuard isLoggingOutRef={isLoggingOutRef}>{children}</AuthGuard>
     </AuthContext.Provider>
   );
 }
@@ -209,7 +214,13 @@ export function AuthProvider({children}: {children: ReactNode}) {
  * Client-side AuthGuard complementing the server proxy:
  * immediately handles SPA transitions, browser back/forward cache, and multi-tab logout/login.
  */
-function AuthGuard({children}: {children: ReactNode}) {
+function AuthGuard({
+  children,
+  isLoggingOutRef,
+}: {
+  children: ReactNode;
+  isLoggingOutRef: {current: boolean};
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const auth = useContext(AuthContext);
@@ -221,7 +232,18 @@ function AuthGuard({children}: {children: ReactNode}) {
   const shouldBlockGuestOnly = !isLoading && isAuthenticated && isGuestOnlyRoute(pathname);
 
   useEffect(() => {
+    if (pathname === LOGIN_ROUTE) {
+      isLoggingOutRef.current = false;
+    }
+  }, [pathname, isLoggingOutRef]);
+
+  useEffect(() => {
     if (shouldBlockProtected) {
+      if (isLoggingOutRef.current) {
+        router.replace(LOGIN_ROUTE);
+        return;
+      }
+
       const nextParam = sanitizeRedirectPath(pathname, '');
       const target = nextParam
         ? `${LOGIN_ROUTE}?next=${encodeURIComponent(nextParam)}`
@@ -233,7 +255,7 @@ function AuthGuard({children}: {children: ReactNode}) {
     if (shouldBlockGuestOnly) {
       router.replace(DEFAULT_AUTHENTICATED_ROUTE);
     }
-  }, [shouldBlockProtected, shouldBlockGuestOnly, pathname, router]);
+  }, [shouldBlockProtected, shouldBlockGuestOnly, pathname, router, isLoggingOutRef]);
 
   if (shouldBlockProtected || shouldBlockGuestOnly) {
     return (
