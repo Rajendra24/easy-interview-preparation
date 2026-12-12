@@ -1,0 +1,6 @@
+{
+  "name": "Interview Preparation",
+  "description": "A clean, focused interview preparation web application with light and dark mode support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

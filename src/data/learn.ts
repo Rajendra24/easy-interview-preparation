@@ -1,0 +1,393 @@
+import {DASHBOARD_MOCK_DATA} from '@/data/dashboard';
+import {APP_SIDEBAR_NAV_ITEMS} from '@/data/navigation';
+import type {
+  CurriculumSectionItem,
+  LearnPageData,
+  LearnSubjectOption,
+  LearningJourneyStep,
+  LearningLevelOption,
+} from '@/types/learn';
+
+export const LEARN_SUBJECT_OPTIONS: LearnSubjectOption[] = [
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    shortCode: 'JS',
+    iconKey: 'js',
+    available: true,
+    primary: true,
+  },
+  {
+    id: 'react',
+    name: 'React',
+    shortCode: 'Re',
+    iconKey: 'react',
+    available: false,
+    primary: true,
+  },
+  {
+    id: 'angular',
+    name: 'Angular',
+    shortCode: 'A',
+    iconKey: 'angular',
+    available: false,
+    primary: true,
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    shortCode: 'JS',
+    iconKey: 'node',
+    available: false,
+    primary: true,
+  },
+  {
+    id: 'mongodb',
+    name: 'MongoDB',
+    shortCode: 'DB',
+    iconKey: 'mongo',
+    available: false,
+    primary: true,
+  },
+  {
+    id: 'sql',
+    name: 'SQL',
+    shortCode: 'SQL',
+    iconKey: 'sql',
+    available: false,
+    primary: true,
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    shortCode: 'TS',
+    iconKey: 'ts',
+    available: false,
+    primary: false,
+  },
+  {
+    id: 'html-css',
+    name: 'HTML & CSS',
+    shortCode: 'UI',
+    iconKey: 'html',
+    available: false,
+    primary: false,
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js',
+    shortCode: 'NX',
+    iconKey: 'next',
+    available: false,
+    primary: false,
+  },
+  {
+    id: 'dsa',
+    name: 'DSA Basics',
+    shortCode: '{}',
+    iconKey: 'dsa',
+    available: false,
+    primary: false,
+  },
+];
+
+export const LEARN_LEVEL_OPTIONS: LearningLevelOption[] = [
+  {
+    id: 'beginner',
+    label: 'Beginner',
+    subtitle: 'Start from scratch',
+    available: true,
+  },
+  {
+    id: 'intermediate',
+    label: 'Intermediate',
+    subtitle: 'Core patterns & deep dives',
+    available: false,
+    badgeText: 'Coming Soon',
+  },
+  {
+    id: 'advanced',
+    label: 'Advanced',
+    subtitle: 'Internals & system prep',
+    available: false,
+    badgeText: 'Coming Soon',
+  },
+];
+
+export const JS_BEGINNER_CURRICULUM_SECTIONS: CurriculumSectionItem[] = [
+  {
+    id: 'js-basics',
+    order: 1,
+    title: 'JavaScript Basics',
+    description: 'Introduction, setup, syntax and first program.',
+    hinglishDescription: 'Introduction, setup, basic syntax aur apna pehla JavaScript program.',
+    status: 'completed',
+    progressPercent: 100,
+    estimatedMinutes: 15,
+    suggestedPrompts: [
+      'How does JavaScript run in the browser?',
+      'What is console.log used for?',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'JavaScript browser me kaise chalta hai?',
+      'console.log ka use kya hai?',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'variables-data-types',
+    order: 2,
+    title: 'Variables & Data Types',
+    description: 'var, let, const, and JavaScript data types.',
+    hinglishDescription: 'var, let, const ka difference aur primitive vs reference data types.',
+    status: 'completed',
+    progressPercent: 100,
+    estimatedMinutes: 20,
+    suggestedPrompts: [
+      'var vs let vs const',
+      'Primitive vs Reference types',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'var, let aur const me kya farq hai?',
+      'null aur undefined ka difference',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'operators-conditions',
+    order: 3,
+    title: 'Operators & Conditions',
+    description: 'Arithmetic, comparison, logical operators, if-else.',
+    hinglishDescription: 'Arithmetic, comparison, logical operators aur if-else conditions.',
+    status: 'completed',
+    progressPercent: 100,
+    estimatedMinutes: 20,
+    suggestedPrompts: [
+      'Difference between == and ===',
+      'How short-circuiting works?',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      '== aur === me kya antar hai?',
+      'Ternary operator kab use karein?',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'functions-scope',
+    order: 4,
+    title: 'Functions & Scope',
+    description: 'Functions, parameters, return, scope and hoisting.',
+    hinglishDescription: 'Functions, parameters, return values, lexical scope aur hoisting.',
+    status: 'in-progress',
+    progressPercent: 30,
+    estimatedMinutes: 25,
+    suggestedPrompts: [
+      'What is hoisting?',
+      'var vs let vs const',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'Hoisting kya hoti hai?',
+      'Block scope vs Function scope',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'arrays-objects',
+    order: 5,
+    title: 'Arrays & Objects',
+    description: 'Array methods, objects, and real examples.',
+    hinglishDescription: 'map, filter, reduce array methods aur objects ke practical examples.',
+    status: 'in-progress',
+    progressPercent: 20,
+    estimatedMinutes: 25,
+    suggestedPrompts: [
+      'Difference between map and forEach',
+      'How to clone an object safely?',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'map aur forEach me kya farq hai?',
+      'Object destructuring kaise karein?',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'async-javascript',
+    order: 6,
+    title: 'Async JavaScript',
+    description: 'Callbacks, Promises, async/await and Error Handling.',
+    hinglishDescription: 'Callbacks, Promises, async/await aur asynchronous flow samjhein.',
+    status: 'not-started',
+    progressPercent: 0,
+    estimatedMinutes: 30,
+    suggestedPrompts: [
+      'How do Promises work?',
+      'async/await vs .then()',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'Promise aur async/await me difference',
+      'Callback hell kya hota hai?',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'dom-events',
+    order: 7,
+    title: 'DOM & Events',
+    description: 'DOM manipulation and event handling.',
+    hinglishDescription: 'DOM elements select karna, update karna aur event bubbling/delegation.',
+    status: 'not-started',
+    progressPercent: 0,
+    estimatedMinutes: 20,
+    suggestedPrompts: [
+      'What is event delegation?',
+      'querySelector vs getElementById',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'Event bubbling aur capturing kya hai?',
+      'Event delegation kab use karein?',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'es6-features',
+    order: 8,
+    title: 'ES6+ Features',
+    description: 'Arrow functions, template literals, destructuring etc.',
+    hinglishDescription: 'Arrow functions, template literals, spread/rest aur destructuring.',
+    status: 'not-started',
+    progressPercent: 0,
+    estimatedMinutes: 20,
+    suggestedPrompts: [
+      'Arrow vs regular functions',
+      'Rest vs Spread operator',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'Arrow function me this kaise kaam karta hai?',
+      'Spread aur Rest operator ka use',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'error-handling',
+    order: 9,
+    title: 'Error Handling',
+    description: 'Try-catch, custom errors and best practices.',
+    hinglishDescription: 'try-catch-finally blocks, custom Error classes aur clean handling.',
+    status: 'not-started',
+    progressPercent: 0,
+    estimatedMinutes: 15,
+    suggestedPrompts: [
+      'When does finally run?',
+      'How to throw custom errors?',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'try-catch-finally kaise kaam karta hai?',
+      'Custom error kab throw karein?',
+      'Example ke sath samjhao',
+    ],
+  },
+  {
+    id: 'revision-practice',
+    order: 10,
+    title: 'Revision & Practice',
+    description: 'Key concepts, summary and full section test.',
+    hinglishDescription: 'Saare key concepts ka quick revision aur full JavaScript Beginner test.',
+    status: 'not-started',
+    progressPercent: 0,
+    estimatedMinutes: 30,
+    suggestedPrompts: [
+      'Top JavaScript beginner interview questions',
+      'Quick recap of scope & closures',
+      'Explain with example',
+    ],
+    hinglishPrompts: [
+      'Most asked JS beginner interview sawal',
+      'Quick revision checklist batao',
+      'Example ke sath samjhao',
+    ],
+  },
+];
+
+export const LEARNING_JOURNEY_STEPS: LearningJourneyStep[] = [
+  {
+    id: 'step-learn',
+    title: 'Learn',
+    description: 'Read, understand and build concepts.',
+    hinglishDescription: 'Concepts padhein, samjhein aur strong base banayein.',
+    icon: 'learn',
+    tone: 'brand',
+  },
+  {
+    id: 'step-ask-ai',
+    title: 'Ask AI',
+    description: 'Clear your doubts instantly.',
+    hinglishDescription: 'Har section ke doubts turant clear karein.',
+    icon: 'ask-ai',
+    tone: 'info',
+  },
+  {
+    id: 'step-practice',
+    title: 'Practice Test',
+    description: 'Test your understanding.',
+    hinglishDescription: 'Topic-wise questions se apni samajh test karein.',
+    icon: 'practice',
+    tone: 'accent',
+  },
+  {
+    id: 'step-review',
+    title: 'Review Weak Areas',
+    description: 'Go back, revise and strengthen.',
+    hinglishDescription: 'Weak topics ko wapas revise karke strong banayein.',
+    icon: 'review',
+    tone: 'secondary',
+  },
+];
+
+const completedCount = JS_BEGINNER_CURRICULUM_SECTIONS.filter(
+  (section) => section.status === 'completed',
+).length;
+
+const overallProgress = Math.round(
+  JS_BEGINNER_CURRICULUM_SECTIONS.reduce(
+    (sum, section) => sum + section.progressPercent,
+    0,
+  ) / JS_BEGINNER_CURRICULUM_SECTIONS.length,
+);
+
+export const LEARN_MOCK_DATA: LearnPageData = {
+  user: {
+    name: DASHBOARD_MOCK_DATA.user.name,
+    email: DASHBOARD_MOCK_DATA.user.email,
+    initial: DASHBOARD_MOCK_DATA.user.initial,
+    roleLabel: DASHBOARD_MOCK_DATA.user.roleLabel,
+    preferredLanguage: DASHBOARD_MOCK_DATA.user.preferredLanguage,
+  },
+  navigation: APP_SIDEBAR_NAV_ITEMS,
+  notifications: DASHBOARD_MOCK_DATA.notifications,
+  subjects: LEARN_SUBJECT_OPTIONS,
+  subject: {
+    subjectCode: 'JS',
+    subjectName: 'JavaScript',
+    trackBadge: 'Beginner Track',
+    description:
+      'Complete JavaScript from basics to interview level with concepts, examples, and practice.',
+    hinglishDescription:
+      'Basics se interview level tak complete JavaScript seekhein — simple concepts, examples aur practice ke sath.',
+    totalSections: JS_BEGINNER_CURRICULUM_SECTIONS.length,
+    completedSections: completedCount,
+    overallProgressPercent: overallProgress,
+  },
+  levels: LEARN_LEVEL_OPTIONS,
+  sections: JS_BEGINNER_CURRICULUM_SECTIONS,
+  journeySteps: LEARNING_JOURNEY_STEPS,
+  defaultSelectedSectionId: 'functions-scope',
+};

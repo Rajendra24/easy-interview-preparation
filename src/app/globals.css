@@ -1,0 +1,477 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * Easy Interview Preparation — UI/UX Design System v1.1
+ * Option 2: Blue, Teal & Orange | Light + Dark Mode
+ * Single source of truth: docs/theme-styling/README.md & theme-styling.pdf
+ * ============================================================================ */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff6ff;
+
+  /* Tinted Semantic Surfaces */
+  --bg-brand-soft: #eff6ff;
+  --bg-secondary-soft: #f0fdfa;
+  --bg-accent-soft: #fff7ed;
+  --bg-warning-soft: #fffbeb;
+  --bg-code: #0f172a;
+  --text-code: #f1f5f9;
+  --text-code-muted: #94a3b8;
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Borders */
+  --border-default: #e2e8f0;
+
+  /* Brand & Actions */
+  --action-primary: #2563eb;
+  --action-primary-hover: #1d4ed8;
+  --action-primary-foreground: #ffffff;
+  --action-accent: #f97316;
+  --action-accent-hover: #ea580c;
+  --action-accent-foreground: #ffffff;
+  --action-accent-text: #c2410c;
+  --progress-fill: #14b8a6;
+  --progress-text: #0f766e;
+  --focus-ring: #2563eb;
+
+  /* Semantic Status */
+  --status-success: #22c55e;
+  --status-success-bg: #f0fdf4;
+  --status-success-text: #15803d;
+  --status-error: #ef4444;
+  --status-error-bg: #fef2f2;
+  --status-error-text: #b91c1c;
+  --status-warning: #f59e0b;
+  --status-warning-bg: #fffbeb;
+  --status-warning-text: #b45309;
+  --status-info: #3b82f6;
+  --status-info-bg: #eff6ff;
+  --status-info-text: #1d4ed8;
+
+  /* Hero, Banner & Dashboard Gradients (Option 2 Blue -> Teal / Warm Streak) */
+  --auth-hero-gradient: linear-gradient(155deg, #1d4ed8 0%, #2563eb 48%, #0d9488 100%);
+  --dashboard-welcome-bg: linear-gradient(115deg, #eff6ff 0%, #ffffff 55%, #dbeafe 100%);
+  --dashboard-streak-bg: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
+  --cta-banner-bg: #2563eb;
+  --auth-hero-foreground: #ffffff;
+  --auth-hero-muted: rgba(255, 255, 255, 0.88);
+  --auth-hero-card-bg: rgba(255, 255, 255, 0.94);
+
+  /* Elevation (Light: subtle shadows) */
+  --elevation-header: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --elevation-card: 0 10px 30px -12px rgba(15, 23, 42, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+
+  /* Layout Containers (Section 13.1 & 13.5) */
+  --container-page: 1200px;
+  --container-reading: 800px;
+  --container-auth: 420px;
+  --container-modal: 560px;
+  --container-settings: 640px;
+}
+
+.dark {
+  /* Surfaces */
+  --bg-canvas: #0b1220;
+  --bg-surface: #142238;
+  --bg-subtle: #1c304c;
+
+  /* Tinted Semantic Surfaces */
+  --bg-brand-soft: rgba(96, 165, 250, 0.14);
+  --bg-secondary-soft: rgba(45, 212, 191, 0.14);
+  --bg-accent-soft: rgba(249, 115, 22, 0.14);
+  --bg-warning-soft: rgba(251, 191, 36, 0.14);
+  --bg-code: #070d18;
+  --text-code: #f1f5f9;
+  --text-code-muted: #94a3b8;
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Borders */
+  --border-default: #334155;
+
+  /* Brand & Actions */
+  --action-primary: #60a5fa;
+  --action-primary-hover: #3b82f6;
+  --action-primary-foreground: #0b1220;
+  --action-accent: #f97316;
+  --action-accent-hover: #fb923c;
+  --action-accent-foreground: #ffffff;
+  --action-accent-text: #fb923c;
+  --progress-fill: #2dd4bf;
+  --progress-text: #2dd4bf;
+  --focus-ring: #60a5fa;
+
+  /* Semantic Status */
+  --status-success: #22c55e;
+  --status-success-bg: rgba(34, 197, 94, 0.12);
+  --status-success-text: #4ade80;
+  --status-error: #f87171;
+  --status-error-bg: rgba(248, 113, 113, 0.12);
+  --status-error-text: #fca5a5;
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(251, 191, 36, 0.12);
+  --status-warning-text: #fbbf24;
+  --status-info: #38bdf8;
+  --status-info-bg: rgba(56, 189, 248, 0.12);
+  --status-info-text: #7dd3fc;
+
+  /* Hero, Banner & Dashboard Gradients (Dark surface depth) */
+  --auth-hero-gradient: linear-gradient(155deg, #10203b 0%, #173561 52%, #114b4a 100%);
+  --dashboard-welcome-bg: linear-gradient(115deg, #142238 0%, #1c304c 62%, #134e4a 100%);
+  --dashboard-streak-bg: linear-gradient(135deg, #142238 0%, #242124 100%);
+  --cta-banner-bg: #173561;
+  --auth-hero-foreground: #f1f5f9;
+  --auth-hero-muted: rgba(241, 245, 249, 0.84);
+  --auth-hero-card-bg: rgba(20, 34, 56, 0.92);
+
+  /* Elevation (Dark: borders + surface contrast) */
+  --elevation-header: none;
+  --elevation-card: none;
+}
+
+@theme inline {
+  /* Semantic Colors */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+
+  --color-brand-soft: var(--bg-brand-soft);
+  --color-secondary-soft: var(--bg-secondary-soft);
+  --color-accent-soft: var(--bg-accent-soft);
+  --color-warning-soft: var(--bg-warning-soft);
+  --color-code-bg: var(--bg-code);
+  --color-code-ink: var(--text-code);
+  --color-code-muted: var(--text-code-muted);
+  --color-cta-banner: var(--cta-banner-bg);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-border: var(--border-default);
+
+  --color-brand: var(--action-primary);
+  --color-brand-hover: var(--action-primary-hover);
+  --color-brand-foreground: var(--action-primary-foreground);
+  --color-brand-secondary: var(--progress-fill);
+  --color-brand-secondary-text: var(--progress-text);
+  --color-brand-accent: var(--action-accent);
+  --color-brand-accent-hover: var(--action-accent-hover);
+  --color-brand-accent-foreground: var(--action-accent-foreground);
+  --color-brand-accent-text: var(--action-accent-text);
+  --color-focus: var(--focus-ring);
+
+  --color-success: var(--status-success);
+  --color-success-bg: var(--status-success-bg);
+  --color-success-text: var(--status-success-text);
+  --color-error: var(--status-error);
+  --color-error-bg: var(--status-error-bg);
+  --color-error-text: var(--status-error-text);
+  --color-warning: var(--status-warning);
+  --color-warning-bg: var(--status-warning-bg);
+  --color-warning-text: var(--status-warning-text);
+  --color-info: var(--status-info);
+  --color-info-bg: var(--status-info-bg);
+  --color-info-text: var(--status-info-text);
+
+  --color-hero-ink: var(--auth-hero-foreground);
+  --color-hero-muted: var(--auth-hero-muted);
+
+  /* Fonts (Section 3) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Border Radii (Section 5 & 13.4) */
+  --radius-card: 16px;
+  --radius-card-compact: 12px;
+  --radius-hero: 20px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* Layout Containers (Section 13.1 & 13.5) */
+  --container-page: 1200px;
+  --container-reading: 800px;
+  --container-auth: 420px;
+  --container-modal: 560px;
+  --container-settings: 640px;
+
+  /* Sizing & Spacing Tokens (Section 5 & 13) */
+  --spacing-header-mobile: 60px;
+  --spacing-header-tablet: 64px;
+  --spacing-header-desktop: 72px;
+  --spacing-topbar-mobile: 56px;
+  --spacing-topbar-tablet: 60px;
+  --spacing-topbar-desktop: 64px;
+  --spacing-sidebar-expanded: 240px;
+  --spacing-sidebar-collapsed: 76px;
+  --spacing-control: 44px;
+  --spacing-cta: 48px;
+  --spacing-btn-x: 20px;
+  --spacing-card-mobile: 16px;
+  --spacing-card-tablet: 20px;
+  --spacing-card-desktop: 24px;
+  --spacing-field-gap: 20px;
+  --spacing-label-gap: 8px;
+  --spacing-hint-gap: 6px;
+  --spacing-section-gap: 32px;
+  --spacing-section-mobile: 48px;
+  --spacing-section-tablet: 64px;
+  --spacing-section-desktop: 80px;
+  --spacing-hero-mobile: 56px;
+  --spacing-hero-tablet: 72px;
+  --spacing-hero-desktop: 96px;
+  --spacing-hero-gap: 56px;
+  --spacing-hero-min: 560px;
+  --spacing-icon-sm: 18px;
+  --spacing-icon-md: 20px;
+
+  /* Shadows */
+  --shadow-header: var(--elevation-header);
+  --shadow-card: var(--elevation-card);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Responsive Page Container (Section 13.1) */
+  .app-container {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .app-container {
+      padding-inline: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-container {
+      padding-inline: 32px;
+    }
+  }
+
+  /* Main Content Top/Bottom Padding (Section 13.1) */
+  .app-main-padding {
+    padding-top: 20px;
+    padding-bottom: 32px;
+  }
+
+  @media (min-width: 640px) {
+    .app-main-padding {
+      padding-top: 24px;
+      padding-bottom: 40px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-main-padding {
+      padding-top: 32px;
+      padding-bottom: 48px;
+    }
+  }
+
+  /* Landing Section Rhythm (Section 13.3) */
+  .landing-section {
+    padding-block: var(--spacing-section-mobile);
+  }
+
+  @media (min-width: 640px) {
+    .landing-section {
+      padding-block: var(--spacing-section-tablet);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .landing-section {
+      padding-block: var(--spacing-section-desktop);
+    }
+  }
+
+  .landing-hero-section {
+    padding-block: var(--spacing-hero-mobile);
+  }
+
+  @media (min-width: 640px) {
+    .landing-hero-section {
+      padding-block: var(--spacing-hero-tablet);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .landing-hero-section {
+      padding-block: var(--spacing-hero-desktop);
+    }
+  }
+
+  /* Showcase & Dashboard Semantic Surfaces */
+  .auth-hero-surface {
+    background-image: var(--auth-hero-gradient);
+    color: var(--auth-hero-foreground);
+  }
+
+  .auth-hero-feature-bar {
+    background-color: var(--auth-hero-card-bg);
+    backdrop-filter: blur(8px);
+  }
+
+  .dashboard-welcome-surface {
+    background-image: var(--dashboard-welcome-bg);
+  }
+
+  .dashboard-streak-surface {
+    background-image: var(--dashboard-streak-bg);
+  }
+
+  /* Typography Scale (Section 3 + Hero Display) */
+  .type-display {
+    font-size: 34px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 640px) {
+    .type-display {
+      font-size: 42px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-display {
+      font-size: 48px;
+    }
+  }
+
+  .type-h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 1024px) {
+    .type-h1 {
+      font-size: 32px;
+    }
+  }
+
+  .type-h2 {
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  @media (min-width: 1024px) {
+    .type-h2 {
+      font-size: 24px;
+    }
+  }
+
+  .type-h3 {
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  @media (min-width: 1024px) {
+    .type-h3 {
+      font-size: 20px;
+    }
+  }
+
+  .type-h4 {
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  @media (min-width: 1024px) {
+    .type-h4 {
+      font-size: 18px;
+    }
+  }
+
+  .type-body {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .type-small {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .type-caption {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .type-code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  @media (min-width: 1024px) {
+    .type-code {
+      font-size: 14px;
+    }
+  }
+}
