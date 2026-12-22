@@ -213,7 +213,7 @@ export function SelectDropdown<T extends string = string>({
           role="listbox"
           aria-label={ariaLabel}
           className={[
-            'absolute top-full z-30 mt-1.5 min-w-full rounded-control border border-border bg-surface p-1.5 shadow-card',
+            'absolute top-full z-30 mt-1.5 max-h-60 min-w-full overflow-y-auto rounded-control border border-border bg-surface p-1.5 shadow-card',
             align === 'right' ? 'right-0' : 'left-0',
           ].join(' ')}
         >
