@@ -1,6 +1,7 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {WeakAreaPracticeWorkspace} from '@/components/revision/weak-areas/WeakAreaPracticeWorkspace';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 
 export const metadata: Metadata = {
   title: 'Weak Area Practice | Quick Revision | Easy Interview Preparation',
@@ -8,7 +9,16 @@ export const metadata: Metadata = {
     'Focus on weak JavaScript Beginner topics with targeted practice questions, explanations, and a step-by-step improvement plan.',
 };
 
-export default function WeakAreaPracticePage() {
+interface WeakAreaPracticePageProps {
+  searchParams: Promise<{path?: string; subject?: string}>;
+}
+
+export default async function WeakAreaPracticePage({
+  searchParams,
+}: WeakAreaPracticePageProps) {
+  const isMockData = IS_MOCK_DATA;
+  const resolved = await searchParams;
+
   return (
     <Suspense
       fallback={
@@ -19,7 +29,11 @@ export default function WeakAreaPracticePage() {
         </div>
       }
     >
-      <WeakAreaPracticeWorkspace />
+      <WeakAreaPracticeWorkspace
+        isMockData={isMockData}
+        initialPathId={resolved.path}
+        initialSubjectId={resolved.subject}
+      />
     </Suspense>
   );
 }

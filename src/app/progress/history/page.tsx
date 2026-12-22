@@ -1,5 +1,7 @@
 import type {Metadata} from 'next';
 import {ProgressHistoryWorkspace} from '@/components/progress/history/ProgressHistoryWorkspace';
+import {IS_MOCK_DATA} from '@/config/dataSource';
+import {getTestHistoryRecords} from '@/services/progressService';
 
 export const metadata: Metadata = {
   title: 'Test History & Performance | Progress | Easy Interview Preparation',
@@ -8,5 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProgressHistoryPage() {
-  return <ProgressHistoryWorkspace />;
+  const isMockData = IS_MOCK_DATA;
+  const records = getTestHistoryRecords(isMockData);
+  return <ProgressHistoryWorkspace records={records} />;
 }

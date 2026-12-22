@@ -34,7 +34,7 @@ export function SettingsOverviewBanner() {
         <div className="min-w-0 flex-1">
           <h2 className="type-h3 text-ink">Manage Your Preferences</h2>
           <p className="mt-1.5 max-w-2xl type-small text-ink-secondary">
-            Customize the app, set your learning options, notifications,
+            Customize the app, set your learning paths, notifications,
             privacy, and account settings.
           </p>
         </div>

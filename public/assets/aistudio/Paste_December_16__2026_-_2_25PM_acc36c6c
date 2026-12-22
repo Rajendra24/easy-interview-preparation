@@ -1,0 +1,1316 @@
+# Task: Implement Admin Practice Questions List UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are building the **Easy Interview Preparation** application using Next.js and TypeScript.
+
+The learner-facing application and Admin Panel exist within the same project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 15 — Practice Questions List**.
+
+**Page Name:** Practice Questions List  
+**Image Reference:** `admin-practice-list`  
+**Route:** `/admin/questions`
+
+### Reference Materials
+
+1. Attached `admin-practice-list` UI image — Primary visual design reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available in the project.
+3. Existing Admin Dashboard, Subjects List and Lessons List — Reuse layout, filters, tables, cards, pagination and design patterns.
+4. Existing Admin design system — Typography, spacing, colors, light/dark themes and responsive behavior.
+
+**Goal:** Build a professional, responsive, functional UI-first Practice Questions management page using mock data.
+
+Do not implement backend functionality at this stage.
+
+---
+
+## 2. Existing Pages — Strict Protection
+
+The following 14 Admin pages have already been completed:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+
+### Mandatory Rules
+
+- Do not rebuild the application.
+- Do not redesign completed pages.
+- Do not modify learner-facing pages.
+- Do not modify authentication or authorization.
+- Do not change existing global styles or theme configuration.
+- Do not introduce unnecessary dependencies.
+- Do not create backend APIs or database tables.
+- Do not alter existing mock datasets in a way that breaks completed pages.
+- Reuse the existing Admin Sidebar, Header, cards, controls, table and pagination components.
+- Keep changes isolated to the Practice Questions module.
+- Modify shared navigation only when strictly necessary.
+
+---
+
+## 3. Content Hierarchy and Data Architecture
+
+The application follows this hierarchy:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic**
+
+Practice Questions belong to a valid learning context.
+
+### Example
+
+Category: College Student  
+Subcategory: B.Tech  
+Learning Path: B.Tech CSE  
+Subject: Data Structures  
+Section: Arrays  
+Topic: Introduction
+
+### Important Architecture Rules
+
+1. Each Subcategory belongs to one Category.
+2. Each Learning Path belongs to one Subcategory.
+3. Subjects are reusable master records.
+4. Subjects can be mapped to multiple Learning Paths.
+5. Use existing Learning Path–Subject mappings.
+6. Sections and Topics must belong to valid learning contexts.
+7. Questions may be associated with a specific Topic and/or applicable learning context according to the existing project data model.
+8. Difficulty is a Question-level property, not a Category, Learning Path or Subject master property.
+
+Do not duplicate Subjects or create invalid hierarchy combinations.
+
+---
+
+## 4. Page Layout
+
+Create the page using the existing Admin layout.
+
+### Sidebar
+
+Keep the existing navigation:
+
+- Dashboard
+- Categories
+- Learning Paths
+- Subjects
+- Lessons
+- Practice Questions
+- Interview Questions
+- Import Content
+- Review & Publish
+- Settings
+
+Highlight **Practice Questions** as the active item.
+
+Preserve the existing Admin profile section at the bottom.
+
+### Top Header
+
+Reuse the existing header with:
+
+- Breadcrumb
+- Theme toggle
+- Notification icon
+- Admin avatar
+
+### Breadcrumb
+
+`Practice Questions`
+
+### Page Heading
+
+**Practice Questions**
+
+### Subtitle
+
+`Manage and organize practice questions across learning paths and subjects.`
+
+### Primary Action
+
+Top-right button:
+
+**+ Add Question**
+
+Navigate to:
+
+`/admin/questions/new`
+
+Do not build the Add Question page in this task.
+
+---
+
+## 5. Summary Statistics Cards
+
+Display five horizontal summary cards, matching the screenshot.
+
+### Card 1 — Total Questions
+
+- Icon: Question mark
+- Label: Total Questions
+- Value: 1,248
+- Subtitle: All practice questions
+- Accent: Blue
+
+### Card 2 — Published
+
+- Icon: Check circle
+- Label: Published
+- Value: 920
+- Subtitle: 73.7% of total
+- Accent: Green
+
+### Card 3 — Draft
+
+- Icon: Document
+- Label: Draft
+- Value: 186
+- Subtitle: 14.9% of total
+- Accent: Orange
+
+### Card 4 — In Review
+
+- Icon: Eye
+- Label: In Review
+- Value: 102
+- Subtitle: 8.2% of total
+- Accent: Purple
+
+### Card 5 — Archived
+
+- Icon: Archive
+- Label: Archived
+- Value: 40
+- Subtitle: 3.2% of total
+- Accent: Neutral gray
+
+### Data Consistency
+
+920 + 186 + 102 + 40 = 1,248.
+
+All displayed counts and percentages must be calculated from the same consistent mock data source or mock aggregate dataset.
+
+If the actual local sample dataset contains only a few records, clearly distinguish demo aggregate totals from the loaded sample records. Do not show a pagination total of 1,248 unless that many mock records are available or a consistent mock paginated dataset is provided.
+
+### Responsive Behavior
+
+Desktop: Five cards in one row.
+
+Tablet: Cards wrap into two or three columns.
+
+Mobile: One or two columns depending on available width.
+
+---
+
+## 6. Search Bar
+
+Display a wide search input below the statistics cards.
+
+### Placeholder
+
+`Search questions (e.g. "JavaScript", "React", "Arrays")...`
+
+### Requirements
+
+- Search icon on the left.
+- Search questions by question text.
+- Search by Subject name.
+- Search by relevant Topic or keyword if available.
+- Case-insensitive matching.
+- Trim leading and trailing whitespace.
+- Update results when the query changes.
+- Show a clear action when text is entered.
+- Reset pagination to page 1 after search changes.
+- Search must work together with active filters.
+- Display an empty state if nothing matches.
+
+Use client-side mock-data filtering.
+
+---
+
+## 7. List View and Grid View Toggle
+
+Position the view toggle beside the search input.
+
+Options:
+
+1. List View
+2. Grid View
+
+### Default
+
+List View.
+
+### Requirements
+
+- Selected view highlighted blue.
+- Switching views must work.
+- Both views must use the same filtered dataset.
+- Preserve search and filters when switching.
+- Preserve selected sorting where applicable.
+- Avoid resetting the entire page unnecessarily.
+- Keep the design consistent with existing Subjects and Lessons modules.
+
+### List View
+
+Display a professional data table.
+
+### Grid View
+
+Display question cards with:
+
+- Question preview
+- Question Type
+- Difficulty
+- Subject
+- Status
+- Last Updated
+- Edit action
+- More actions
+
+Grid View must be responsive.
+
+---
+
+## 8. Filters Section
+
+Below the search bar, display six filters:
+
+1. Category
+2. Learning Path
+3. Subject
+4. Question Type
+5. Difficulty
+6. Status
+
+Add a **Clear Filters** button.
+
+Follow the attached screenshot for spacing and visual styling.
+
+### Filter 1 — Category
+
+Label: Category
+
+Default: `All Categories`
+
+Populate from the existing Category dataset.
+
+### Filter 2 — Learning Path
+
+Label: Learning Path
+
+Default: `All Learning Paths`
+
+Populate based on the selected Category.
+
+Learning Path filtering must account for its Subcategory relationship.
+
+### Filter 3 — Subject
+
+Label: Subject
+
+Default: `All Subjects`
+
+Populate based on valid Learning Path–Subject mappings.
+
+### Filter 4 — Question Type
+
+Label: Question Type
+
+Default: `All Types`
+
+Options should match the actual supported Practice Question types.
+
+### Filter 5 — Difficulty
+
+Label: Difficulty
+
+Default: `All Difficulties`
+
+Options:
+
+- Beginner
+- Intermediate
+- Advanced
+
+### Filter 6 — Status
+
+Label: Status
+
+Default: `All Status`
+
+Options:
+
+- Published
+- Draft
+- In Review
+- Archived
+
+---
+
+## 9. Cascading Filter Behavior
+
+### Category Change
+
+- Update available Learning Paths.
+- Update available Subjects.
+- Reset incompatible Learning Path and Subject selections.
+- Filter questions accordingly.
+
+### Learning Path Change
+
+- Update available Subjects.
+- Reset incompatible Subject selection.
+- Filter questions accordingly.
+
+### Subject Change
+
+- Filter questions by Subject within the selected learning context.
+
+### Question Type Change
+
+Filter questions by selected type.
+
+### Difficulty Change
+
+Filter questions by difficulty.
+
+### Status Change
+
+Filter questions by status.
+
+### Important
+
+All filters must work together using AND logic.
+
+For example:
+
+Category = Working Professional  
+Learning Path = React Development  
+Subject = React  
+Difficulty = Intermediate  
+Status = Published
+
+Show only questions matching all selected conditions.
+
+### Clear Filters
+
+Reset:
+
+- Category
+- Learning Path
+- Subject
+- Question Type
+- Difficulty
+- Status
+
+Also reset pagination to page 1.
+
+The Clear Filters button should reset the search query as well, making its behavior clear and consistent.
+
+---
+
+## 10. Question Types
+
+Support the following Practice Question types where applicable to the existing project:
+
+### 1. MCQ
+
+Single-select multiple-choice question.
+
+One correct answer.
+
+### 2. Multiple Select
+
+Multiple-choice question with more than one correct answer.
+
+### 3. True / False
+
+Statement-based question with True and False options.
+
+### 4. Coding
+
+Programming or debugging question requiring code-based response.
+
+### 5. Output Based
+
+Question requiring the learner to predict code output.
+
+### Important
+
+Question Type values must use stable internal identifiers.
+
+Suggested values:
+
+```typescript
+type PracticeQuestionType =
+  | "mcq"
+  | "multiple_select"
+  | "true_false"
+  | "coding"
+  | "output_based";
+```
+
+Reuse existing types if already defined.
+
+Do not add unsupported types without checking the current project.
+
+---
+
+## 11. Difficulty Levels
+
+Support:
+
+- Beginner
+- Intermediate
+- Advanced
+
+### Badge Colors
+
+Beginner: Green  
+Intermediate: Amber/Orange  
+Advanced: Red
+
+### Requirements
+
+- Display consistent difficulty badges.
+- Support filtering.
+- Use the same values in List and Grid views.
+- Keep difficulty separate from content status.
+- Do not modify Subject or Learning Path models to store difficulty.
+
+---
+
+## 12. Questions Table
+
+The table should match the screenshot.
+
+### Columns
+
+1. Selection Checkbox
+2. #
+3. Question
+4. Type
+5. Difficulty
+6. Subject
+7. Status
+8. Updated
+9. Actions
+
+### Header
+
+Use a subtle blue-gray background.
+
+### Row Styling
+
+- White/light surface.
+- Subtle separators.
+- Comfortable row height.
+- Compact badges.
+- Hover highlighting.
+- Consistent typography.
+- Proper alignment.
+
+### Question Column
+
+Display a short question preview.
+
+Long questions must be truncated with an ellipsis.
+
+Use a tooltip or accessible full-text preview where supported.
+
+Do not display large question bodies directly in the table.
+
+### Updated Column
+
+Format:
+
+`Jan 16, 2025, 04:20 PM`
+
+Use actual record timestamps when available.
+
+### Actions Column
+
+Display:
+
+- Edit icon
+- More options icon
+
+---
+
+## 13. Example Question Records
+
+Use these as representative mock examples, provided they can be mapped to valid existing Subjects and learning contexts.
+
+### Question 1
+
+Question:
+
+`What will be the output of the following JavaScript code: ...`
+
+Type: MCQ  
+Difficulty: Beginner  
+Subject: JavaScript  
+Status: Published  
+Updated: Jan 16, 2025, 04:20 PM
+
+### Question 2
+
+Question:
+
+`Which of the following are React Hooks? (Select all that apply)`
+
+Type: Multiple Select  
+Difficulty: Intermediate  
+Subject: React  
+Status: Published  
+Updated: Jan 15, 2025, 11:11 AM
+
+### Question 3
+
+Question:
+
+`In a linked list, the last node points to:`
+
+Type: MCQ  
+Difficulty: Beginner  
+Subject: Data Structures  
+Status: In Review  
+Updated: Jan 14, 2025, 06:30 PM
+
+### Question 4
+
+Question:
+
+`The useEffect hook runs after every render. (True/False)`
+
+Type: True / False  
+Difficulty: Beginner  
+Subject: React  
+Status: Draft  
+Updated: Jan 12, 2025, 02:15 PM
+
+### Question 5
+
+Question:
+
+`Write a JavaScript function to find the sum of an array.`
+
+Type: Coding  
+Difficulty: Intermediate  
+Subject: JavaScript  
+Status: Published  
+Updated: Jan 12, 2025, 09:40 AM
+
+### Question 6
+
+Question:
+
+`What is the time complexity of binary search?`
+
+Type: MCQ  
+Difficulty: Intermediate  
+Subject: Data Structures  
+Status: Published  
+Updated: Jan 11, 2025, 05:25 PM
+
+### Question 7
+
+Question:
+
+`Which SQL keyword is used to retrieve data from a database?`
+
+Type: MCQ  
+Difficulty: Beginner  
+Subject: SQL  
+Status: Published  
+Updated: Jan 10, 2025, 03:40 PM
+
+### Question 8
+
+Question:
+
+`Explain the purpose of React's useState hook.`
+
+Type: Output Based in the screenshot.
+
+**Important:** This question text is conceptual, not genuinely output-based. For implementation, either change it to a valid output-prediction question or assign a supported conceptual question type if the existing model has one. Do not introduce inconsistent question classifications.
+
+Difficulty: Intermediate  
+Subject: React  
+Status: In Review  
+Updated: Jan 09, 2025, 11:05 AM
+
+### Question 9
+
+Question:
+
+`Which of the following can cause a memory leak in JavaScript?`
+
+Type: Multiple Select  
+Difficulty: Advanced  
+Subject: JavaScript  
+Status: Draft  
+Updated: Jan 08, 2025, 07:20 PM
+
+### Question 10
+
+Question:
+
+`What is the result of an INNER JOIN in SQL?`
+
+Type: MCQ  
+Difficulty: Intermediate  
+Subject: SQL  
+Status: Published  
+Updated: Jan 08, 2025, 10:15 AM
+
+### Important Data Rules
+
+- Use unique stable IDs.
+- Use valid Subject IDs.
+- Use valid hierarchy relationships.
+- Do not create duplicate Subject masters.
+- Use consistent Type, Difficulty and Status values.
+- Do not pretend truncated question previews are complete question content.
+- For mock question records requiring options and answers, store logically valid sample content.
+
+---
+
+## 14. Selection Checkboxes
+
+Display a checkbox in the table header and each row.
+
+### Requirements
+
+- Individual row selection works.
+- Header checkbox selects all visible rows on the current page.
+- Header checkbox supports an indeterminate state when only some visible rows are selected.
+- Selections are tracked by stable Question IDs.
+- Do not use array index as selection identity.
+- Selection must remain predictable when filters or pagination change.
+
+### Bulk Actions
+
+If the existing Admin design supports bulk actions, show an action bar when questions are selected.
+
+Potential UI-only actions:
+
+- Mark as Draft
+- Send for Review
+- Archive
+
+Do not perform destructive operations without confirmation.
+
+Do not implement real backend mutations.
+
+If bulk actions are not part of the current UI plan, keep selection behavior functional without inventing additional management features.
+
+---
+
+## 15. Question Row Edit Action
+
+Clicking the Edit icon should navigate to:
+
+`/admin/questions/[questionId]`
+
+### Requirements
+
+- Use the selected Question ID.
+- Different rows must navigate to different IDs.
+- Do not hardcode the same Question ID.
+- Preserve the current table layout.
+- Do not implement the Edit Question page yet.
+
+If the Edit route has not been implemented, navigation may lead to its future placeholder route according to existing project conventions.
+
+---
+
+## 16. More Actions Menu
+
+Clicking the three-dot menu should open a dropdown.
+
+Suggested actions:
+
+- View Details
+- Edit Question
+- Change Status
+- Archive Question
+
+### Requirements
+
+- Menu opens and closes correctly.
+- Only one row menu should be open at a time.
+- Clicking outside closes the menu.
+- Keyboard navigation should work.
+- Edit uses the selected Question ID.
+- Status changes are UI-only.
+- Archive requires confirmation.
+- Do not perform backend operations.
+
+### Important
+
+Do not add a permanent delete operation unless it is already part of the approved Admin plan.
+
+---
+
+## 17. Question Status
+
+Support four statuses:
+
+```typescript
+type ContentStatus =
+  | "published"
+  | "draft"
+  | "in_review"
+  | "archived";
+```
+
+### Badge Colors
+
+Published: Green  
+Draft: Neutral gray  
+In Review: Amber/Orange  
+Archived: Gray
+
+### Requirements
+
+- Use existing shared status components.
+- Status filter works.
+- Status appears in List and Grid views.
+- Avoid introducing inconsistent status names.
+
+---
+
+## 18. Grid View
+
+Create a responsive card-based alternative to the table.
+
+Each Question card should contain:
+
+- Question preview
+- Question Type badge
+- Difficulty badge
+- Subject
+- Status
+- Last Updated
+- Edit action
+- More actions
+
+### Desktop
+
+Three cards per row where space permits.
+
+### Tablet
+
+Two cards per row.
+
+### Mobile
+
+One card per row.
+
+### Requirements
+
+- Same search and filter results as List View.
+- Same pagination.
+- Same action behavior.
+- No duplicated filtering logic.
+- Avoid oversized cards.
+- Keep Question previews readable.
+
+---
+
+## 19. Pagination
+
+Display pagination below the table or grid.
+
+### Screenshot Example
+
+`Showing 1 to 10 of 1,248 questions`
+
+Rows per page:
+
+`10`
+
+Controls:
+
+- Previous
+- Page numbers
+- Next
+
+### Requirements
+
+- Default page size: 10.
+- Allow page sizes: 10, 20, 50.
+- Previous/Next buttons work.
+- Page numbers work.
+- Reset to page 1 after search or filter changes.
+- Never display a page beyond the available result count.
+- Correctly calculate first and last visible record.
+- Pagination must operate on the filtered dataset.
+- Support List and Grid views.
+
+### Important
+
+If the implementation uses only 10–20 mock records, pagination must reflect that actual dataset.
+
+Do not show 1,248 records unless the mock dataset genuinely supports it.
+
+You may generate a consistent larger mock dataset for demonstration if it is isolated to the Practice Questions module and does not interfere with existing modules.
+
+---
+
+## 20. Empty States
+
+### No Questions Exist
+
+Display:
+
+**No Practice Questions Yet**
+
+Description:
+
+`Create your first practice question to get started.`
+
+Button:
+
+**Add Question**
+
+### No Matching Search Results
+
+Display:
+
+**No Questions Found**
+
+Description:
+
+`Try adjusting your search or filters.`
+
+Button:
+
+**Clear Filters**
+
+### Requirements
+
+- Show the correct empty state.
+- Do not show an empty table with broken pagination.
+- Keep the layout consistent with existing Admin pages.
+
+---
+
+## 21. Sorting
+
+Implement sorting if consistent with the existing Admin table component.
+
+Recommended sortable fields:
+
+- Question
+- Difficulty
+- Subject
+- Status
+- Updated
+
+### Requirements
+
+- Default sort: Last Updated, newest first.
+- Sorting works with search and filters.
+- Sorting works before pagination.
+- Use stable ordering for equal values.
+- Avoid sorting only the current page when a full filtered dataset is available.
+
+---
+
+## 22. Suggested TypeScript Model
+
+Reuse existing types if available.
+
+```typescript
+interface PracticeQuestion {
+  id: string;
+  questionText: string;
+
+  learningPathId: string;
+  subjectId: string;
+  sectionId?: string;
+  topicId?: string;
+
+  questionType: PracticeQuestionType;
+  difficulty: "beginner" | "intermediate" | "advanced";
+
+  status: ContentStatus;
+
+  createdAt?: string;
+  updatedAt: string;
+}
+```
+
+### Question Type
+
+```typescript
+type PracticeQuestionType =
+  | "mcq"
+  | "multiple_select"
+  | "true_false"
+  | "coding"
+  | "output_based";
+```
+
+### Important
+
+The list model can use a lightweight summary projection.
+
+Full question content, answer options, correct answers, explanations and coding details should be modeled separately or included in the full Question record when required by the upcoming Add/Edit pages.
+
+Do not build the full question editor in this task.
+
+---
+
+## 23. Mock Data and Shared Data Rules
+
+Use the existing project datasets wherever available.
+
+### Data Sources
+
+- Categories
+- Subcategories
+- Learning Paths
+- Subjects
+- Learning Path–Subject mappings
+- Sections
+- Topics
+- Practice Questions
+
+### Requirements
+
+1. Reuse existing Category IDs.
+2. Reuse existing Learning Path IDs.
+3. Reuse existing Subject IDs.
+4. Validate Subject mappings.
+5. Keep question hierarchy relationships consistent.
+6. Avoid duplicated master data.
+7. Use a single source of truth for question filtering and pagination.
+8. Keep mock data isolated from learner-facing content.
+9. Avoid changing completed modules.
+
+If mock Practice Question data does not exist, create it within the Practice Questions module.
+
+---
+
+## 24. Responsive Design
+
+Support:
+
+- Desktop: 1440px+
+- Laptop: 1024px
+- Tablet: 768px
+- Mobile: 375px and 430px
+
+### Desktop
+
+- Five summary cards across.
+- Search and view toggle on one row.
+- Six filters across where space permits.
+- Full table.
+
+### Tablet
+
+- Summary cards wrap.
+- Filters wrap.
+- Table may use controlled horizontal scrolling.
+- Grid View uses two columns.
+
+### Mobile
+
+- Existing mobile Admin Sidebar behavior.
+- Summary cards in one or two columns.
+- Search input full width.
+- List/Grid toggle accessible.
+- Filters stacked or arranged in a compact responsive grid.
+- Table uses horizontal scrolling where necessary.
+- Grid View uses one column.
+- Pagination remains usable.
+
+### Important
+
+Do not shrink text excessively to fit the table.
+
+Avoid page-level horizontal overflow.
+
+---
+
+## 25. Light and Dark Theme
+
+The application already supports Light/Dark mode.
+
+### Requirements
+
+- Reuse existing theme tokens.
+- Do not create a separate theme system.
+- Support theme changes for cards, filters, inputs, tables, badges, menus and pagination.
+- Ensure adequate contrast.
+- Preserve the existing theme toggle.
+- Use the attached screenshot as the Light Theme reference.
+
+---
+
+## 26. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible input labels.
+- Keyboard-operable dropdowns.
+- Accessible checkboxes.
+- Proper button labels.
+- Visible focus indicators.
+- Appropriate table semantics.
+- Accessible action menus.
+- Sufficient color contrast.
+- No color-only status identification.
+
+Use existing accessibility patterns from completed Admin pages.
+
+---
+
+## 27. Performance and Component Reuse
+
+Prefer reusable components such as:
+
+- AdminPageHeader
+- AdminStatCard
+- AdminSearchInput
+- AdminFilterSelect
+- AdminDataTable
+- QuestionTypeBadge
+- DifficultyBadge
+- StatusBadge
+- AdminPagination
+- EmptyState
+- QuestionGridCard
+
+These are suggested component responsibilities, not mandatory file names.
+
+### Requirements
+
+- Reuse existing components before creating new ones.
+- Avoid duplicating existing table logic.
+- Avoid duplicating search and filter logic.
+- Use memoization where beneficial.
+- Use stable keys.
+- Avoid unnecessary dependencies.
+- Keep components readable and maintainable.
+
+---
+
+## 28. UI-First Scope
+
+This phase is frontend UI only.
+
+### Allowed
+
+- Mock data
+- Search
+- Filtering
+- Sorting
+- List/Grid switching
+- Pagination
+- Row selection
+- UI-only status actions
+- Navigation to future Add/Edit routes
+- Responsive layout
+- Light/Dark theme
+
+### Not Allowed
+
+- Database connections
+- Real APIs
+- Backend CRUD
+- Authentication changes
+- Real publishing
+- Real archiving
+- Real analytics
+- Import functionality
+- Learner progress modifications
+- New question creation form
+- Edit question form
+- Changes to existing completed pages
+
+---
+
+## 29. Functional Testing Checklist
+
+### Test 1 — Page Load
+
+Open:
+
+`/admin/questions`
+
+Verify the page renders correctly.
+
+### Test 2 — Sidebar
+
+Verify Practice Questions is highlighted.
+
+### Test 3 — Statistics
+
+Verify summary cards display consistent counts.
+
+### Test 4 — Search
+
+Search:
+
+`JavaScript`
+
+Verify only matching questions appear.
+
+### Test 5 — Category Filter
+
+Select a Category.
+
+Verify Learning Path and Subject options update.
+
+### Test 6 — Learning Path Filter
+
+Select a Learning Path.
+
+Verify Subjects are restricted to valid mappings.
+
+### Test 7 — Question Type Filter
+
+Select MCQ.
+
+Verify only MCQ questions appear.
+
+### Test 8 — Difficulty Filter
+
+Select Advanced.
+
+Verify only Advanced questions appear.
+
+### Test 9 — Status Filter
+
+Select Published.
+
+Verify only Published questions appear.
+
+### Test 10 — Combined Filters
+
+Apply multiple filters.
+
+Verify AND logic works.
+
+### Test 11 — Clear Filters
+
+Verify search and all filters reset.
+
+### Test 12 — List/Grid Toggle
+
+Switch between views.
+
+Verify filtered data remains consistent.
+
+### Test 13 — Pagination
+
+Change page and page size.
+
+Verify correct records appear.
+
+### Test 14 — Edit Navigation
+
+Click Edit on different questions.
+
+Verify each navigates to its own Question ID.
+
+### Test 15 — More Actions
+
+Verify menus open and close correctly.
+
+### Test 16 — Empty State
+
+Search for a nonexistent question.
+
+Verify the appropriate empty state appears.
+
+### Test 17 — Responsive Layout
+
+Test desktop, tablet and mobile.
+
+### Test 18 — Theme
+
+Verify Light/Dark mode.
+
+### Test 19 — Existing Pages
+
+Verify all 14 previously completed Admin pages remain unchanged.
+
+### Test 20 — Learner Application
+
+Verify learner-facing routes remain unchanged.
+
+---
+
+## 30. Final Verification and Output
+
+Before finishing, verify:
+
+- `/admin/questions` works.
+- Practice Questions sidebar is active.
+- Page header matches the screenshot.
+- Add Question button is present.
+- Five statistics cards render.
+- Search works.
+- Category filter works.
+- Learning Path filter works.
+- Subject filter works.
+- Question Type filter works.
+- Difficulty filter works.
+- Status filter works.
+- Cascading filter logic works.
+- Clear Filters works.
+- List View works.
+- Grid View works.
+- Question Type badges display correctly.
+- Difficulty badges display correctly.
+- Status badges display correctly.
+- Selection checkboxes work.
+- Edit actions use correct Question IDs.
+- More actions menu works.
+- Sorting works if included.
+- Pagination works.
+- Empty states work.
+- Responsive layout works.
+- Light/Dark theme works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- All completed pages remain unchanged.
+
+### Final Response Required
+
+After implementation, provide:
+
+1. Summary of implemented functionality.
+2. Created files.
+3. Modified files.
+4. Confirmation of working filters.
+5. Confirmation of List/Grid switching.
+6. Confirmation of pagination.
+7. Confirmation of Edit navigation.
+8. Confirmation that the existing 14 pages were preserved.
+9. Any limitations or pending features.
+
+**Implement ONLY Page 15 — Practice Questions List at `/admin/questions`. Do not implement Add Practice Question or Edit Practice Question pages yet.**

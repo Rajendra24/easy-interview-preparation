@@ -6,11 +6,13 @@ import {
   UserCheck,
 } from 'lucide-react';
 import type {InterviewPillarItem} from '@/types/interview';
+import type {LearningLanguage} from '@/types/learn';
 
 interface InterviewOverviewBannerProps {
   title: string;
   subtitle: string;
   pillars: InterviewPillarItem[];
+  language?: LearningLanguage;
 }
 
 const PILLAR_ICONS: Record<InterviewPillarItem['icon'], typeof Target> = {
@@ -29,7 +31,13 @@ export function InterviewOverviewBanner({
   title,
   subtitle,
   pillars,
+  language = 'english',
 }: InterviewOverviewBannerProps) {
+  const displaySubtitle =
+    language === 'hinglish'
+      ? 'Real interview questions practice karein, key concepts seekhein aur apni next interview ke liye confidence build karein.'
+      : subtitle;
+
   return (
     <section
       aria-label="Interview preparation overview"
@@ -53,7 +61,7 @@ export function InterviewOverviewBanner({
 
           <div className="min-w-0 flex-1">
             <h2 className="type-h2 text-ink">{title}</h2>
-            <p className="mt-1 type-small text-ink-secondary">{subtitle}</p>
+            <p className="mt-1 type-small text-ink-secondary">{displaySubtitle}</p>
           </div>
         </div>
 

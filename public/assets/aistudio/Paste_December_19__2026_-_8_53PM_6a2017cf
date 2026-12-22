@@ -1,0 +1,1408 @@
+# Task: Update Existing Practice Tests Page UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript learning and interview preparation application.
+
+The User App and Admin Panel already have their main UI pages implemented.
+
+We are now updating existing User App pages to support the newly finalized learning structure.
+
+### Current Task
+
+**UPDATE the existing Practice Tests page. Do not create a new page.**
+
+**Existing Route:** `/practice`
+
+**Task Type:** Existing UI Modification / Enhancement
+
+**Reference:** Attach the latest approved Practice Tests UI screenshot.
+
+### Primary Objective
+
+Update the existing `/practice` page to match the attached UI design while supporting personalized Practice Tests based on:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Practice Questions**
+
+The updated page must also support Custom Tests, existing test statuses and existing test-taking navigation.
+
+This is a UI-first update using existing mock data.
+
+Do not implement backend APIs or database integration.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Implementation
+
+Before modifying any code, inspect:
+
+1. Existing `/practice` route.
+2. Existing Practice Tests page.
+3. Existing Practice Test components.
+4. Existing Test Cards.
+5. Existing test filters.
+6. Existing test status components.
+7. Existing test-taking routes.
+8. Existing Start Test flow.
+9. Existing Continue Test flow.
+10. Existing Retake Test flow.
+11. Existing shared Sidebar.
+12. Existing shared Header.
+13. Existing theme configuration.
+14. Existing design tokens.
+15. Existing typography tokens.
+16. Existing spacing tokens.
+17. Existing color tokens.
+18. Existing responsive breakpoints.
+19. Existing reusable UI components.
+20. Existing mock question bank.
+21. Existing mock test attempts.
+22. Existing Learn page learning-context implementation.
+
+### Important
+
+The `/learn` route has already been updated with the new Learning Context functionality.
+
+**Reuse the same learning-context architecture and components from `/learn`.**
+
+Do not implement a separate Category, Learning Path or Subject selection system for Practice Tests.
+
+---
+
+## 3. Strict Existing Route Protection
+
+### Route to Update
+
+`/practice`
+
+### Mandatory Rules
+
+- Update the existing route in place.
+- Do not create `/practice-new`.
+- Do not create `/practice-v2`.
+- Do not create a duplicate Practice Tests page.
+- Do not remove existing test-taking routes.
+- Do not change existing authentication.
+- Do not redesign the Sidebar.
+- Do not redesign the Header.
+- Do not modify unrelated pages.
+- Do not rewrite existing test functionality unnecessarily.
+
+### Preserve Existing Test Actions
+
+- Start Test.
+- Continue Test.
+- Retake Test.
+
+Use the existing routes and navigation behavior for these actions.
+
+Do not invent replacement routes.
+
+---
+
+## 4. Strict Theme and Design System Rules
+
+The application already has a finalized design system.
+
+All UI changes must follow it.
+
+### Reuse Existing
+
+- Theme variables.
+- Color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Layout tokens.
+- Responsive breakpoints.
+- Button components.
+- Card components.
+- Select components.
+- Input components.
+- Badge components.
+- Progress components.
+- Modal/Dialog components.
+- Icons.
+- Light/Dark theme support.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL colors.
+- Arbitrary font sizes.
+- New font families.
+- Arbitrary spacing.
+- Inline CSS styling.
+- Unnecessary CSS overrides.
+- Duplicate global theme variables.
+- Duplicate reusable components.
+- New UI libraries.
+- Unnecessary dependencies.
+
+### Styling Priority
+
+1. Existing reusable components.
+2. Existing component variants.
+3. Existing design-system tokens.
+4. Existing utility classes.
+5. Minimal scoped styling only when necessary.
+
+### Important
+
+The screenshot is a visual reference.
+
+Do not manually copy its colors, font sizes or spacing values.
+
+Use the project's existing design system.
+
+---
+
+## 5. Existing User App Layout
+
+Preserve the existing authenticated layout.
+
+### Sidebar Menu
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application logo.
+- Search.
+- Theme switch.
+- Notifications.
+- User profile menu.
+- Existing responsive navigation.
+
+### Active Menu
+
+Highlight **Practice Tests** using the existing active-sidebar styling.
+
+---
+
+## 6. Updated Practice Tests Page Structure
+
+The updated `/practice` page should contain:
+
+1. Breadcrumb and Page Header.
+2. Learning Context Selector.
+3. Practice Overview Cards.
+4. Practice Test Filters.
+5. Practice Tests Listing.
+6. Custom Test Action.
+7. Existing Test Status and Navigation Actions.
+
+Follow the attached screenshot for the exact approved visual arrangement.
+
+### Important
+
+Do not introduce unnecessary sections or duplicate functionality.
+
+---
+
+## 7. Page Header
+
+### Breadcrumb
+
+`Dashboard / Practice Tests`
+
+### Page Title
+
+**Practice Tests**
+
+### Description
+
+`Test your knowledge, strengthen your skills and track your learning progress.`
+
+### Requirements
+
+- Reuse existing breadcrumb.
+- Reuse existing heading components.
+- Preserve existing spacing.
+- Match the approved screenshot.
+- Maintain responsive layout.
+
+---
+
+## 8. Learning Context Section
+
+Add or reuse the same Learning Context component already implemented on `/learn`.
+
+### Display
+
+- Your Learning Context.
+- Learning Path.
+- Subject.
+- Explore Paths.
+
+### Example
+
+Category:
+
+Working Professional.
+
+Subcategory:
+
+Software Development.
+
+Learning Path:
+
+Frontend Development.
+
+Subject:
+
+JavaScript.
+
+### Important
+
+**Do not create another independent Learning Context component if `/learn` already has one.**
+
+Reuse or extract the existing implementation into a shared component only if needed.
+
+Preserve the existing `/learn` behavior.
+
+---
+
+## 9. Category and Subcategory Personalization
+
+Category and Subcategory are selected during signup or onboarding.
+
+### Requirements
+
+- Read the current user's saved Category.
+- Read the current user's saved Subcategory.
+- Display them automatically.
+- Do not force repeated selection.
+- Use existing mock user-profile data.
+- Do not duplicate Admin hierarchy records.
+
+### Important
+
+Signup Category is used for personalization, not access restriction.
+
+Users may explore content from other categories.
+
+---
+
+## 10. Learning Path Selector
+
+### Label
+
+**Learning Path**
+
+### Example
+
+Frontend Development.
+
+### Requirements
+
+- Display the active Learning Path.
+- Show enrolled Learning Paths.
+- Allow switching between enrolled paths.
+- Update the available Subjects.
+- Update Practice Test results.
+- Update overview statistics.
+- Preserve previous test attempts.
+- Preserve test progress.
+- Use the existing shared selector.
+
+### Important
+
+Changing the Learning Path must not delete test history or progress.
+
+---
+
+## 11. Subject Selector
+
+### Label
+
+**Subject**
+
+### Example
+
+JavaScript.
+
+### Requirements
+
+- Display Subjects mapped to the active Learning Path.
+- Reuse the existing Subject Master.
+- Allow selecting a Subject.
+- Update Practice Tests.
+- Update test statistics.
+- Update filters.
+- Update Custom Test context.
+
+### Important
+
+Do not hardcode JavaScript as the only Subject.
+
+---
+
+## 12. Reusable Subject Architecture
+
+The Admin Panel already uses reusable Subjects.
+
+A Subject can be mapped to multiple Learning Paths.
+
+### Requirements
+
+- Reuse Subject Master IDs.
+- Reuse Learning Path–Subject mappings.
+- Avoid duplicate Subject records.
+- Do not store Category/Subcategory directly on Subjects.
+- Derive Category through the Learning Path hierarchy.
+
+### Important
+
+The same Practice Question should not be duplicated unnecessarily for each Learning Path.
+
+Use stable content IDs and existing mappings.
+
+---
+
+## 13. Explore Paths Action
+
+### Label
+
+**Explore Paths**
+
+### Purpose
+
+Allow users to discover Learning Paths outside their signup Category.
+
+### Requirements
+
+- Reuse existing Button component.
+- Reuse existing navigation behavior where available.
+- Preserve current learning context.
+- Do not automatically enroll users without confirmation.
+
+### Important
+
+If no Explore Paths route exists, do not silently create one as part of this update.
+
+Use the existing approved exploration interface or clearly indicate the pending integration.
+
+---
+
+## 14. Practice Overview Cards
+
+Display four summary cards.
+
+### Card 1 — Available Tests
+
+Number of tests available for the selected Learning Path and Subject.
+
+### Card 2 — Completed Tests
+
+Number of completed tests for the current context.
+
+### Card 3 — Average Score
+
+Average percentage score across completed attempts in the selected context.
+
+### Card 4 — In Progress
+
+Number of tests with saved unfinished attempts.
+
+### Requirements
+
+- Reuse existing stat-card components.
+- Reuse existing icons.
+- Reuse existing theme tokens.
+- Use consistent number formatting.
+- Calculate values from mock data.
+- Do not hardcode unrelated statistics.
+
+### Important
+
+When Learning Path or Subject changes, all four cards must update.
+
+---
+
+## 15. Practice Test Listing
+
+Display available Practice Tests for the selected context.
+
+### Each Test Card Should Show
+
+- Test title.
+- Subject.
+- Section or Topic.
+- Difficulty.
+- Question count.
+- Estimated duration.
+- Test status.
+- Progress or score.
+- Relevant action button.
+
+### Example
+
+**JavaScript Basics Practice**
+
+Subject:
+
+JavaScript.
+
+Difficulty:
+
+Beginner.
+
+Questions:
+
+20.
+
+Duration:
+
+30 minutes.
+
+Status:
+
+Not Started.
+
+Action:
+
+Start Test.
+
+### Important
+
+Use existing Test Card components where possible.
+
+---
+
+## 16. Practice Test Statuses
+
+Preserve the existing three test states.
+
+### Not Started
+
+Action:
+
+**Start Test**
+
+### In Progress
+
+Action:
+
+**Continue Test**
+
+### Completed
+
+Action:
+
+**Retake Test**
+
+### Requirements
+
+- Use existing status badges.
+- Use existing action buttons.
+- Preserve existing status logic.
+- Preserve existing test attempt data.
+- Preserve existing navigation.
+
+### Important
+
+Do not introduce a new status model unless required by the existing implementation.
+
+---
+
+## 17. Test Action Routing
+
+The existing application already has separate test-taking flows.
+
+### Required Actions
+
+**Start Test**
+
+Open the existing Start Test route.
+
+**Continue Test**
+
+Open the existing Continue Test route and restore the saved attempt.
+
+**Retake Test**
+
+Open the existing Retake Test route and create a new attempt while preserving previous results.
+
+### Important
+
+Inspect the actual existing routes before implementation.
+
+Do not guess route names.
+
+Do not create duplicate test-taking screens.
+
+---
+
+## 18. Practice Filters
+
+Provide filters for:
+
+1. Difficulty.
+2. Test Status.
+3. Section or Topic, where supported.
+4. Search.
+
+### Difficulty Options
+
+- All Levels.
+- Beginner.
+- Intermediate.
+- Advanced.
+
+### Status Options
+
+- All Tests.
+- Not Started.
+- In Progress.
+- Completed.
+
+### Requirements
+
+- Reuse existing filter components.
+- Keep filters synchronized with the active context.
+- Update results immediately.
+- Support Clear Filters.
+- Handle empty results.
+
+---
+
+## 19. Search Functionality
+
+### Placeholder
+
+`Search practice tests...`
+
+### Search Fields
+
+- Test title.
+- Subject name.
+- Section name.
+- Topic name.
+
+### Requirements
+
+- Use existing Input component.
+- Search within the selected learning context by default.
+- Combine search with other filters.
+- Use client-side mock filtering.
+- Avoid unnecessary API calls.
+
+---
+
+## 20. Difficulty Behavior
+
+Difficulty levels are:
+
+- Beginner.
+- Intermediate.
+- Advanced.
+
+### Requirements
+
+- Filter available tests by difficulty.
+- Use existing difficulty badges.
+- Preserve consistent difficulty definitions.
+- Do not automatically restrict users based on their signup category.
+- Show only available tests from the mock question bank.
+
+### Important
+
+Difficulty is a content attribute, not a user access restriction.
+
+---
+
+## 21. Custom Test Feature
+
+Add a **Custom Test** action matching the approved UI.
+
+### Purpose
+
+Allow users to configure their own Practice Test using questions already available in the Admin-managed question bank.
+
+### Important
+
+Custom Test does not create new questions.
+
+It selects existing questions based on user-defined criteria.
+
+---
+
+## 22. Custom Test Configuration
+
+When the user clicks **Custom Test**, open the approved Custom Test configuration interface.
+
+Prefer an existing Dialog, Modal, Drawer or approved component pattern.
+
+### Configuration Fields
+
+1. Subject.
+2. Topics.
+3. Difficulty.
+4. Question Type.
+5. Number of Questions.
+6. Time Limit.
+
+### Important
+
+Do not create a new route for Custom Test unless one already exists.
+
+Keep this functionality within the existing Practice Tests flow.
+
+---
+
+## 23. Custom Test — Subject
+
+### Field
+
+**Subject**
+
+### Example
+
+JavaScript.
+
+### Requirements
+
+- Default to the currently selected Subject.
+- Show valid Subjects from the selected Learning Path.
+- Use existing Select component.
+- Update available Topics when Subject changes.
+- Clear invalid Topic selections.
+
+### Important
+
+Do not use unrelated Subjects from another Learning Path without an explicit context change.
+
+---
+
+## 24. Custom Test — Topics
+
+### Field
+
+**Select Topics**
+
+### Requirements
+
+- Allow one or multiple Topics.
+- Load Topics from the selected Subject.
+- Use existing Topic hierarchy.
+- Group Topics by Section where useful.
+- Use existing Multi-Select or Checkbox components.
+- Prevent invalid selections.
+
+### Example
+
+Selected Topics:
+
+- Variables.
+- Functions.
+- Arrays.
+
+### Important
+
+Do not invent a separate Topic Master.
+
+Reuse existing Admin-configured Topics.
+
+---
+
+## 25. Custom Test — Difficulty
+
+### Field
+
+**Difficulty**
+
+### Options
+
+- Beginner.
+- Intermediate.
+- Advanced.
+
+### Requirements
+
+- Use existing difficulty definitions.
+- Filter available questions.
+- Show only valid results.
+- Avoid selecting unavailable questions.
+
+### Optional Behavior
+
+An All Levels option may be included if supported by the existing design.
+
+---
+
+## 26. Custom Test — Question Type
+
+### Field
+
+**Question Type**
+
+### Supported Types
+
+- MCQ.
+- Multiple Select.
+- True/False.
+- Coding.
+- Output Based.
+
+### Requirements
+
+- Use existing Admin question-type identifiers.
+- Reuse the existing question bank.
+- Allow one or multiple types if the current UI supports it.
+- Ensure the test runner supports the selected types.
+
+### Important
+
+Do not invent new question formats.
+
+---
+
+## 27. Custom Test — Number of Questions
+
+### Field
+
+**Number of Questions**
+
+### Suggested Options
+
+- 10.
+- 20.
+- 30.
+- 50.
+
+### Requirements
+
+- Validate against available questions.
+- Prevent selecting more questions than available.
+- Display the number of matching questions when possible.
+- Show a clear message if insufficient questions exist.
+
+### Important
+
+Do not generate fake questions to fill the requested count.
+
+---
+
+## 28. Custom Test — Time Limit
+
+### Field
+
+**Time Limit**
+
+### Suggested Options
+
+- 15 minutes.
+- 30 minutes.
+- 45 minutes.
+- 60 minutes.
+
+### Requirements
+
+- Use existing Select component.
+- Preserve the selected time limit.
+- Pass the configuration into the existing test runner.
+- Reuse existing timer functionality if available.
+
+### Important
+
+Do not build a separate timer implementation when the test runner already provides one.
+
+---
+
+## 29. Custom Test — Example Configuration
+
+### Example
+
+Subject:
+
+JavaScript.
+
+Topics:
+
+Functions + Arrays.
+
+Difficulty:
+
+Beginner.
+
+Question Type:
+
+MCQ.
+
+Number of Questions:
+
+20.
+
+Time Limit:
+
+30 minutes.
+
+### Expected Result
+
+When the user clicks **Start Custom Test**, select 20 matching questions from the existing question bank.
+
+The test must use the existing test-taking interface.
+
+### Important
+
+This is a configuration example, not fixed application data.
+
+---
+
+## 30. Custom Test Question Selection Rules
+
+Apply the following filters:
+
+1. Selected Subject.
+2. Selected Topics.
+3. Selected Difficulty.
+4. Selected Question Types.
+5. Published/available question status.
+6. Requested question count.
+
+### Requirements
+
+- Use existing question IDs.
+- Avoid duplicate questions within one test.
+- Do not include archived or unavailable questions.
+- Use existing mock question data.
+- Keep the generated question set stable during an active attempt.
+
+### Important
+
+Do not regenerate questions on every rerender.
+
+---
+
+## 31. Custom Test Validation
+
+Before starting a Custom Test:
+
+- Subject must be selected.
+- At least one Topic must be selected.
+- Difficulty must be valid.
+- At least one Question Type must be selected.
+- Question count must be valid.
+- Time limit must be valid.
+- Enough matching questions must exist.
+
+### If Validation Fails
+
+Show an appropriate inline validation message.
+
+### Example
+
+`Only 12 matching questions are available. Please reduce the question count or adjust your filters.`
+
+### Important
+
+Use existing form validation and error components.
+
+---
+
+## 32. Custom Test Start Behavior
+
+When the user clicks **Start Custom Test**:
+
+1. Validate configuration.
+2. Filter the existing question bank.
+3. Select the required questions.
+4. Create a mock test attempt.
+5. Preserve the selected configuration.
+6. Navigate to the existing test-taking flow.
+7. Start the configured timer.
+8. Save progress using the existing mock attempt mechanism.
+
+### Important
+
+Do not create a separate Custom Test runner.
+
+Reuse the existing Practice Test experience.
+
+If the current test runner cannot accept custom question sets, adapt its existing reusable input model minimally without changing unrelated behavior.
+
+---
+
+## 33. Custom Test Progress and Results
+
+Custom Tests should support:
+
+- In Progress.
+- Completed.
+- Continue Test.
+- Retake Test.
+- Score.
+- Correct/Incorrect answers.
+- Previous attempts.
+
+### Requirements
+
+- Reuse existing test result components.
+- Preserve previous attempt history.
+- Clearly identify Custom Tests.
+- Avoid overwriting regular test results.
+- Preserve the question set associated with an attempt.
+
+---
+
+## 34. Personalized Practice Test Behavior
+
+When `/practice` loads:
+
+### Priority 1
+
+Use the active Learning Path already selected on `/learn`.
+
+### Priority 2
+
+Use the user's enrolled Learning Path.
+
+### Priority 3
+
+Use recommended content based on Category/Subcategory.
+
+### Priority 4
+
+Show an appropriate empty state.
+
+### Important
+
+Do not automatically enroll the user in a new Learning Path.
+
+---
+
+## 35. Learning Context Synchronization
+
+The `/learn` and `/practice` pages must use the same active learning context.
+
+### Example
+
+User selects:
+
+Frontend Development → JavaScript.
+
+When the user opens `/practice`, JavaScript Practice Tests should appear by default.
+
+### Requirements
+
+- Reuse existing shared state.
+- Avoid independent duplicate selections.
+- Preserve valid user preferences.
+- Keep subject mappings consistent.
+
+### Important
+
+Changing context in Practice should follow the same shared-state behavior as Learn.
+
+---
+
+## 36. Explore All Practice Tests
+
+The user should not be restricted to their signup Category.
+
+### Requirements
+
+- Allow discovering available Practice Tests from other Learning Paths.
+- Keep personalized tests as the default view.
+- Preserve current enrollment information.
+- Avoid automatically enrolling users.
+- Use existing discovery patterns.
+
+### Important
+
+Do not create a new Explore All route unless already approved.
+
+If the screenshot contains an Explore action, integrate it with the existing discovery interface or an appropriate mock interaction.
+
+---
+
+## 37. Empty States
+
+Handle:
+
+### No Learning Path
+
+Show:
+
+`Choose a Learning Path to start practicing.`
+
+### No Subjects
+
+Show:
+
+`No subjects are available for this Learning Path.`
+
+### No Tests
+
+Show:
+
+`No practice tests are available for the selected subject.`
+
+### No Filter Results
+
+Show:
+
+`No tests match your selected filters.`
+
+### No Custom Test Questions
+
+Show:
+
+`Not enough questions are available for this configuration.`
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Provide relevant recovery actions.
+- Avoid fake test data.
+- Avoid broken buttons.
+
+---
+
+## 38. Mock Data Architecture
+
+This remains a UI-first implementation.
+
+### Reuse Existing Mock Data
+
+- Categories.
+- Subcategories.
+- Learning Paths.
+- Subject Master.
+- Learning Path–Subject mappings.
+- Sections.
+- Topics.
+- Practice Questions.
+- Test definitions.
+- Test attempts.
+- User enrollments.
+- User progress.
+
+### Important
+
+Do not create separate duplicate question banks for Custom Tests.
+
+Do not create conflicting learning-context data.
+
+If existing mock data is incomplete, extend the shared mock-data structure minimally.
+
+---
+
+## 39. Question Bank Integration
+
+Practice Questions are managed through the Admin Panel.
+
+### Supported Question Types
+
+- MCQ.
+- Multiple Select.
+- True/False.
+- Coding.
+- Output Based.
+
+### Requirements
+
+- Use existing question IDs.
+- Use existing Subject/Topic mappings.
+- Respect published/available status.
+- Respect difficulty.
+- Respect question type.
+- Avoid duplicate question records.
+
+### Important
+
+This task does not implement a real Admin-to-User backend connection.
+
+Use shared mock-data structures where available.
+
+---
+
+## 40. Desktop Layout
+
+Follow the attached screenshot.
+
+### Requirements
+
+- Preserve Sidebar.
+- Preserve Header.
+- Preserve page content width.
+- Display Learning Context clearly.
+- Use responsive overview cards.
+- Display test filters.
+- Display test cards.
+- Keep Custom Test action prominent.
+- Preserve existing card spacing.
+
+### Important
+
+Use existing layout tokens.
+
+---
+
+## 41. Tablet Layout
+
+Requirements:
+
+- Learning Context wraps appropriately.
+- Overview cards adapt to available width.
+- Filters wrap without overflow.
+- Test cards remain readable.
+- Custom Test interface remains accessible.
+- Existing navigation remains unchanged.
+
+### Important
+
+Reuse existing responsive breakpoints.
+
+---
+
+## 42. Mobile Layout
+
+Requirements:
+
+- Preserve existing mobile navigation.
+- Stack Learning Context fields.
+- Make selectors full-width where appropriate.
+- Stack or wrap overview cards.
+- Make search and filters accessible.
+- Display test cards in a single column.
+- Keep Start/Continue/Retake actions usable.
+- Make Custom Test configuration mobile-friendly.
+- Prevent horizontal overflow.
+
+### Important
+
+Do not create a separate mobile route.
+
+---
+
+## 43. Light and Dark Theme
+
+Both themes must work.
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse existing semantic color tokens.
+- Reuse existing card variants.
+- Reuse existing border tokens.
+- Reuse existing typography tokens.
+- Reuse existing button variants.
+- Preserve existing theme-switching behavior.
+
+### Important
+
+No hardcoded light-only styling.
+
+No duplicate dark-theme CSS.
+
+---
+
+## 44. Accessibility Requirements
+
+Implement:
+
+- Semantic headings.
+- Accessible form labels.
+- Keyboard-accessible filters.
+- Keyboard-accessible selectors.
+- Visible focus states.
+- Accessible test-status badges.
+- Accessible modal/dialog behavior.
+- Correct disabled states.
+- Screen-reader-friendly progress information.
+- Sufficient contrast.
+- Mobile-friendly touch targets.
+
+---
+
+## 45. State Management
+
+Use the existing application state-management approach.
+
+### Required State
+
+- Active Learning Path.
+- Selected Subject.
+- Search query.
+- Difficulty filter.
+- Test status filter.
+- Topic filter.
+- Custom Test configuration.
+- Available questions.
+- Test attempts.
+- Test progress.
+
+### Requirements
+
+- Avoid duplicated derived state.
+- Use stable IDs.
+- Reuse shared learning-context state.
+- Preserve existing attempt state.
+- Avoid unnecessary global state.
+- Avoid unnecessary rerenders.
+
+---
+
+## 46. Functional Testing Checklist
+
+### Existing Route
+
+1. `/practice` loads successfully.
+2. Sidebar and Header remain unchanged.
+3. Practice Tests menu is active.
+4. Existing page styling remains consistent.
+
+### Learning Context
+
+5. Category/Subcategory display correctly.
+6. Active Learning Path loads.
+7. Learning Path switching works.
+8. Subject switching works.
+9. Subject mappings are valid.
+10. `/learn` and `/practice` share learning context.
+
+### Practice Overview
+
+11. Available Tests count updates.
+12. Completed Tests count updates.
+13. Average Score updates.
+14. In Progress count updates.
+
+### Practice Listing
+
+15. Search works.
+16. Difficulty filter works.
+17. Status filter works.
+18. Topic filter works.
+19. Clear Filters works.
+20. Empty states work.
+
+### Existing Test Actions
+
+21. Start Test works.
+22. Continue Test works.
+23. Retake Test works.
+24. Existing test routes remain functional.
+25. Existing results remain accessible.
+
+### Custom Test
+
+26. Custom Test action opens.
+27. Subject selection works.
+28. Topic multi-selection works.
+29. Difficulty selection works.
+30. Question Type selection works.
+31. Question count validation works.
+32. Time limit selection works.
+33. Insufficient-question validation works.
+34. Duplicate questions are prevented.
+35. Start Custom Test uses the existing test runner.
+36. Custom Test progress is preserved.
+37. Custom Test results work.
+38. Retake Custom Test works.
+
+### UI Quality
+
+39. Desktop layout works.
+40. Tablet layout works.
+41. Mobile layout works.
+42. Light theme works.
+43. Dark theme works.
+44. Keyboard accessibility works.
+45. No horizontal overflow.
+46. No TypeScript errors.
+47. Application builds successfully.
+
+### Regression
+
+48. `/learn` remains unchanged and functional.
+49. `/interview` remains unchanged.
+50. `/revision` remains unchanged.
+51. `/progress` remains unchanged.
+52. Existing Admin Panel remains unchanged.
+
+---
+
+## 47. Final Verification
+
+Before completing, confirm:
+
+- Existing `/practice` route updated.
+- No duplicate Practice Tests page created.
+- Existing shared components reused.
+- Existing theme tokens reused.
+- Existing Learning Context reused from `/learn`.
+- Category/Subcategory personalization works.
+- Learning Path switching works.
+- Subject switching works.
+- Practice statistics are dynamic.
+- Practice filters work.
+- Existing Test Cards are preserved.
+- Start Test works.
+- Continue Test works.
+- Retake Test works.
+- Custom Test configuration works.
+- Custom Tests use existing questions.
+- No duplicate question bank created.
+- Existing test runner reused.
+- Test history is preserved.
+- Empty states work.
+- Responsive layout works.
+- Light/Dark theme works.
+- No hardcoded styling introduced.
+- No unnecessary dependencies added.
+- No backend/database changes introduced.
+- Other pages remain unchanged.
+
+---
+
+## 48. Final Output Required
+
+After implementation, provide:
+
+1. Summary of changes made to `/practice`.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Learning Context integration details.
+6. Learning Path and Subject switching behavior.
+7. Practice Test filtering behavior.
+8. Practice Overview calculation details.
+9. Custom Test configuration implementation.
+10. Custom Test question-selection logic.
+11. Existing Start/Continue/Retake route compatibility.
+12. Mock-data changes.
+13. Responsive implementation summary.
+14. Light/Dark theme verification.
+15. Confirmation that existing design tokens were reused.
+16. Confirmation that no manual hardcoded styling was introduced.
+17. Confirmation that unrelated routes remain unchanged.
+18. Any pending backend integration requirements.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/practice` page to match the attached approved Practice Tests UI.**
+
+Do not rebuild the page or create duplicate routes.
+
+Reuse the existing theme system, reusable components, Learning Context, Subject Master, question bank, test-taking routes and mock attempt architecture.
+
+Support personalized Practice Tests and configurable Custom Tests without restricting users to their signup Category.
+
+Preserve existing Start Test, Continue Test and Retake Test functionality.
+
+Do not implement backend/database integration or modify unrelated application functionality.

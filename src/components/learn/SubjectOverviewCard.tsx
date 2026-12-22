@@ -1,12 +1,14 @@
 'use client';
 
-import {Play} from 'lucide-react';
+import {BookOpen, Play} from 'lucide-react';
 import {Button} from '@/components/ui/Button';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import {ProgressBar} from '@/components/ui/ProgressBar';
 import type {LearningLanguage, SubjectOverviewData} from '@/types/learn';
+import {SubjectBadgeIcon} from './SubjectBadgeIcon';
 
 interface SubjectOverviewCardProps {
-  subject: SubjectOverviewData;
+  subject: SubjectOverviewData | null;
   language: LearningLanguage;
   onContinueLearning: () => void;
 }
@@ -16,6 +18,17 @@ export function SubjectOverviewCard({
   language,
   onContinueLearning,
 }: SubjectOverviewCardProps) {
+  if (!subject) {
+    return (
+      <EmptyStateCard
+        variant="card"
+        icon={<BookOpen className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+        title="No active learning track selected"
+        description="Once subjects and curriculum modules are loaded, your subject overview and overall progress will appear here."
+      />
+    );
+  }
+
   const description =
     language === 'hinglish' ? subject.hinglishDescription : subject.description;
 
@@ -25,14 +38,13 @@ export function SubjectOverviewCard({
       className="rounded-card border border-border bg-surface p-card-mobile shadow-card transition-colors duration-200 ease-out sm:p-card-tablet lg:p-card-desktop"
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-        {/* Left: Subject Identity & Overview */}
+        {/* Left: Dynamic Subject Identity & Overview */}
         <div className="flex items-start gap-4 lg:flex-1 lg:min-w-0">
-          <div
-            aria-hidden="true"
-            className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-card-compact border border-warning/30 bg-warning-soft font-mono type-h3 font-bold text-warning-text"
-          >
-            {subject.subjectCode}
-          </div>
+          <SubjectBadgeIcon
+            iconKey={subject.iconKey}
+            shortCode={subject.subjectCode}
+            size="lg"
+          />
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2.5">

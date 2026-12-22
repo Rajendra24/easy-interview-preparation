@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {BookOpen, Briefcase, ChevronRight, Target, Zap} from 'lucide-react';
 import type {DashboardTone, QuickActionItem} from '@/types/dashboard';
 
@@ -35,10 +36,9 @@ const TONE_SURFACE: Record<DashboardTone, {card: string; iconBox: string; arrow:
 
 interface QuickActionsGridProps {
   items: QuickActionItem[];
-  onActionSelect: (item: QuickActionItem) => void;
 }
 
-export function QuickActionsGrid({items, onActionSelect}: QuickActionsGridProps) {
+export function QuickActionsGrid({items}: QuickActionsGridProps) {
   return (
     <section id="quick-actions" aria-label="Quick actions" className="scroll-mt-20">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4 lg:gap-6">
@@ -46,10 +46,9 @@ export function QuickActionsGrid({items, onActionSelect}: QuickActionsGridProps)
           const Icon = ACTION_ICONS[item.icon];
           const tone = TONE_SURFACE[item.tone];
           return (
-            <button
+            <Link
               key={item.id}
-              type="button"
-              onClick={() => onActionSelect(item)}
+              href={item.href || '/dashboard'}
               className={`group flex min-h-control w-full items-center justify-between gap-3 rounded-card border p-card-mobile text-left transition-colors duration-200 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${tone.card}`}
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -69,7 +68,7 @@ export function QuickActionsGrid({items, onActionSelect}: QuickActionsGridProps)
                 strokeWidth={2}
                 aria-hidden="true"
               />
-            </button>
+            </Link>
           );
         })}
       </div>

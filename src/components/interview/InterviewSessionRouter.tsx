@@ -53,7 +53,9 @@ export function InterviewSessionRouter({
     if (!hydrated) return;
 
     if (!parsedView) {
-      router.replace(`/interview/${config.sessionId}?view=setup`);
+      const nextParams = new URLSearchParams(searchParams.toString());
+      nextParams.set('view', 'setup');
+      router.replace(`/interview/${config.sessionId}?${nextParams.toString()}`);
       return;
     }
 
@@ -81,7 +83,7 @@ export function InterviewSessionRouter({
         router.replace(`/interview/${config.sessionId}?view=setup`);
       }
     }
-  }, [config.sessionId, hydrated, parsedView, router, storedSession]);
+  }, [config.sessionId, hydrated, parsedView, router, searchParams, storedSession]);
 
   const handleStartSession = useCallback(
     (sessionConfig: SessionConfiguration) => {
@@ -152,10 +154,15 @@ export function InterviewSessionRouter({
         availableTopics: config.availableTopics,
         selectedTopicIds: effectiveTopicIds,
         difficulty,
+        maxAvailableQuestions: config.availableQuestionCount,
       });
 
       const nextConfig: SessionConfiguration = {
         sessionId: config.sessionId,
+        learningPathId: baseConfig?.learningPathId ?? config.learningPathId,
+        learningPathName:
+          baseConfig?.learningPathName ?? config.learningPathName,
+        adminSubjectId: baseConfig?.adminSubjectId ?? config.adminSubjectId,
         subjectId: config.subjectId,
         subjectName: config.subjectName,
         subjectCode: config.subjectCode,

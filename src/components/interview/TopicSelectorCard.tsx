@@ -10,6 +10,7 @@ import {
   Table2,
 } from 'lucide-react';
 import {DashboardCard} from '@/components/ui/DashboardCard';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {InterviewTopicId, InterviewTopicOption} from '@/types/interview';
 
 interface TopicSelectorCardProps {
@@ -56,16 +57,25 @@ export function TopicSelectorCard({
       title="Choose a Topic"
       icon={<Layers className="h-icon-md w-icon-md" strokeWidth={1.75} />}
       headerAction={
-        <button
-          type="button"
-          onClick={onViewAll}
-          className="inline-flex min-h-control items-center gap-1 rounded-control px-2 type-small font-semibold text-brand hover:bg-subtle whitespace-nowrap transition-colors duration-200 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-        >
-          <span>View All</span>
-          <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-        </button>
+        topics.length > 0 ? (
+          <button
+            type="button"
+            onClick={onViewAll}
+            className="inline-flex min-h-control items-center gap-1 rounded-control px-2 type-small font-semibold text-brand hover:bg-subtle whitespace-nowrap transition-colors duration-200 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          >
+            <span>View All</span>
+            <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+          </button>
+        ) : undefined
       }
     >
+      {topics.length === 0 ? (
+        <EmptyStateCard
+          icon={<Layers className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No interview topics available yet"
+          description="Interview subjects and question banks will appear here once loaded."
+        />
+      ) : (
       <div
         role="radiogroup"
         aria-label="Choose an interview preparation topic"
@@ -119,6 +129,7 @@ export function TopicSelectorCard({
           );
         })}
       </div>
+      )}
     </DashboardCard>
   );
 }

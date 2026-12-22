@@ -1,6 +1,6 @@
 'use client';
 
-import {Layers, Lock, Pencil, SlidersHorizontal} from 'lucide-react';
+import {GraduationCap, Layers, Lock, Pencil, SlidersHorizontal} from 'lucide-react';
 import type {ProfileTabId, ProfileTabOption} from '@/types/profile';
 
 interface ProfileTabsProps {
@@ -11,6 +11,7 @@ interface ProfileTabsProps {
 
 const TAB_ICONS: Record<ProfileTabId, typeof Layers> = {
   overview: Layers,
+  'learning-profile': GraduationCap,
   'edit-profile': Pencil,
   'change-password': Lock,
   preferences: SlidersHorizontal,

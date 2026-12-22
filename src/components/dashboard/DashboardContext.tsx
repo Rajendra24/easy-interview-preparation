@@ -8,12 +8,15 @@ import {
   type ReactNode,
 } from 'react';
 import type {DashboardNavId} from '@/types/dashboard';
+import type {SidebarTrackSummary} from '@/types/navigation';
 
 interface DashboardContextValue {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   activeNav: DashboardNavId;
   setActiveNav: (id: DashboardNavId) => void;
+  trackSummary: SidebarTrackSummary | null;
+  setTrackSummary: (summary: SidebarTrackSummary | null) => void;
   statusMessage: string | null;
   notify: (message: string) => void;
   clearNotice: () => void;
@@ -24,6 +27,7 @@ const DashboardContext = createContext<DashboardContextValue | undefined>(undefi
 export function DashboardProvider({children}: {children: ReactNode}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeNav, setActiveNav] = useState<DashboardNavId>('dashboard');
+  const [trackSummary, setTrackSummary] = useState<SidebarTrackSummary | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const notify = useCallback((message: string) => {
@@ -41,6 +45,8 @@ export function DashboardProvider({children}: {children: ReactNode}) {
         setSearchQuery,
         activeNav,
         setActiveNav,
+        trackSummary,
+        setTrackSummary,
         statusMessage,
         notify,
         clearNotice,

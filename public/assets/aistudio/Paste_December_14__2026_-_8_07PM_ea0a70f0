@@ -1,0 +1,1281 @@
+# Task: Build Admin Edit Subject UI + Connect Edit Navigation — Easy Interview Preparation
+
+## 1. Project Context
+
+We already have an existing **Easy Interview Preparation** application developed using Next.js and TypeScript.
+
+The application contains learner-facing pages and an Admin Panel within the same Next.js project.
+
+We are following the **Admin Panel UI-First Plan v1.1**.
+
+### Completed Admin Pages
+
+1. `/admin/login` — Admin Login
+2. `/admin` — Admin Dashboard (v1.1)
+3. `/admin/categories` — Categories List
+4. `/admin/categories/new` — Add Category / Subcategory
+5. `/admin/categories/[categoryId]` — Edit Category / Subcategory
+6. `/admin/learning-paths` — Learning Paths List
+7. `/admin/learning-paths/new` — Add Learning Path
+8. `/admin/learning-paths/[pathId]` — Edit Learning Path
+9. `/admin/subjects` — Subjects List
+10. `/admin/subjects/new` — Add Subject
+
+### Current Task
+
+Implement the **Edit Subject** page:
+
+`/admin/subjects/[subjectId]`
+
+Additionally, connect the existing Subjects List Edit actions to the correct dynamic route.
+
+This is Page 11 of the 25-page Admin UI plan.
+
+### References
+
+1. **Attached Edit Subject UI Screenshot** — Primary visual reference.
+2. **`docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx`** — Architecture and UI planning reference.
+3. Existing Add Subject page — Reuse form controls, validation, icon picker, Learning Path multi-selection and status selector.
+4. Existing Subjects List page — Reuse Subject master data, mapping data and record IDs.
+5. Existing Admin Sidebar, Header and application design system.
+
+Follow the attached screenshot closely while preserving the existing application's design and architecture.
+
+---
+
+## 2. Strict Existing Application Protection Rules
+
+These rules are mandatory:
+
+1. DO NOT rebuild or restructure the existing application.
+2. DO NOT modify any learner-facing page or component.
+3. DO NOT modify `/admin/login`.
+4. DO NOT redesign the Admin Dashboard.
+5. DO NOT modify completed Categories pages.
+6. DO NOT modify completed Learning Paths pages.
+7. DO NOT redesign the Subjects List.
+8. DO NOT redesign the Add Subject page.
+9. DO NOT duplicate or replace the existing Admin Sidebar or Header.
+10. DO NOT modify global CSS, Tailwind configuration, theme tokens or application-wide styling.
+11. DO NOT introduce unnecessary dependencies or new UI libraries.
+12. DO NOT change unrelated routes or their behavior.
+13. Reuse existing Admin layout and shared UI components.
+14. Reuse Add Subject form components wherever practical.
+15. Keep new logic isolated within the Subjects module.
+16. Preserve Light/Dark mode support.
+17. If changes to shared application files are necessary beyond the permitted integration, explain why and request approval before modifying them.
+
+### Allowed Changes
+
+Only:
+
+- Create the dynamic Edit Subject route.
+- Create necessary isolated Edit Subject components.
+- Reuse or minimally extend Subjects-specific types, utilities and mock data.
+- Connect existing Subjects List Edit actions to the selected Subject ID.
+
+Do not change unrelated functionality.
+
+---
+
+## 3. Updated Content Architecture
+
+Our application follows:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Lessons / Questions**
+
+Examples:
+
+- School Student → Class 10 → CBSE Class 10 → Mathematics
+- College Student → B.Tech → B.Tech CSE → Data Structures
+- Working Professional → Software Development → Frontend Development → JavaScript
+- Job Preparation → Government Exams → SSC CGL → Reasoning
+
+### Critical Subject Architecture Rule
+
+A Subject is a **reusable master record**.
+
+One Subject can be assigned to multiple Learning Paths.
+
+For example:
+
+**JavaScript** can be assigned to:
+
+- Frontend Development
+- B.Tech CSE
+- React Development
+- IT Interview Preparation
+
+**Mathematics** can be assigned to:
+
+- CBSE Class 10
+- CBSE Class 12
+- B.Tech CSE
+- SSC CGL
+
+### Relationship
+
+Subjects and Learning Paths have a many-to-many relationship.
+
+Future database tables:
+
+- `subjects`
+- `learning_paths`
+- `learning_path_subjects`
+
+### Important Rules
+
+- Do not duplicate Subject master records for different Learning Paths.
+- Do not store one mandatory `learningPathId` inside the Subject master record.
+- Do not store mandatory `categoryId` or `subcategoryId` inside the Subject master record.
+- Category and Subcategory information must be derived through Learning Path mappings.
+- Do not add Beginner, Intermediate or Advanced levels to the Subject master form.
+- Updating Subject details must not automatically modify existing Lessons, Questions or other content.
+- Changing Learning Path assignments must not delete the Subject master record or its content.
+
+---
+
+## 4. Dynamic Route and Record Loading
+
+Implement:
+
+`/admin/subjects/[subjectId]`
+
+### Important
+
+The page must load the correct Subject based on the dynamic route parameter.
+
+Example routes:
+
+- `/admin/subjects/subject-001` → Mathematics
+- `/admin/subjects/subject-002` → JavaScript
+- `/admin/subjects/subject-003` → Data Structures
+
+These IDs are examples. Use actual IDs from the existing Subjects List mock dataset.
+
+### Loading Behavior
+
+1. Read `subjectId` from the dynamic route.
+2. Find the matching Subject in the existing Subject master mock dataset.
+3. Load the Subject's name, slug, description, icon and status.
+4. Find all existing Learning Path mappings for the selected Subject.
+5. Prefill the Learning Path checkbox selections using those mapping IDs.
+6. Resolve Category and Subcategory labels through the mapped Learning Paths.
+7. Display the selected Subject's information in the right-side panels.
+
+Do not hardcode JavaScript for every route.
+
+### Invalid Record Handling
+
+If `subjectId` does not match an existing Subject:
+
+Display:
+
+**Subject Not Found**
+
+Description:
+
+`The requested subject could not be found.`
+
+Provide:
+
+**Back to Subjects**
+
+Navigate to:
+
+`/admin/subjects`
+
+Do not silently load another Subject as a fallback.
+
+### Important Route Handling
+
+Make sure:
+
+`/admin/subjects/new`
+
+continues to load the existing Add Subject page.
+
+The dynamic Edit route must not interfere with `/new`.
+
+---
+
+## 5. Page Header
+
+Reuse the existing Admin Sidebar and Header.
+
+### Breadcrumb
+
+`Subjects > Edit Subject`
+
+Clicking Subjects should navigate to:
+
+`/admin/subjects`
+
+### Page Title
+
+**Edit Subject**
+
+### Description
+
+**Update subject details and manage its learning path assignments.**
+
+Use the attached screenshot as the primary visual reference.
+
+---
+
+## 6. Main Page Layout
+
+Use a responsive two-column layout.
+
+### Left Column — Edit Form
+
+Include:
+
+1. Subject Name
+2. Slug
+3. Description
+4. Icon Selection
+5. Assign to Learning Paths
+6. Status
+7. Back, Cancel and Update buttons
+
+### Right Column — Information Panels
+
+Include:
+
+1. Subject Information
+2. Current Learning Path Assignments
+3. Quick Notes
+
+### Design Requirements
+
+- Follow the screenshot's overall proportions.
+- Reuse existing form card styling.
+- Maintain consistent spacing and typography.
+- Use existing border radius and shadow styles.
+- Use existing icons and theme tokens.
+- Do not create another Sidebar or Header.
+
+---
+
+## 7. Subject Name
+
+Field Label:
+
+**Subject Name \***
+
+Example prefilled value:
+
+`JavaScript`
+
+### Requirements
+
+- Required.
+- Editable text input.
+- Minimum 2 characters.
+- Maximum 100 characters.
+- Trim leading and trailing whitespace.
+- Show inline validation errors.
+- Reuse the existing Add Subject validation logic.
+
+### Duplicate Validation
+
+Subject names must be unique within the Subject master catalog.
+
+**Important:** Exclude the currently edited Subject from duplicate validation.
+
+Example:
+
+Current Subject:
+
+- ID: subject-002
+- Name: JavaScript
+
+Keeping the name JavaScript must not trigger a duplicate error.
+
+However, changing the name to Mathematics, if Mathematics already exists as another Subject, should show:
+
+`A subject with this name already exists.`
+
+Use case-insensitive comparison.
+
+---
+
+## 8. Slug
+
+Field Label:
+
+**Slug \***
+
+Example prefilled value:
+
+`javascript`
+
+Helper Text:
+
+`Use lowercase letters, numbers and hyphens only.`
+
+### Requirements
+
+- Required.
+- Editable.
+- Must be unique across Subject master records.
+- Lowercase letters, numbers and hyphens only.
+- No spaces.
+- No special characters.
+- No leading or trailing hyphens.
+- No consecutive hyphens.
+- Show inline validation errors.
+
+Use a validation pattern equivalent to:
+
+```typescript
+/^[a-z0-9]+(?:-[a-z0-9]+)*$/
+```
+
+### Duplicate Validation
+
+Exclude the current Subject from duplicate slug checks.
+
+Keeping the existing slug must not produce an error.
+
+If another Subject already uses the entered slug, show:
+
+`This subject slug already exists.`
+
+### Slug Editing Behavior
+
+- Prefill the existing slug.
+- Allow manual editing.
+- Do not automatically overwrite the existing slug when the Subject Name changes.
+- Preserve the slug unless the user explicitly changes it.
+
+### Important
+
+A Subject slug may eventually be used in URLs.
+
+Do not implement URL migration, redirects or backend slug updates in this UI-only task.
+
+---
+
+## 9. Description
+
+Field Label:
+
+**Description \***
+
+Example prefilled value:
+
+`JavaScript fundamentals to advanced concepts with practical examples.`
+
+### Requirements
+
+- Required.
+- Editable multiline textarea.
+- Maximum 200 characters.
+- Live character counter.
+- Show the existing description when the page loads.
+- Show inline validation errors.
+- Prevent input beyond 200 characters.
+
+Example counter:
+
+`64 / 200`
+
+The counter must reflect the actual text length.
+
+---
+
+## 10. Icon Selection
+
+Field Label:
+
+**Icon \***
+
+Reuse the existing Add Subject icon picker.
+
+Suggested icons:
+
+- Layers
+- Code
+- Monitor
+- Graduation Cap
+- Book Open
+- Database
+- Atom
+- Chart
+- Target
+
+### Behavior
+
+- Prefill the Subject's existing selected icon.
+- Highlight the currently selected icon.
+- Allow choosing another icon.
+- Store the selected icon identifier in form state.
+- Use the existing icon library.
+- Preserve Light/Dark theme support.
+
+### Important
+
+The attached screenshot is a visual reference.
+
+For the JavaScript mock Subject, preselect the actual icon stored in the existing Subject master record, even if it differs from the icon highlighted in the screenshot.
+
+Do not change the stored icon merely to match the screenshot.
+
+### Optional Plus Icon
+
+If the Add Subject form already supports additional predefined icons, reuse that behavior.
+
+Do not implement icon uploads or file storage.
+
+---
+
+## 11. Assign to Learning Paths
+
+Field Label:
+
+**Assign to Learning Paths \***
+
+Helper Text:
+
+`Select one or more learning paths where this subject will be available.`
+
+This is the most important section of the Edit Subject page.
+
+### UI Structure
+
+Follow the attached screenshot.
+
+Create a bordered selection panel containing:
+
+1. Search Learning Paths input.
+2. Filter by Category dropdown.
+3. Scrollable Learning Paths list.
+4. Multiple selection checkboxes.
+5. Category and Subcategory labels.
+6. Selected Learning Paths count.
+
+### Example Learning Paths
+
+| Learning Path | Category | Subcategory |
+|---|---|---|
+| Frontend Development | Working Professional | Software Development |
+| B.Tech CSE | College Student | B.Tech |
+| React Development | Working Professional | Software Development |
+| CBSE Class 10 | School Student | Class 10 |
+| SSC CGL | Job Preparation | Government Exams |
+
+Use actual existing Learning Path records and IDs.
+
+### Initial Selection
+
+When editing a Subject:
+
+- Load its existing Learning Path mappings.
+- Preselect all mapped Learning Paths.
+- Leave unrelated Learning Paths unchecked.
+
+### Important
+
+Do not use the screenshot's checkbox selection as the source of truth.
+
+The screenshot visually shows three checked items, while the information panel lists five current assignments.
+
+The actual implementation must use the existing mapping dataset consistently.
+
+For example, if JavaScript has five mapped Learning Paths:
+
+- All five must be selected initially.
+- The selected count must show 5.
+- The Current Learning Path Assignments panel must show the same five.
+
+Do not display inconsistent counts or selections.
+
+---
+
+## 12. Learning Path Checkbox Behavior
+
+### Requirements
+
+- Allow multiple Learning Path selections.
+- Store selected Learning Path IDs in an array or Set.
+- Checking a new Learning Path adds its ID.
+- Unchecking an existing Learning Path removes its ID.
+- Do not duplicate selected IDs.
+- Preserve selections when search changes.
+- Preserve selections when Category filter changes.
+- Use accessible checkbox controls.
+
+### Example
+
+Initial assignments:
+
+- Frontend Development
+- B.Tech CSE
+- React Development
+
+User adds:
+
+- CBSE Class 10
+
+New pending selection:
+
+- Frontend Development
+- B.Tech CSE
+- React Development
+- CBSE Class 10
+
+User removes:
+
+- B.Tech CSE
+
+Final pending selection:
+
+- Frontend Development
+- React Development
+- CBSE Class 10
+
+Only the selected Subject's pending assignments should change.
+
+Do not modify another Subject's mappings.
+
+---
+
+## 13. Search Learning Paths
+
+Placeholder:
+
+`Search learning paths...`
+
+### Search Fields
+
+Filter by:
+
+- Learning Path Name
+- Category Name
+- Subcategory Name
+
+### Important
+
+Search must only affect visible options.
+
+It must NOT clear selected Learning Paths.
+
+### Example
+
+1. Open JavaScript Subject.
+2. Existing mappings are preselected.
+3. Search for React.
+4. React Development appears.
+5. Clear search.
+6. All original selections remain intact.
+
+---
+
+## 14. Filter Learning Paths by Category
+
+Label:
+
+**Filter by Category**
+
+Default:
+
+`All Categories`
+
+Options:
+
+- All Categories
+- School Student
+- College Student
+- Working Professional
+- Job Preparation
+
+### Requirements
+
+- Use existing Category master mock data.
+- Derive Learning Path Category through Subcategory relationships.
+- Use stable Category IDs.
+- Preserve selections when the filter changes.
+- Do not create a conflicting Category dataset.
+
+### Important
+
+This Category filter only changes the visible Learning Path options.
+
+It does not assign the Subject directly to a Category.
+
+---
+
+## 15. Selected Learning Paths Summary
+
+Below the selection panel, display:
+
+`X learning paths selected`
+
+Example:
+
+`5 learning paths selected`
+
+### Requirements
+
+- Count unique selected Learning Path IDs.
+- Include selections hidden by the current search/filter.
+- Update immediately when checkboxes change.
+- Keep the count consistent with the current pending form state.
+
+### Validation
+
+Require at least one selected Learning Path.
+
+If the user removes all assignments, show:
+
+`Please select at least one learning path.`
+
+This follows the existing Add Subject form validation rule.
+
+---
+
+## 16. Status Selection
+
+Field Label:
+
+**Status \***
+
+Options:
+
+- Published
+- Draft
+- In Review
+- Archived
+
+### Requirements
+
+- Prefill the selected Subject's existing status.
+- Allow selecting exactly one status.
+- Use existing radio controls and status badges.
+- Preserve Light/Dark theme styling.
+
+### Important
+
+This is a UI-only implementation.
+
+Changing the status must not publish, archive or modify backend content.
+
+---
+
+## 17. Right Panel — Subject Information
+
+Create an information card titled:
+
+**Subject Information**
+
+Display:
+
+- Subject Icon
+- Subject Name
+- Current saved Status
+- Assigned Learning Paths count
+- Created On
+- Last Updated
+
+### Example
+
+**JavaScript**
+
+Status: Published
+
+Assigned Learning Paths: 5
+
+Created On: Jan 08, 2025, 11:20 AM
+
+Last Updated: Jan 16, 2025, 04:10 PM
+
+### Requirements
+
+- Use record-specific mock data.
+- Derive the assignment count from the Subject's saved mapping records.
+- Do not hardcode JavaScript for every route.
+- Use existing metadata when available.
+- If dates are unavailable, use clearly defined record-specific mock metadata.
+- Do not invent real backend timestamps.
+
+### Saved vs Unsaved State
+
+The information card should represent the currently saved mock Subject record.
+
+Unsaved form edits should not silently change its saved metadata.
+
+---
+
+## 18. Right Panel — Current Learning Path Assignments
+
+Create a card titled:
+
+**Current Learning Path Assignments (X)**
+
+Display the selected Subject's currently saved Learning Path mappings.
+
+### Example
+
+For JavaScript:
+
+- Frontend Development — Working Professional → Software Development
+- B.Tech CSE — College Student → B.Tech
+- React Development — Working Professional → Software Development
+- Data Structures — College Student → B.Tech
+- Web Development — Working Professional → Software Development
+
+### Important Data Rule
+
+The names above are illustrative only.
+
+Use actual valid Learning Path records from the existing mock dataset.
+
+Do not treat a Subject named Data Structures as a Learning Path unless a distinct Learning Path record with that name actually exists.
+
+Do not invent mappings merely to reproduce the screenshot.
+
+### Card Requirements
+
+Each assignment row should display:
+
+- Learning Path icon
+- Learning Path name
+- Category
+- Subcategory
+- Optional navigation icon
+
+### Navigation
+
+If the Learning Path Edit route exists, clicking the navigation icon may open:
+
+`/admin/learning-paths/{learningPathId}`
+
+Use the actual Learning Path ID.
+
+Do not navigate every assignment to the same hardcoded route.
+
+### Saved vs Pending Assignments
+
+This card represents the currently saved mock mappings.
+
+Checkbox changes in the form are pending edits.
+
+Do not silently update the saved assignment panel before the user clicks Update.
+
+If the existing UI-only mock state supports updating saved mappings, refresh the panel after a successful mock update.
+
+Otherwise, retain the saved mock panel and clearly indicate that the update was only validated.
+
+---
+
+## 19. Right Panel — Quick Notes
+
+Create a card titled:
+
+**Quick Notes**
+
+Display:
+
+- A Subject can be assigned to multiple Learning Paths.
+- Updating Subject details will not automatically modify existing content.
+- Learning Path assignments can be added or removed.
+- The Subject remains a reusable master record.
+
+### Requirements
+
+- Use existing card styles.
+- Use check icons.
+- Preserve Light/Dark mode.
+- Informational only.
+
+---
+
+## 20. Form Action Buttons
+
+At the bottom of the form, display three buttons.
+
+### A. Back to Subjects
+
+Label:
+
+**Back to Subjects**
+
+Include a left-arrow icon.
+
+Navigate to:
+
+`/admin/subjects`
+
+### B. Cancel
+
+Label:
+
+**Cancel**
+
+Behavior:
+
+- Discard unsaved local changes.
+- Return to `/admin/subjects`.
+- Do not modify mock Subject data or mappings.
+
+### C. Update Subject
+
+Label:
+
+**Update Subject**
+
+Include a Save icon.
+
+### Validation on Update
+
+When clicked:
+
+1. Validate Subject Name.
+2. Validate Slug.
+3. Validate Description.
+4. Validate Icon.
+5. Validate Learning Path selections.
+6. Validate Status.
+7. Check duplicate Subject Name, excluding the current Subject.
+8. Check duplicate Slug, excluding the current Subject.
+9. Show inline errors when invalid.
+
+### Valid Update Behavior
+
+This is UI-first development.
+
+When validation succeeds:
+
+- Update only the selected Subject in client-side mock state if the existing mock-data architecture supports it.
+- Update only the selected Subject's Learning Path mappings if shared client-side state supports this.
+- Preserve the Subject's stable ID.
+- Do not duplicate the Subject master record.
+- Do not modify other Subjects.
+- Do not delete Lessons, Questions or other content.
+- Do not call backend APIs.
+- Do not claim permanent persistence.
+
+### Success Feedback
+
+If client-side mock state is updated:
+
+`Subject updated successfully (UI demo — changes are not permanently saved).`
+
+If the form is only validated:
+
+`Subject changes validated successfully (UI demo — not saved permanently).`
+
+Do not show misleading database save confirmations.
+
+---
+
+## 21. Unsaved Changes Handling
+
+Track whether the form differs from the initial loaded Subject values.
+
+Compare:
+
+- Subject Name
+- Slug
+- Description
+- Icon
+- Status
+- Selected Learning Path IDs
+
+### Important
+
+Learning Path ID comparison should be order-independent.
+
+For example:
+
+`["path-001", "path-002"]`
+
+and
+
+`["path-002", "path-001"]`
+
+represent the same assignment set.
+
+Do not mark the form as changed only because the selection order differs.
+
+### Requirements
+
+- Detect actual changes.
+- Disable Update when no changes exist, if consistent with existing form behavior.
+- Cancel discards changes.
+- Do not reset fields unexpectedly.
+- Do not overwrite another Subject's data.
+
+If the application already has an unsaved-changes confirmation pattern, reuse it.
+
+Do not introduce a new global navigation-blocking system.
+
+---
+
+## 22. Connect Subjects List Edit Navigation
+
+The existing page is:
+
+`/admin/subjects`
+
+It contains Edit actions in List View and Grid View.
+
+### Required Behavior
+
+Clicking Edit should navigate to:
+
+`/admin/subjects/{selectedSubjectId}`
+
+Examples:
+
+- Mathematics → `/admin/subjects/subject-001`
+- JavaScript → `/admin/subjects/subject-002`
+- Data Structures → `/admin/subjects/subject-003`
+
+Use actual IDs from the existing Subjects mock dataset.
+
+### Requirements
+
+- Preserve the existing Edit icon.
+- Preserve the existing table design.
+- Preserve search, filters, list/grid toggle and pagination.
+- Ensure Edit works in List View.
+- Ensure Edit works in Grid View.
+- Do not hardcode the same ID for every Subject.
+- Do not redesign the Subjects List.
+
+Only make the minimal navigation changes necessary.
+
+---
+
+## 23. Suggested TypeScript Data Structure
+
+Reuse existing Subject types.
+
+### Subject Master Model
+
+```typescript
+type ContentStatus =
+  | "draft"
+  | "in_review"
+  | "published"
+  | "archived";
+
+interface Subject {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  icon: string;
+  status: ContentStatus;
+  createdAt?: string;
+  updatedAt?: string;
+}
+```
+
+### Learning Path Mapping Model
+
+```typescript
+interface LearningPathSubject {
+  learningPathId: string;
+  subjectId: string;
+}
+```
+
+### Edit Subject Form Model
+
+```typescript
+interface EditSubjectFormData {
+  name: string;
+  slug: string;
+  description: string;
+  icon: string;
+  status: ContentStatus;
+  learningPathIds: string[];
+}
+```
+
+### Important
+
+- `learningPathIds` represents pending form selections.
+- The Subject master model remains independent.
+- Learning Path relationships belong in mapping records.
+- Category and Subcategory are derived through Learning Paths.
+- Do not add mandatory Category/Subcategory fields to the Subject master model.
+- Do not introduce difficulty levels in the Subject master model.
+
+---
+
+## 24. Shared Mock Data Consistency
+
+Inspect existing mock data used by:
+
+- Categories List
+- Learning Paths List
+- Subjects List
+- Add Subject
+
+### Requirements
+
+- Reuse existing Category IDs.
+- Reuse existing Subcategory IDs.
+- Reuse existing Learning Path IDs.
+- Reuse existing Subject IDs.
+- Reuse existing Subject-to-Learning-Path mapping records.
+- Do not create conflicting duplicate datasets.
+- Derive assignment labels through the existing hierarchy.
+- Ensure every mapping references valid records.
+
+### Important
+
+If the existing mock data differs from the screenshot, prioritize actual existing project data.
+
+Do not silently modify completed Categories or Learning Paths pages.
+
+If shared data changes are necessary, explain them and request approval first.
+
+---
+
+## 25. Component Reuse
+
+Reuse existing components wherever practical:
+
+- Admin Layout
+- Admin Sidebar
+- Admin Header
+- Form Card
+- Text Input
+- Textarea
+- Icon Picker
+- Status Selector
+- Search Input
+- Select Dropdown
+- Checkbox
+- Buttons
+- Validation Messages
+- Information Cards
+
+Suggested new components, only if necessary:
+
+- `EditSubjectForm`
+- `SubjectInformationPanel`
+- `CurrentLearningPathAssignments`
+
+Reuse the existing `LearningPathMultiSelect` component from Add Subject if available.
+
+Do not duplicate the entire Add Subject form unnecessarily.
+
+Keep components isolated within the Subjects module.
+
+---
+
+## 26. Responsive Design
+
+Support:
+
+- Desktop: 1440px+
+- Laptop: 1024px
+- Tablet: 768px
+- Mobile: 375px and 430px
+
+### Requirements
+
+- Desktop: Two-column layout.
+- Tablet: Adjust or stack columns.
+- Mobile: Single-column layout.
+- Form fields must use available width.
+- Icon picker must wrap.
+- Learning Path selection panel must remain usable.
+- Checkbox list must scroll within its container.
+- Status options must wrap.
+- Action buttons must remain accessible.
+- Right-side information cards must stack cleanly.
+- Reuse existing mobile Admin Sidebar behavior.
+- Avoid page-level horizontal overflow.
+
+---
+
+## 27. Light and Dark Theme
+
+The application already supports Light and Dark modes.
+
+Requirements:
+
+- Use existing CSS variables and theme tokens.
+- Do not create a separate theme system.
+- Ensure inputs, dropdowns, checkboxes, cards, icons, badges and buttons work in both themes.
+- Use the attached screenshot as the Light Theme visual reference.
+- Derive Dark Theme styling from the existing application.
+- Preserve the existing theme toggle behavior.
+
+---
+
+## 28. UI-First Implementation Scope
+
+This task is frontend UI only.
+
+Use existing static/mock data.
+
+DO NOT:
+
+- Connect PostgreSQL or another database.
+- Create or modify APIs.
+- Implement real Subject CRUD.
+- Implement backend Learning Path mapping persistence.
+- Implement backend publishing.
+- Change authentication.
+- Create new Subject content management pages.
+- Modify completed Categories pages.
+- Modify completed Learning Paths pages.
+- Redesign Subjects List.
+- Redesign Add Subject.
+- Modify Dashboard or Login.
+- Modify learner-facing pages.
+- Install unnecessary dependencies.
+
+Implement only:
+
+1. Dynamic Edit Subject page.
+2. Correct Subject record loading.
+3. Prefilled Subject form.
+4. Prefilled Learning Path assignments.
+5. Searchable Learning Path multi-selection.
+6. Category filtering.
+7. Subject Name and Slug validation.
+8. Icon and Status editing.
+9. UI-only update feedback.
+10. Record-specific information panels.
+11. Subjects List Edit navigation.
+12. Breadcrumb, Back and Cancel navigation.
+
+---
+
+## 29. Navigation and Functionality Testing
+
+### Flow A — Edit Selected Subject
+
+1. Open `/admin/subjects`.
+2. Click Edit on JavaScript.
+3. Navigate to its dynamic route.
+4. Display JavaScript's prefilled data.
+5. Display its existing Learning Path assignments.
+
+### Flow B — Edit Another Subject
+
+1. Return to Subjects List.
+2. Click Edit on Mathematics.
+3. Navigate to its unique route.
+4. Display Mathematics data, not JavaScript data.
+5. Display Mathematics's own Learning Path assignments.
+
+### Flow C — Learning Path Selection
+
+1. Open JavaScript.
+2. Verify existing mappings are preselected.
+3. Add another Learning Path.
+4. Remove an existing Learning Path.
+5. Verify the selected count updates correctly.
+
+### Flow D — Search and Selection Persistence
+
+1. Select a Learning Path.
+2. Search for another Learning Path.
+3. Select it.
+4. Clear search.
+5. Verify both selections remain checked.
+
+### Flow E — Category Filter
+
+1. Select Working Professional.
+2. Verify only matching Learning Paths appear.
+3. Change to College Student.
+4. Verify previous selections remain intact.
+
+### Flow F — Duplicate Validation
+
+1. Keep the original Subject Name.
+2. Verify no duplicate error.
+3. Enter another existing Subject Name.
+4. Verify duplicate validation error.
+5. Repeat for Slug.
+
+### Flow G — Required Field Validation
+
+1. Clear a required field.
+2. Click Update.
+3. Verify inline validation errors.
+4. Enter valid values.
+5. Verify validation succeeds.
+
+### Flow H — Invalid Subject ID
+
+1. Open `/admin/subjects/invalid-id`.
+2. Display Subject Not Found.
+3. Click Back to Subjects.
+4. Return to Subjects List.
+
+### Flow I — Existing Add Route
+
+1. Open `/admin/subjects/new`.
+2. Verify Add Subject still works correctly.
+
+### Flow J — Cancel
+
+1. Open Edit Subject.
+2. Modify fields and assignments.
+3. Click Cancel.
+4. Return to Subjects List.
+5. Verify no permanent changes were made.
+
+---
+
+## 30. Final Verification
+
+Before finishing, verify:
+
+- `/admin/subjects/[subjectId]` loads correctly.
+- Different Subject IDs load different records.
+- Invalid IDs show Subject Not Found.
+- Existing Add Subject route still works.
+- Subject Name is prefilled.
+- Slug is prefilled.
+- Description is prefilled.
+- Existing Icon is selected.
+- Existing Status is selected.
+- Existing Learning Path mappings are preselected.
+- Search preserves selections.
+- Category filter preserves selections.
+- Selected count is accurate.
+- Duplicate validation excludes the current Subject.
+- Slug validation works.
+- Description counter works.
+- Unsaved changes are detected correctly.
+- Update button shows accurate UI demo feedback.
+- Subject Information panel is record-specific.
+- Current Learning Path Assignments panel is consistent with saved mock data.
+- Edit navigation works from List View.
+- Edit navigation works from Grid View.
+- Breadcrumb, Back and Cancel work.
+- Light/Dark mode works.
+- Responsive layout works.
+- No TypeScript or build errors.
+- No unnecessary dependencies.
+- Existing completed pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output
+
+Provide:
+
+1. Summary of implementation.
+2. List of created and modified files.
+3. Confirmation that dynamic Subject loading works.
+4. Confirmation that Learning Path mappings are correctly preselected.
+5. Confirmation that search and filters preserve selections.
+6. Confirmation that duplicate validation excludes the current Subject.
+7. Confirmation that existing pages remain unchanged.
+8. Any pending features or limitations.
+
+**Implement ONLY the Edit Subject UI at `/admin/subjects/[subjectId]` and the minimal required Edit navigation integration. Preserve all existing application pages and completed Admin modules.**

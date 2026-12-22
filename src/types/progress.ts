@@ -1,4 +1,12 @@
 import type {
+  LearnCategoryOption,
+  LearningLanguage,
+  LearnPathOption,
+  LearnSubcategoryOption,
+  LearnSubjectOption,
+  LearnUserContext,
+} from '@/types/learn';
+import type {
   AppHeaderUser,
   AppNavItem,
   AppNotification,
@@ -91,6 +99,12 @@ export interface ProgressPageData {
   user: AppHeaderUser;
   navigation: AppNavItem[];
   notifications: AppNotification[];
+  categoriesMaster?: LearnCategoryOption[];
+  subcategoriesMaster?: LearnSubcategoryOption[];
+  learningPaths?: LearnPathOption[];
+  subjectCatalog?: Record<string, LearnSubjectOption>;
+  userContext?: LearnUserContext;
+  defaultLanguage?: LearningLanguage;
   bannerTitle: string;
   bannerSubtitle: string;
   bannerPillars: ProgressBannerPillar[];
@@ -100,7 +114,7 @@ export interface ProgressPageData {
   topicPerformance: TopicPerformanceItem[];
   recentTests: RecentTestPerformanceItem[];
   achievements: AchievementItem[];
-  nextGoal: NextLearningGoal;
+  nextGoal: NextLearningGoal | null;
 }
 
 export type HistoryTabId = 'overview' | 'history' | 'topics' | 'improvement';

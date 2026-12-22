@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {ProfileView} from '@/components/profile/ProfileView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getProfilePageData} from '@/services/profileService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProfilePage() {
-  const data = getProfilePageData();
-  return <ProfileView data={data} />;
+  const isMockData = IS_MOCK_DATA;
+  const data = getProfilePageData(isMockData);
+  return <ProfileView data={data} isMockData={isMockData} />;
 }

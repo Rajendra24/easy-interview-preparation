@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {RevisionView} from '@/components/revision/RevisionView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getRevisionPageData} from '@/services/revisionService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function RevisionPage() {
-  const data = getRevisionPageData();
-  return <RevisionView data={data} />;
+  const isMockData = IS_MOCK_DATA;
+  const data = getRevisionPageData(isMockData);
+  return <RevisionView data={data} isMockData={isMockData} />;
 }

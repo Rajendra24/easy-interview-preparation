@@ -2,6 +2,7 @@
 
 import {ArrowRight, Clock} from 'lucide-react';
 import {DashboardCard} from '@/components/ui/DashboardCard';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {RecentActivityItem} from '@/types/profile';
 
 interface RecentActivityCardProps {
@@ -30,6 +31,8 @@ export function RecentActivityCard({
   onSelectActivity,
   onClearSearch,
 }: RecentActivityCardProps) {
+  const hasSearch = searchQuery.trim().length > 0;
+
   return (
     <DashboardCard
       title="Recent Activity"
@@ -92,13 +95,13 @@ export function RecentActivityCard({
             );
           })}
         </ol>
-      ) : (
+      ) : hasSearch ? (
         <div className="rounded-card-compact border border-border bg-canvas/60 p-card-desktop text-center">
           <p className="type-small font-semibold text-ink">
             No recent activity matched &ldquo;{searchQuery}&rdquo;.
           </p>
           <p className="mt-1 type-caption text-ink-secondary">
-            Try searching for Arrays, Basics, Functions, or Variables.
+            Try searching for another keyword or clear your search query.
           </p>
           <button
             type="button"
@@ -108,6 +111,14 @@ export function RecentActivityCard({
             Clear search
           </button>
         </div>
+      ) : (
+        <EmptyStateCard
+          icon={<Clock className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No recent activity yet"
+          description="Your completed lessons, practice tests, and revision milestones will appear here."
+          actionLabel="Explore Learn Tracks"
+          actionHref="/learn"
+        />
       )}
     </DashboardCard>
   );

@@ -23,6 +23,7 @@ import type {
 interface StudyPreferencesCardProps {
   preferences: StudyPreferencesState;
   onChangePreferences: (next: StudyPreferencesState, changedLabel: string) => void;
+  subjectOptions?: SelectDropdownOption<string>[];
 }
 
 const THEME_OPTIONS: SelectDropdownOption<Theme>[] = [
@@ -35,8 +36,8 @@ const LANGUAGE_OPTIONS: SelectDropdownOption<StudyLanguagePreference>[] = [
   {value: 'hinglish', label: 'Hinglish'},
 ];
 
-const SUBJECT_OPTIONS: SelectDropdownOption<'javascript'>[] = [
-  {value: 'javascript', label: 'JavaScript'},
+const FALLBACK_SUBJECT_OPTIONS: SelectDropdownOption<string>[] = [
+  {value: 'subject-002', label: 'JavaScript'},
 ];
 
 const LEVEL_OPTIONS: SelectDropdownOption<StudyLevelPreference>[] = [
@@ -48,9 +49,19 @@ const LEVEL_OPTIONS: SelectDropdownOption<StudyLevelPreference>[] = [
 export function StudyPreferencesCard({
   preferences,
   onChangePreferences,
+  subjectOptions,
 }: StudyPreferencesCardProps) {
   const {theme, mounted, setTheme} = useTheme();
   const activeThemeValue: Theme = mounted ? theme : 'light';
+  const resolvedSubjectOptions =
+    subjectOptions && subjectOptions.length > 0
+      ? subjectOptions
+      : FALLBACK_SUBJECT_OPTIONS;
+  const selectedSubjectValue = resolvedSubjectOptions.some(
+    (opt) => opt.value === preferences.defaultSubject,
+  )
+    ? preferences.defaultSubject
+    : resolvedSubjectOptions[0].value;
 
   return (
     <DashboardCard
@@ -173,10 +184,13 @@ export function StudyPreferencesCard({
           <SelectDropdown
             id="pref-subject"
             ariaLabel="Default topic preference"
-            value={preferences.defaultSubject}
-            options={SUBJECT_OPTIONS}
-            onChange={() =>
-              onChangePreferences(preferences, 'Default Topic')
+            value={selectedSubjectValue}
+            options={resolvedSubjectOptions}
+            onChange={(nextSubject) =>
+              onChangePreferences(
+                {...preferences, defaultSubject: nextSubject},
+                'Default Topic',
+              )
             }
             className="w-44 shrink-0"
           />

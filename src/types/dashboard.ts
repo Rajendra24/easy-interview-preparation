@@ -1,4 +1,12 @@
 import type {
+  LearnCategoryOption,
+  LearnPathOption,
+  LearnSubcategoryOption,
+  LearnSubjectOption,
+  LearnUserContext,
+  LearningLanguage,
+} from '@/types/learn';
+import type {
   AppHeaderUser,
   AppNavId,
   AppNavItem,
@@ -23,6 +31,7 @@ export interface QuickActionItem {
   subtitle: string;
   tone: DashboardTone;
   targetSectionId: string;
+  href: string;
   icon: 'learn' | 'practice' | 'interview' | 'revision';
 }
 
@@ -32,12 +41,15 @@ export interface LearningProgressSummary {
   inProgressCount: number;
   notStartedCount: number;
   trackLabel: string;
+  unitLabel?: string;
 }
 
 export interface PracticeTestStats {
   testsTaken: number;
   passed: number;
   toImprove: number;
+  availableTests?: number;
+  completedTests?: number;
 }
 
 export interface LearningStreakSummary {
@@ -55,16 +67,29 @@ export interface ContinueLearningModule {
   moduleSubtitle: string;
   progressPercent: number;
   estimatedMinutes: number;
+  subjectSlug?: string;
+  levelSlug?: string;
+  sectionSlug?: string;
+  href: string;
 }
 
 export interface UpcomingTestItem {
   id: string;
+  testId?: string;
   title: string;
   scheduledDate: string;
+  isScheduled?: boolean;
   durationMinutes: number;
   levelLabel: string;
   questionCount: number;
+  href: string;
 }
+
+export type RecommendedTopicTargetType =
+  | 'lesson'
+  | 'interview'
+  | 'practice'
+  | 'revision';
 
 export interface RecommendedTopicItem {
   id: string;
@@ -73,6 +98,15 @@ export interface RecommendedTopicItem {
   title: string;
   description: string;
   sectionLabel: string;
+  targetType?: RecommendedTopicTargetType;
+  subjectSlug?: string;
+  levelSlug?: string;
+  sectionSlug?: string;
+  sessionId?: string;
+  testId?: string;
+  revisionTopicId?: string;
+  href: string;
+  available?: boolean;
 }
 
 export interface DashboardData {
@@ -84,6 +118,12 @@ export interface DashboardData {
   practiceStats: PracticeTestStats;
   streak: LearningStreakSummary;
   continueLearning: ContinueLearningModule[];
-  upcomingTest: UpcomingTestItem;
+  upcomingTest: UpcomingTestItem | null;
   recommendedTopics: RecommendedTopicItem[];
+  defaultLanguage?: LearningLanguage;
+  userContext?: LearnUserContext;
+  categoriesMaster?: LearnCategoryOption[];
+  subcategoriesMaster?: LearnSubcategoryOption[];
+  learningPaths?: LearnPathOption[];
+  subjectCatalog?: Record<string, LearnSubjectOption>;
 }

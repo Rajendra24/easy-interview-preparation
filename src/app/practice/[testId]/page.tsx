@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {Suspense} from 'react';
 import {AlertCircle, ArrowLeft} from 'lucide-react';
 import {PracticeTestWorkspace} from '@/components/practice/test/PracticeTestWorkspace';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getPracticeTestById} from '@/services/practiceService';
 
 interface PracticeTestPageProps {
@@ -12,10 +13,18 @@ interface PracticeTestPageProps {
 export async function generateMetadata({
   params,
 }: PracticeTestPageProps): Promise<Metadata> {
+  const isMockData = IS_MOCK_DATA;
   const {testId} = await params;
-  const test = getPracticeTestById(testId);
+  const test = getPracticeTestById(testId, isMockData);
 
   if (!test) {
+    if (isMockData && testId.toLowerCase().startsWith('custom-')) {
+      return {
+        title: 'Custom Practice Test | Easy Interview Preparation',
+        description: 'Personalized custom practice test built from published subject questions.',
+      };
+    }
+
     return {
       title: 'Practice Test Not Found | Easy Interview Preparation',
       description: 'The requested practice test could not be found.',
@@ -31,10 +40,13 @@ export async function generateMetadata({
 export default async function PracticeTestPage({
   params,
 }: PracticeTestPageProps) {
+  const isMockData = IS_MOCK_DATA;
   const {testId} = await params;
-  const test = getPracticeTestById(testId);
+  const test = getPracticeTestById(testId, isMockData);
+  const isClientCustomTest =
+    !test && isMockData && testId.toLowerCase().startsWith('custom-');
 
-  if (!test) {
+  if (!test && !isClientCustomTest) {
     return (
       <section
         aria-labelledby="test-not-found-heading"
@@ -80,7 +92,7 @@ export default async function PracticeTestPage({
         </div>
       }
     >
-      <PracticeTestWorkspace test={test} />
+      <PracticeTestWorkspace test={test} testId={testId} />
     </Suspense>
   );
 }

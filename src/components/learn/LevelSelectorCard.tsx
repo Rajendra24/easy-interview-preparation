@@ -1,6 +1,7 @@
 'use client';
 
 import {BarChart3, Rocket, Sprout, Target} from 'lucide-react';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {LearningLevelId, LearningLevelOption} from '@/types/learn';
 
 interface LevelSelectorCardProps {
@@ -51,6 +52,15 @@ export function LevelSelectorCard({
         </div>
 
         {/* Radio Options */}
+        {levels.length === 0 ? (
+          <div className="flex-1">
+            <EmptyStateCard
+              icon={<Target className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+              title="No difficulty levels loaded"
+              description="Available learning levels will appear here once tracks are connected."
+            />
+          </div>
+        ) : (
         <div
           role="radiogroup"
           aria-labelledby="choose-level-heading"
@@ -114,6 +124,7 @@ export function LevelSelectorCard({
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );

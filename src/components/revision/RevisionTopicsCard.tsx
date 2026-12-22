@@ -15,6 +15,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import {DashboardCard} from '@/components/ui/DashboardCard';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {
   RevisionTopicIconKey,
   RevisionTopicItem,
@@ -26,6 +27,7 @@ interface RevisionTopicsCardProps {
   totalMatchingCount: number;
   showAll: boolean;
   searchQuery: string;
+  subjectName?: string;
   onToggleShowAll: () => void;
   onSelectTopic: (topic: RevisionTopicItem) => void;
   onClearSearch: () => void;
@@ -98,10 +100,13 @@ export function RevisionTopicsCard({
   totalMatchingCount,
   showAll,
   searchQuery,
+  subjectName,
   onToggleShowAll,
   onSelectTopic,
   onClearSearch,
 }: RevisionTopicsCardProps) {
+  const hasSearch = searchQuery.trim().length > 0;
+
   return (
     <DashboardCard
       id="revision-by-topics"
@@ -120,9 +125,13 @@ export function RevisionTopicsCard({
         ) : undefined
       }
     >
-      <p className="-mt-2 mb-4 type-caption text-ink-secondary">
-        All revision topics for JavaScript Beginner.
-      </p>
+      {(topics.length > 0 || hasSearch) && (
+        <p className="-mt-2 mb-4 type-caption text-ink-secondary">
+          {subjectName
+            ? `All revision topics for ${subjectName}.`
+            : 'All revision topics for your active learning track.'}
+        </p>
+      )}
 
       {topics.length > 0 ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -156,13 +165,13 @@ export function RevisionTopicsCard({
             </button>
           ))}
         </div>
-      ) : (
+      ) : hasSearch ? (
         <div className="rounded-card-compact border border-border bg-canvas/60 p-card-desktop text-center">
           <p className="type-small font-semibold text-ink">
             No revision topics matched &ldquo;{searchQuery}&rdquo;.
           </p>
           <p className="mt-1 type-caption text-ink-secondary">
-            Try searching for Basics, Functions, Arrays, Async, ES6+, DOM, or Error Handling.
+            Try searching for another keyword or clear your search query.
           </p>
           <button
             type="button"
@@ -172,6 +181,12 @@ export function RevisionTopicsCard({
             Clear search
           </button>
         </div>
+      ) : (
+        <EmptyStateCard
+          icon={<Layers className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No revision topics yet"
+          description="No revision topics are available for this subject."
+        />
       )}
     </DashboardCard>
   );

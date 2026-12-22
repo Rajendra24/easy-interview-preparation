@@ -6,6 +6,7 @@ import {AlertCircle, Eye, EyeOff} from 'lucide-react';
 interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   labelIcon?: ReactNode;
+  leftIcon?: ReactNode;
   hint?: string;
   error?: string;
   showRequiredMark?: boolean;
@@ -14,6 +15,7 @@ interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 export function FormField({
   label,
   labelIcon,
+  leftIcon,
   hint,
   error,
   showRequiredMark = false,
@@ -51,6 +53,15 @@ export function FormField({
       </label>
 
       <div className="relative flex items-center">
+        {leftIcon && (
+          <span
+            className="pointer-events-none absolute left-3.5 inline-flex shrink-0 text-ink-secondary"
+            aria-hidden="true"
+          >
+            {leftIcon}
+          </span>
+        )}
+
         <input
           id={inputId}
           type={resolvedType}
@@ -60,6 +71,7 @@ export function FormField({
             'w-full min-h-control rounded-control border bg-surface px-4 type-small text-ink placeholder:text-ink-muted transition-colors duration-200 ease-out',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:border-brand',
             'disabled:opacity-60 disabled:cursor-not-allowed',
+            leftIcon ? 'pl-11' : '',
             isPassword ? 'pr-12' : '',
             error ? 'border-error focus-visible:ring-error' : 'border-border hover:border-brand/50',
             className,

@@ -14,6 +14,7 @@ import {
   Shield,
   Terminal,
 } from 'lucide-react';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {
   LearningLanguage,
   LearnSubjectIconKey,
@@ -135,11 +136,18 @@ export function SubjectSelectorCard({
       </div>
 
       {/* Primary Subject Grid + More Trigger (2 cols mobile, 4 cols tablet, 7 cols desktop) */}
-      <div
-        role="radiogroup"
-        aria-labelledby="choose-subject-heading"
-        className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 xl:grid-cols-7"
-      >
+      {subjects.length === 0 ? (
+        <EmptyStateCard
+          icon={<Layers className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No subjects available yet"
+          description="Learning subjects and tracks will appear here once curriculum data is connected."
+        />
+      ) : (
+        <div
+          role="radiogroup"
+          aria-labelledby="choose-subject-heading"
+          className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 xl:grid-cols-7"
+        >
         {primarySubjects.map((subject) => {
           const isSelected = selectedSubjectId === subject.id;
 
@@ -204,9 +212,10 @@ export function SubjectSelectorCard({
                 aria-hidden="true"
               />
             </span>
-          </button>
-        )}
-      </div>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Expanded Upcoming Subjects */}
       {showMore && extraSubjects.length > 0 && (

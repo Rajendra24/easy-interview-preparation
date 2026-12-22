@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {PracticeView} from '@/components/practice/PracticeView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getPracticePageData} from '@/services/practiceService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function PracticePage() {
-  const data = getPracticePageData();
-  return <PracticeView data={data} />;
+  const isMockData = IS_MOCK_DATA;
+  const data = getPracticePageData(isMockData);
+  return <PracticeView data={data} isMockData={isMockData} />;
 }

@@ -67,8 +67,14 @@ export function InterviewSetupWorkspace({
         availableTopics: config.availableTopics,
         selectedTopicIds,
         difficulty,
+        maxAvailableQuestions: config.availableQuestionCount,
       }),
-    [config.availableTopics, selectedTopicIds, difficulty],
+    [
+      config.availableTopics,
+      config.availableQuestionCount,
+      selectedTopicIds,
+      difficulty,
+    ],
   );
 
   function handleSelectDifficulty(nextDifficulty: InterviewDifficultyId) {
@@ -107,6 +113,16 @@ export function InterviewSetupWorkspace({
       return;
     }
 
+    if (
+      typeof config.availableQuestionCount === 'number' &&
+      config.availableQuestionCount <= 0
+    ) {
+      setValidationError(
+        `No published interview questions are available for ${config.subjectName} yet. Please select another subject on Interview Preparation.`,
+      );
+      return;
+    }
+
     setValidationError(null);
 
     const selectedTopicLabels = config.availableTopics
@@ -115,6 +131,9 @@ export function InterviewSetupWorkspace({
 
     const payload: SessionConfiguration = {
       sessionId: config.sessionId,
+      learningPathId: config.learningPathId,
+      learningPathName: config.learningPathName,
+      adminSubjectId: config.adminSubjectId,
       subjectId: config.subjectId,
       subjectName: config.subjectName,
       subjectCode: config.subjectCode,

@@ -1,0 +1,1627 @@
+# Task: Implement Admin Settings UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing the **Easy Interview Preparation** application using Next.js, TypeScript and the existing application design system.
+
+The learner-facing application and Admin Panel exist within the same Next.js project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 25 — Admin Settings**.
+
+**Page Name:** Admin Settings  
+**Image Reference:** `admin-settings`  
+**Route:** `/admin/settings`
+
+This is the final page in the 25-page Admin Panel UI-first implementation plan.
+
+### Reference Materials
+
+1. Attached Admin Settings UI screenshot — Primary visual reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available.
+3. `/admin` — Existing Admin Dashboard.
+4. `/admin/review` — Existing Review Queue.
+5. `/admin/review/[contentId]` — Existing Review Details.
+6. `/admin/import` — Existing Import Content.
+7. Existing Admin Sidebar, Header, theme tokens and shared UI components.
+
+### Objective
+
+Build a professional, responsive, fully interactive **Admin Settings** page.
+
+The page must support:
+
+- General Settings.
+- Admin Profile.
+- Security.
+- Notifications.
+- Content & Review Preferences.
+- Appearance.
+- Light/Dark/System theme.
+- Compact Layout.
+- Save Changes.
+- Reset Changes.
+- Unsaved Changes detection.
+- Settings Overview.
+- Quick Tips.
+
+Use client-side mock data only.
+
+Do not implement backend APIs, database operations or real platform configuration changes.
+
+---
+
+## 2. Strict Existing Application Protection
+
+The following 24 Admin pages are already completed:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+15. `/admin/questions`
+16. `/admin/questions/new`
+17. `/admin/questions/[questionId]`
+18. `/admin/interviews`
+19. `/admin/interviews/new`
+20. `/admin/interviews/[questionId]`
+21. `/admin/import`
+22. `/admin/import/history`
+23. `/admin/review`
+24. `/admin/review/[contentId]`
+
+### Mandatory Rules
+
+- DO NOT rebuild the application.
+- DO NOT redesign completed Admin pages.
+- DO NOT modify learner-facing pages.
+- DO NOT change authentication or authorization.
+- DO NOT modify global CSS or Tailwind configuration unnecessarily.
+- DO NOT replace the existing Admin Sidebar or Header.
+- DO NOT change existing learning-content hierarchy.
+- DO NOT modify existing Lesson, Practice Question or Interview Question models.
+- DO NOT implement backend APIs.
+- DO NOT implement database operations.
+- DO NOT implement real maintenance mode.
+- DO NOT implement real email delivery.
+- DO NOT implement real security/account changes.
+- DO NOT introduce unnecessary dependencies.
+- Reuse existing shared components.
+- Keep changes isolated to the Admin Settings module.
+- Preserve responsive design and Light/Dark theme support.
+
+### Allowed Changes
+
+- Create `/admin/settings`.
+- Create isolated Admin Settings components.
+- Add client-side settings state.
+- Add mock Save/Reset behavior.
+- Reuse existing theme system.
+- Add local preference persistence where appropriate.
+- Add minimal shared settings utilities if necessary.
+
+---
+
+## 3. Settings Architecture
+
+Admin Settings contains six sections:
+
+1. General Settings.
+2. Admin Profile.
+3. Security.
+4. Notifications.
+5. Content & Review.
+6. Appearance.
+
+### Important
+
+All six sections must be accessible from the Settings page.
+
+The attached screenshot displays General Settings as the selected section, with additional Content & Review, Notifications and Appearance cards visible.
+
+Admin Profile and Security must also be implemented as functional sections, not empty placeholders.
+
+Do not create six separate routes unless the existing project already uses that pattern.
+
+Prefer a single `/admin/settings` page with section navigation.
+
+---
+
+## 4. Page Layout
+
+Reuse the existing Admin layout.
+
+### Sidebar
+
+Keep existing navigation:
+
+- Dashboard.
+- Categories.
+- Learning Paths.
+- Subjects.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+- Import Content.
+- Review & Publish.
+- Settings.
+
+Highlight:
+
+**Settings**
+
+### Header
+
+Reuse:
+
+- Breadcrumb.
+- Theme toggle.
+- Notification icon.
+- Admin avatar.
+
+### Breadcrumb
+
+`Admin > Settings`
+
+### Page Heading
+
+**Admin Settings**
+
+### Subtitle
+
+`Manage your admin profile, platform preferences and content review settings.`
+
+### Header Actions
+
+1. Reset Changes.
+2. Save Changes.
+
+### Important
+
+Both buttons must be functional.
+
+---
+
+## 5. Visual Design Requirements
+
+Use the attached screenshot as the primary visual reference.
+
+### Design Style
+
+- Clean professional Admin interface.
+- Light blue/white background.
+- Rounded cards.
+- Subtle borders.
+- Soft shadows.
+- Blue primary actions.
+- Compact form controls.
+- Clear typography.
+- Consistent spacing.
+- Existing Admin design tokens.
+
+### Important
+
+Match the screenshot's card layout, navigation, spacing and form presentation.
+
+Do not introduce a new design system.
+
+---
+
+## 6. Main Desktop Layout
+
+Use three primary columns.
+
+### Left Column — Settings Navigation
+
+Approximately 18–20%.
+
+### Center Column — Settings Forms
+
+Approximately 50–55%.
+
+### Right Column — Settings Information
+
+Approximately 25–30%.
+
+### Screenshot Layout
+
+Left:
+
+- Settings navigation.
+
+Center:
+
+- General Settings.
+- Content & Review Preferences.
+- Notifications.
+- Appearance.
+
+Right:
+
+- Settings Overview.
+- Quick Tips.
+
+### Important
+
+Use responsive grid behavior.
+
+Do not force a three-column layout on smaller screens.
+
+---
+
+## 7. Settings Navigation
+
+Display a vertical settings menu.
+
+### Menu Items
+
+1. General Settings.
+2. Admin Profile.
+3. Security.
+4. Notifications.
+5. Content & Review.
+6. Appearance.
+
+### Icons
+
+- General Settings — Settings icon.
+- Admin Profile — User icon.
+- Security — Shield icon.
+- Notifications — Bell icon.
+- Content & Review — Layers icon.
+- Appearance — Palette icon.
+
+### Requirements
+
+- Functional navigation.
+- Highlight active section.
+- Smooth scrolling to selected section or use an existing section-switching pattern.
+- Preserve form state when switching sections.
+- Keyboard accessible.
+- Maintain consistent spacing.
+
+### Important
+
+The screenshot shows General Settings selected.
+
+---
+
+## 8. General Settings Card
+
+Card Title:
+
+**General Settings**
+
+Display:
+
+- Platform Name.
+- Support Email.
+- Default Language.
+- Time Zone.
+- Date Format.
+- Platform Description.
+- Maintenance Mode.
+
+### Layout
+
+Use a two-column form where appropriate.
+
+---
+
+## 9. Platform Name
+
+Label:
+
+**Platform Name \***
+
+### Screenshot Value
+
+`Easy Interview Preparation`
+
+### Requirements
+
+- Required.
+- Editable text input.
+- Minimum 3 characters.
+- Maximum 100 characters.
+- Trim whitespace.
+- Show validation errors.
+- Preserve entered value until Save or Reset.
+
+### Important
+
+Changing this field must not automatically rename the application across existing pages during the UI-first phase.
+
+---
+
+## 10. Support Email
+
+Label:
+
+**Support Email \***
+
+### Screenshot Value
+
+`support@easyinterview.com`
+
+### Requirements
+
+- Required.
+- Email format validation.
+- Maximum 254 characters.
+- Trim whitespace.
+- Show validation errors.
+- Do not send actual emails.
+
+### Important
+
+This is a mock configuration value.
+
+Do not treat the screenshot address as a verified operational support email.
+
+---
+
+## 11. Default Language
+
+Label:
+
+**Default Language**
+
+### Screenshot Value
+
+English.
+
+### Suggested Options
+
+- English.
+- Hindi.
+
+### Requirements
+
+- Functional dropdown.
+- Controlled state.
+- Use existing Select component.
+- Save/Reset behavior.
+
+### Important
+
+Do not implement a full translation system.
+
+Changing the language preference must not pretend the entire application has been translated.
+
+---
+
+## 12. Time Zone
+
+Label:
+
+**Time Zone**
+
+### Screenshot Value
+
+`(GMT+05:30) India Standard Time`
+
+### Suggested Options
+
+- India Standard Time.
+- UTC.
+- Eastern Time.
+- Pacific Time.
+
+### Requirements
+
+- Functional dropdown.
+- Use valid time-zone identifiers internally.
+- Save/Reset behavior.
+- Do not change the user's system time zone.
+
+### Important
+
+Use IANA time-zone IDs where possible.
+
+Example:
+
+`Asia/Kolkata`
+
+---
+
+## 13. Date Format
+
+Label:
+
+**Date Format**
+
+### Screenshot Value
+
+`DD/MM/YYYY`
+
+### Suggested Options
+
+- DD/MM/YYYY.
+- MM/DD/YYYY.
+- YYYY-MM-DD.
+
+### Requirements
+
+- Functional dropdown.
+- Controlled state.
+- Save/Reset behavior.
+- Preview selected format if helpful.
+
+### Important
+
+Do not globally change existing application date formatting unless the project already supports centralized date preferences.
+
+---
+
+## 14. Platform Description
+
+Label:
+
+**Platform Description**
+
+### Screenshot Example
+
+`A comprehensive platform for interview preparation with structured learning paths, lessons, practice questions and real interview questions.`
+
+### Maximum Length
+
+500 characters.
+
+### Requirements
+
+- Multiline textarea.
+- Character counter.
+- Preserve line breaks.
+- Prevent exceeding 500 characters.
+- Save/Reset behavior.
+
+---
+
+## 15. Maintenance Mode
+
+Label:
+
+**Maintenance Mode**
+
+Description:
+
+`Temporarily disable learner access to the platform for maintenance or updates.`
+
+### Screenshot State
+
+OFF.
+
+### Requirements
+
+- Functional toggle.
+- Controlled state.
+- Show warning when enabling.
+- Save/Reset behavior.
+
+### Important
+
+This is UI-only.
+
+Do not actually disable learner access.
+
+Do not modify routing, middleware or authentication.
+
+### Confirmation
+
+When enabling, display:
+
+`Maintenance Mode is a demo setting in the current UI-first phase. Learner access will not be affected.`
+
+---
+
+## 16. Admin Profile Section
+
+Create a functional Admin Profile section.
+
+### Suggested Fields
+
+- Profile Avatar.
+- Full Name.
+- Email Address.
+- Admin Role.
+- Contact Number, if already supported.
+- Profile Description, if supported.
+
+### Requirements
+
+- Reuse existing Admin identity.
+- Do not invent real personal information.
+- Use existing mock values.
+- Editable fields where appropriate.
+- Read-only Admin Role.
+- Save/Reset behavior.
+- Responsive layout.
+
+### Important
+
+Do not modify real authentication profile records.
+
+---
+
+## 17. Admin Profile — Avatar
+
+Display current Admin avatar.
+
+### Requirements
+
+- Use existing avatar component.
+- Display initials if no image exists.
+- Optional local image preview if already supported.
+- Validate image type and size if upload is implemented.
+- Do not upload images to a server.
+
+### Important
+
+Avoid adding unnecessary image-upload functionality.
+
+---
+
+## 18. Admin Profile — Role
+
+Label:
+
+**Admin Role**
+
+### Screenshot Example
+
+Super Admin.
+
+### Requirements
+
+- Read-only.
+- Display existing role.
+- Do not allow self-promotion.
+- Do not implement role-management permissions.
+
+---
+
+## 19. Security Section
+
+Create a functional Security section.
+
+### Suggested Cards
+
+1. Account Security.
+2. Password Management.
+3. Session Preferences.
+
+### Important
+
+This is a UI-first implementation.
+
+Do not modify real authentication behavior.
+
+---
+
+## 20. Password Management
+
+Display a Change Password section.
+
+### Suggested Fields
+
+- Current Password.
+- New Password.
+- Confirm New Password.
+
+### Requirements
+
+- Password visibility toggles.
+- Basic client-side validation.
+- Confirm-password matching.
+- Clear validation messages.
+- Do not log passwords.
+- Do not store passwords in localStorage.
+- Do not save passwords in mock settings.
+
+### Important
+
+If no authentication backend is available, do not claim a password was changed.
+
+Show a clear message:
+
+`Password changes are not available in the UI-only demo.`
+
+Do not simulate a successful security update.
+
+---
+
+## 21. Session Preferences
+
+Suggested Settings:
+
+- Session Timeout.
+- Login Notifications.
+
+### Session Timeout Options
+
+- 15 Minutes.
+- 30 Minutes.
+- 1 Hour.
+- 2 Hours.
+
+### Requirements
+
+- Functional mock preference controls.
+- Save/Reset behavior.
+- Do not change real session expiration.
+
+---
+
+## 22. Content & Review Preferences Card
+
+Card Title:
+
+**Content & Review Preferences**
+
+Display:
+
+- Default Content Status.
+- Require Approval Before Publishing.
+- Auto-assign Reviews.
+- Review Reminder.
+- Default Question Difficulty.
+
+### Important
+
+Match the attached screenshot.
+
+---
+
+## 23. Default Content Status
+
+Label:
+
+**Default Content Status**
+
+### Screenshot Value
+
+Draft.
+
+### Suggested Options
+
+- Draft.
+- In Review.
+
+### Requirements
+
+- Functional dropdown.
+- Controlled state.
+- Save/Reset behavior.
+- Use existing content-status values.
+
+### Important
+
+Do not automatically modify existing content records.
+
+---
+
+## 24. Require Approval Before Publishing
+
+Label:
+
+**Require Approval Before Publishing**
+
+Description:
+
+`All new or imported content must be reviewed and approved before publishing.`
+
+### Screenshot State
+
+ON.
+
+### Requirements
+
+- Functional toggle.
+- Controlled state.
+- Save/Reset behavior.
+- Show informational tooltip.
+
+### Important
+
+This setting must not modify actual publication logic in the UI-first phase.
+
+---
+
+## 25. Auto-assign Reviews
+
+Label:
+
+**Auto-assign Reviews**
+
+Description:
+
+`Automatically assign new submissions to an available reviewer.`
+
+### Screenshot State
+
+OFF.
+
+### Requirements
+
+- Functional toggle.
+- Controlled state.
+- Save/Reset behavior.
+- Informational tooltip.
+
+### Important
+
+Do not implement reviewer assignment algorithms.
+
+Do not claim real assignments are occurring.
+
+---
+
+## 26. Review Reminder
+
+Label:
+
+**Review Reminder**
+
+### Screenshot Value
+
+3 Days.
+
+### Suggested Options
+
+- Disabled.
+- 1 Day.
+- 3 Days.
+- 7 Days.
+
+### Requirements
+
+- Functional dropdown.
+- Controlled state.
+- Save/Reset behavior.
+
+### Important
+
+Do not create actual reminders, scheduled jobs or email notifications.
+
+---
+
+## 27. Default Question Difficulty
+
+Label:
+
+**Default Question Difficulty**
+
+### Screenshot Value
+
+Beginner.
+
+### Options
+
+- Beginner.
+- Intermediate.
+- Advanced.
+
+### Requirements
+
+- Functional dropdown.
+- Use existing difficulty values.
+- Save/Reset behavior.
+
+### Important
+
+Do not change difficulty on existing Practice or Interview Questions.
+
+---
+
+## 28. Notifications Card
+
+Card Title:
+
+**Notifications**
+
+Display four settings.
+
+1. Email Notifications.
+2. New Content Submission.
+3. Review Decision Alerts.
+4. Weekly Summary.
+
+### Requirements
+
+- Functional toggles.
+- Controlled state.
+- Save/Reset behavior.
+- Match screenshot layout.
+
+---
+
+## 29. Email Notifications
+
+Label:
+
+**Email Notifications**
+
+Description:
+
+`Receive important admin notifications via email.`
+
+### Screenshot State
+
+ON.
+
+### Important
+
+Do not send real emails.
+
+---
+
+## 30. New Content Submission
+
+Label:
+
+**New Content Submission**
+
+Description:
+
+`Get notified when new content is submitted for review.`
+
+### Screenshot State
+
+ON.
+
+### Important
+
+Do not implement real-time notification subscriptions.
+
+---
+
+## 31. Review Decision Alerts
+
+Label:
+
+**Review Decision Alerts**
+
+Description:
+
+`Get notified when content is approved or rejected.`
+
+### Screenshot State
+
+ON.
+
+### Important
+
+Do not implement actual alert delivery.
+
+---
+
+## 32. Weekly Summary
+
+Label:
+
+**Weekly Summary**
+
+Description:
+
+`Receive a weekly summary of content and review activity.`
+
+### Screenshot State
+
+OFF.
+
+### Important
+
+Do not implement scheduled jobs or recurring email delivery.
+
+---
+
+## 33. Appearance Card
+
+Card Title:
+
+**Appearance**
+
+Display:
+
+- Admin Theme.
+- Compact Layout.
+
+### Theme Options
+
+- Light.
+- Dark.
+- System.
+
+### Screenshot Selection
+
+Light.
+
+### Requirements
+
+- Functional segmented control.
+- Use existing theme system.
+- Save/Reset behavior.
+- Responsive design.
+
+---
+
+## 34. Admin Theme
+
+### Light
+
+Use light appearance.
+
+### Dark
+
+Use dark appearance.
+
+### System
+
+Follow system appearance.
+
+### Requirements
+
+- Reuse existing theme provider.
+- Do not create duplicate theme state.
+- Synchronize with existing header theme toggle.
+- Respect existing project theme conventions.
+- Avoid hydration mismatches.
+- Avoid flashing incorrect theme on page load.
+
+### Important
+
+Theme selection must work across the existing Admin interface.
+
+Do not affect learner-facing theme preferences unless the project intentionally shares them.
+
+---
+
+## 35. Compact Layout
+
+Label:
+
+**Compact Layout**
+
+Description:
+
+`Use a more compact layout with reduced spacing.`
+
+### Screenshot State
+
+OFF.
+
+### Requirements
+
+- Functional toggle.
+- Controlled state.
+- Save/Reset behavior.
+- Preview compact spacing if feasible using existing tokens.
+
+### Important
+
+Do not globally rewrite spacing across completed pages.
+
+Use a scoped Admin preference.
+
+---
+
+## 36. Settings Overview Panel
+
+Right panel title:
+
+**Settings Overview**
+
+Display:
+
+- Platform Status.
+- Admin Role.
+- Current Theme.
+- Last Updated.
+
+### Screenshot Example
+
+Platform Status: Active  
+Admin Role: Super Admin  
+Current Theme: Light  
+Last Updated: Jan 16, 2025, 06:30 PM
+
+### Requirements
+
+- Use existing mock platform status.
+- Use existing Admin role.
+- Reflect selected/saved theme accurately.
+- Display actual mock last-updated timestamp.
+- Match screenshot styling.
+
+### Important
+
+Do not claim real backend platform status.
+
+If no real status exists, label the value as demo/mock where appropriate.
+
+---
+
+## 37. Quick Tips Panel
+
+Right panel title:
+
+**Quick Tips**
+
+Display four tips.
+
+### Tip 1 — Keep Platform Details Updated
+
+`Maintain correct platform name, support email and description.`
+
+### Tip 2 — Use Review Approval
+
+`Enable approval to ensure high-quality content for learners.`
+
+### Tip 3 — Configure Notifications
+
+`Turn on the notifications that are relevant for your review and content workflow.`
+
+### Tip 4 — Choose a Comfortable Theme
+
+`Use Light, Dark or System theme based on your preference.`
+
+### Requirements
+
+- Appropriate icons.
+- Compact informational cards.
+- Consistent spacing.
+- Match screenshot.
+- No unnecessary interactions.
+
+---
+
+## 38. Save Changes Button
+
+Primary Button:
+
+**Save Changes**
+
+### Requirements
+
+On click:
+
+1. Validate required fields.
+2. Validate email format.
+3. Validate text lengths.
+4. Validate supported dropdown values.
+5. Save settings to the existing client-side mock preference store.
+6. Update saved-state snapshot.
+7. Reset dirty state.
+8. Update mock Last Updated timestamp.
+9. Show success feedback.
+
+### Important
+
+Do not claim database persistence.
+
+If using localStorage for non-sensitive preferences, clearly treat it as browser-local storage.
+
+Never store passwords or authentication secrets.
+
+---
+
+## 39. Reset Changes Button
+
+Secondary Button:
+
+**Reset Changes**
+
+### Behavior
+
+Restore the most recently saved settings.
+
+### Requirements
+
+- Detect unsaved changes.
+- Show confirmation when necessary.
+- Restore all fields.
+- Restore toggles.
+- Restore dropdowns.
+- Restore textarea.
+- Restore theme preference where appropriate.
+- Clear validation errors.
+- Reset dirty state.
+
+### Important
+
+Reset Changes must not erase all application data.
+
+It must only discard unsaved settings changes.
+
+---
+
+## 40. Unsaved Changes Detection
+
+Track changes to:
+
+- General Settings.
+- Admin Profile.
+- Security preferences.
+- Notifications.
+- Content & Review.
+- Appearance.
+
+### Requirements
+
+- Compare current values with saved snapshot.
+- Enable Save Changes when valid changes exist.
+- Enable Reset Changes when unsaved changes exist.
+- Warn before navigation.
+- Preserve form values while switching settings sections.
+- Avoid unnecessary warnings when nothing changed.
+
+---
+
+## 41. Suggested TypeScript Models
+
+Reuse existing project types where possible.
+
+### Theme
+
+```typescript id="tz7v8a"
+type AdminTheme = "light" | "dark" | "system";
+```
+
+### General Settings
+
+```typescript id="knu7k8"
+interface AdminGeneralSettings {
+  platformName: string;
+  supportEmail: string;
+  defaultLanguage: string;
+  timeZone: string;
+  dateFormat: string;
+  platformDescription: string;
+  maintenanceMode: boolean;
+}
+```
+
+### Content & Review Settings
+
+```typescript id="n8j54q"
+interface AdminContentReviewSettings {
+  defaultContentStatus: "draft" | "in_review";
+  requireApprovalBeforePublishing: boolean;
+  autoAssignReviews: boolean;
+  reviewReminderDays: number | null;
+  defaultQuestionDifficulty:
+    | "beginner"
+    | "intermediate"
+    | "advanced";
+}
+```
+
+### Notification Settings
+
+```typescript id="uw9x4v"
+interface AdminNotificationSettings {
+  emailNotifications: boolean;
+  newContentSubmission: boolean;
+  reviewDecisionAlerts: boolean;
+  weeklySummary: boolean;
+}
+```
+
+### Appearance Settings
+
+```typescript id="6t3e4a"
+interface AdminAppearanceSettings {
+  theme: AdminTheme;
+  compactLayout: boolean;
+}
+```
+
+### Combined Settings
+
+```typescript id="r2q7n5"
+interface AdminSettings {
+  general: AdminGeneralSettings;
+  contentReview: AdminContentReviewSettings;
+  notifications: AdminNotificationSettings;
+  appearance: AdminAppearanceSettings;
+  lastUpdatedAt?: string;
+}
+```
+
+### Important
+
+Extend these models only when necessary.
+
+Reuse existing project types.
+
+Do not create conflicting settings structures.
+
+---
+
+## 42. State Management
+
+Use the existing Admin state-management approach.
+
+### Suggested State
+
+- Active Settings Section.
+- Current Settings.
+- Saved Settings Snapshot.
+- Validation Errors.
+- Dirty State.
+- Reset Confirmation.
+- Save Status.
+- Theme Preference.
+
+### Requirements
+
+- Avoid duplicate derived state.
+- Preserve values across section navigation.
+- Keep Save/Reset behavior consistent.
+- Avoid unnecessary global state changes.
+- Keep sensitive fields separate from persistent preferences.
+
+---
+
+## 43. Responsive Design
+
+Support:
+
+- Desktop: 1440px+.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 375px and 430px.
+
+### Desktop
+
+- Three-column layout.
+- Settings navigation left.
+- Settings forms center.
+- Overview and Tips right.
+
+### Tablet
+
+- Settings navigation becomes compact.
+- Main forms expand.
+- Right panels stack below forms.
+- Form fields wrap.
+
+### Mobile
+
+- Existing mobile Admin Sidebar behavior.
+- Settings navigation becomes horizontal scrollable tabs or compact selector.
+- Single-column forms.
+- Full-width inputs.
+- Full-width toggles.
+- Save/Reset buttons remain accessible.
+- Overview and Tips below forms.
+
+### Important
+
+Avoid page-level horizontal overflow.
+
+Do not shrink text excessively.
+
+---
+
+## 44. Light and Dark Theme
+
+Reuse existing theme tokens.
+
+### Requirements
+
+- Support Light/Dark/System.
+- Use existing theme variables.
+- Do not create a separate theme system.
+- Maintain readable form controls.
+- Maintain toggle contrast.
+- Maintain overview readability.
+- Preserve header theme toggle.
+- Use screenshot as Light Theme reference.
+
+---
+
+## 45. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Associated form labels.
+- Required indicators.
+- Accessible inputs.
+- Accessible dropdowns.
+- Accessible toggles.
+- Accessible segmented controls.
+- Keyboard-operable settings navigation.
+- Accessible confirmation dialogs.
+- Visible focus indicators.
+- Sufficient color contrast.
+- Screen-reader-friendly validation messages.
+- Proper error announcements.
+
+---
+
+## 46. Component Reuse
+
+Prefer existing shared components.
+
+Suggested responsibilities:
+
+- AdminPageHeader.
+- AdminSettingsNavigation.
+- AdminSettingsCard.
+- AdminTextInput.
+- AdminSelect.
+- AdminTextarea.
+- AdminToggle.
+- AdminThemeSelector.
+- AdminSettingsOverview.
+- AdminQuickTips.
+- AdminConfirmationDialog.
+- AdminFormActions.
+
+These are suggested responsibilities, not mandatory file names.
+
+### Requirements
+
+- Reuse existing components before creating new ones.
+- Avoid duplicate form logic.
+- Avoid duplicate theme logic.
+- Avoid unnecessary dependencies.
+- Use stable React keys.
+- Keep components maintainable.
+
+---
+
+## 47. UI-First Scope Restrictions
+
+### Allowed
+
+- General Settings UI.
+- Admin Profile UI.
+- Security UI.
+- Notifications UI.
+- Content & Review UI.
+- Appearance UI.
+- Mock Save/Reset.
+- Local non-sensitive preference persistence.
+- Theme switching using existing theme system.
+- Settings Overview.
+- Quick Tips.
+- Responsive design.
+
+### Not Allowed
+
+- Backend APIs.
+- Database queries.
+- Real maintenance mode.
+- Real email delivery.
+- Real scheduled notifications.
+- Real password changes.
+- Real session changes.
+- Real publishing-rule enforcement.
+- Authentication changes.
+- Learner-facing modifications.
+- Unnecessary global redesign.
+
+---
+
+## 48. Functional Testing Checklist
+
+### Test 1 — Route
+
+Open `/admin/settings`.
+
+Verify page loads.
+
+### Test 2 — Sidebar
+
+Verify Settings is highlighted.
+
+### Test 3 — Settings Navigation
+
+Switch all six sections.
+
+### Test 4 — Platform Name
+
+Edit and validate.
+
+### Test 5 — Support Email
+
+Enter invalid email.
+
+Verify error.
+
+### Test 6 — Default Language
+
+Change dropdown.
+
+### Test 7 — Time Zone
+
+Change dropdown.
+
+### Test 8 — Date Format
+
+Change dropdown.
+
+### Test 9 — Platform Description
+
+Verify character counter.
+
+### Test 10 — Maintenance Mode
+
+Toggle and verify demo warning.
+
+### Test 11 — Admin Profile
+
+Edit allowed fields.
+
+### Test 12 — Admin Role
+
+Verify read-only.
+
+### Test 13 — Security
+
+Verify password validation UI.
+
+### Test 14 — Password Safety
+
+Verify passwords are not persisted.
+
+### Test 15 — Session Preferences
+
+Verify mock controls.
+
+### Test 16 — Default Content Status
+
+Change dropdown.
+
+### Test 17 — Approval Requirement
+
+Toggle setting.
+
+### Test 18 — Auto-assign Reviews
+
+Toggle setting.
+
+### Test 19 — Review Reminder
+
+Change dropdown.
+
+### Test 20 — Question Difficulty
+
+Change dropdown.
+
+### Test 21 — Email Notifications
+
+Toggle setting.
+
+### Test 22 — New Content Submission
+
+Toggle setting.
+
+### Test 23 — Review Decision Alerts
+
+Toggle setting.
+
+### Test 24 — Weekly Summary
+
+Toggle setting.
+
+### Test 25 — Theme
+
+Switch Light, Dark and System.
+
+### Test 26 — Theme Synchronization
+
+Verify header theme toggle remains consistent.
+
+### Test 27 — Compact Layout
+
+Toggle setting.
+
+### Test 28 — Settings Overview
+
+Verify displayed values.
+
+### Test 29 — Quick Tips
+
+Verify all four tips.
+
+### Test 30 — Save Changes
+
+Modify settings and save.
+
+### Test 31 — Reset Changes
+
+Modify settings and reset.
+
+### Test 32 — Unsaved Changes
+
+Verify navigation warning.
+
+### Test 33 — Local Persistence
+
+Reload and verify supported non-sensitive preferences.
+
+### Test 34 — Responsive
+
+Test desktop, tablet and mobile.
+
+### Test 35 — Existing Admin Pages
+
+Verify all completed Admin pages remain unchanged.
+
+### Test 36 — Learner Application
+
+Verify learner-facing routes remain unchanged.
+
+---
+
+## 49. Final Verification
+
+Before completing, confirm:
+
+- `/admin/settings` works.
+- Settings sidebar is highlighted.
+- Page header matches screenshot.
+- All six settings sections work.
+- General Settings works.
+- Admin Profile works.
+- Security UI works.
+- Notifications work.
+- Content & Review Preferences work.
+- Appearance works.
+- Light/Dark/System theme works.
+- Compact Layout works.
+- Settings Overview renders.
+- Quick Tips render.
+- Save Changes works in mock mode.
+- Reset Changes works.
+- Unsaved changes detection works.
+- Validation works.
+- Local non-sensitive preferences persist where supported.
+- No real backend changes were introduced.
+- No passwords or secrets are stored.
+- Responsive design works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- Existing Admin pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output Required
+
+After implementation, provide:
+
+1. Implementation summary.
+2. Created files.
+3. Modified files.
+4. Confirmation of all six settings sections.
+5. Confirmation of General Settings.
+6. Confirmation of Admin Profile.
+7. Confirmation of Security UI.
+8. Confirmation of Notifications.
+9. Confirmation of Content & Review Preferences.
+10. Confirmation of Appearance.
+11. Confirmation of theme switching.
+12. Confirmation of Save/Reset.
+13. Confirmation of responsive design.
+14. Confirmation that existing Admin pages remain unchanged.
+15. Any limitations or pending functionality.
+
+**Implement ONLY Page 25 — Admin Settings at `/admin/settings`. This completes the planned 25-page Admin Panel UI-first implementation scope.**

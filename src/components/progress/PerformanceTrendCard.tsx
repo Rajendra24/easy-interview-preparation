@@ -3,24 +3,46 @@
 import {useState} from 'react';
 import {TrendingUp} from 'lucide-react';
 import {DashboardCard} from '@/components/ui/DashboardCard';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {PerformanceTrendSeries, TrendRangeId} from '@/types/progress';
 
 interface PerformanceTrendCardProps {
   seriesList: PerformanceTrendSeries[];
+  practiceHref?: string;
 }
 
 const Y_TICKS = [100, 80, 60, 40, 20, 0];
 
-export function PerformanceTrendCard({seriesList}: PerformanceTrendCardProps) {
+export function PerformanceTrendCard({
+  seriesList,
+  practiceHref = '/practice',
+}: PerformanceTrendCardProps) {
   const [selectedRange, setSelectedRange] = useState<TrendRangeId>(
     seriesList[0]?.id ?? '5-weeks',
   );
   const [activePointIndex, setActivePointIndex] = useState<number>(
-    (seriesList[0]?.points.length ?? 1) - 1,
+    Math.max(0, (seriesList[0]?.points.length ?? 1) - 1),
   );
 
   const activeSeries =
     seriesList.find((series) => series.id === selectedRange) ?? seriesList[0];
+
+  if (!activeSeries || activeSeries.points.length === 0) {
+    return (
+      <DashboardCard
+        title="Performance Trend"
+        icon={<TrendingUp className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+      >
+        <EmptyStateCard
+          icon={<TrendingUp className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No performance trend data yet"
+          description="Complete a Practice Test to see your performance."
+          actionLabel="Start a Practice Test"
+          actionHref={practiceHref}
+        />
+      </DashboardCard>
+    );
+  }
 
   const points = activeSeries.points;
   const safeIndex = Math.min(activePointIndex, points.length - 1);
@@ -72,7 +94,7 @@ export function PerformanceTrendCard({seriesList}: PerformanceTrendCardProps) {
               setSelectedRange(nextId);
               const nextSeries = seriesList.find((s) => s.id === nextId);
               if (nextSeries) {
-                setActivePointIndex(nextSeries.points.length - 1);
+                setActivePointIndex(Math.max(0, nextSeries.points.length - 1));
               }
             }}
             className="min-h-control rounded-control border border-border bg-canvas px-3 type-caption font-semibold text-ink transition-colors duration-200 ease-out hover:border-brand/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"

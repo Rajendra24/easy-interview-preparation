@@ -2,8 +2,9 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {useTheme, type ThemePreference} from '@/components/ThemeProvider';
+import {useAuth} from '@/components/auth/AuthProvider';
 import {useWorkspace} from '@/components/layout';
-import {AlertBanner} from '@/components/ui/AlertBanner';
+import {AlertBanner, type AlertTone} from '@/components/ui/AlertBanner';
 import {DashboardCard} from '@/components/ui/DashboardCard';
 import {AboutSettingsPanel} from '@/components/settings/AboutSettingsPanel';
 import {AccountSettingsPanel} from '@/components/settings/AccountSettingsPanel';
@@ -15,6 +16,7 @@ import {SettingsActionBar} from '@/components/settings/SettingsActionBar';
 import {SettingsCategoryNav} from '@/components/settings/SettingsCategoryNav';
 import {SettingsHeaderBar} from '@/components/settings/SettingsHeaderBar';
 import {SettingsOverviewBanner} from '@/components/settings/SettingsOverviewBanner';
+import {useSharedLearningContext} from '@/lib/useSharedLearningContext';
 import type {
   AllSettingsState,
   LearningSettingsState,
@@ -28,6 +30,15 @@ import type {
 
 interface SettingsViewProps {
   data: SettingsPageData;
+  isMockData?: boolean;
+}
+
+const LANGUAGE_STORAGE_KEY = 'eip_learn_language_v1';
+const DEFAULT_CONTEXT_STORAGE_KEY = 'eip_default_learning_context_v1';
+
+interface StoredDefaultLearningContext {
+  defaultLearningPathId?: string;
+  defaultSubjectId?: string;
 }
 
 const CATEGORY_SEARCH_KEYWORDS: Record<SettingsCategoryId, string> = {
@@ -36,7 +47,7 @@ const CATEGORY_SEARCH_KEYWORDS: Record<SettingsCategoryId, string> = {
   notifications:
     'notifications alerts email digest reminders study tips test performance push',
   learning:
-    'learning study preferences language javascript beginner intermediate advanced difficulty goal hints weak topics revision',
+    'learning content path subject default active enrolled study preferences language beginner intermediate advanced difficulty goal hints weak topics revision',
   privacy:
     'privacy security password credentials visibility session device 2fa two factor export data',
   account:
@@ -53,9 +64,53 @@ function cloneSettings(source: AllSettingsState): AllSettingsState {
   };
 }
 
-export function SettingsView({data}: SettingsViewProps) {
+function getMappedSubjectIds(
+  pathId: string,
+  enrolledPaths: {id: string; subjectIds: string[]}[],
+  subjectCatalog: Record<string, unknown>,
+): string[] {
+  const path = enrolledPaths.find((item) => item.id === pathId);
+  if (!path) return [];
+  return path.subjectIds.filter((id) => Boolean(subjectCatalog[id]));
+}
+
+export function SettingsView({data, isMockData = true}: SettingsViewProps) {
+  const {user: authUser} = useAuth();
   const {themePreference, mounted, setThemePreference} = useTheme();
   const {searchQuery, setSearchQuery} = useWorkspace();
+
+  const learningPaths = useMemo(
+    () => data.learningPaths ?? [],
+    [data.learningPaths],
+  );
+  const subjectCatalog = useMemo(
+    () => data.subjectCatalog ?? {},
+    [data.subjectCatalog],
+  );
+
+  // Read-only consumption of the shared Active Learning Context.
+  // Settings never silently mutates activePath, enrollments, or progress.
+  const {
+    enrolledPaths,
+    activePath,
+    selectedSubject,
+    prefsLoaded: contextPrefsLoaded,
+  } = useSharedLearningContext({
+    learningPaths,
+    subjectCatalog,
+    userContext: data.userContext,
+  });
+
+  const resolvedAccountSummary = useMemo(() => {
+    if (!isMockData && authUser) {
+      return {
+        ...data.accountSummary,
+        fullName: authUser.name,
+        email: authUser.email,
+      };
+    }
+    return data.accountSummary;
+  }, [isMockData, authUser, data.accountSummary]);
 
   const [activeCategory, setActiveCategory] =
     useState<SettingsCategoryId>('general');
@@ -65,10 +120,21 @@ export function SettingsView({data}: SettingsViewProps) {
   const [draftSettings, setDraftSettings] = useState<AllSettingsState>(() =>
     cloneSettings(data.defaultSettings),
   );
-  const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{tone: AlertTone; message: string} | null>(
+    null,
+  );
+  const [defaultPathError, setDefaultPathError] = useState<string | null>(null);
+  const [defaultSubjectError, setDefaultSubjectError] = useState<string | null>(
+    null,
+  );
 
   const hasSyncedInitialTheme = useRef(false);
+  const hasHydratedPrefs = useRef(false);
   const internalThemeChangeRef = useRef<ThemePreference | null>(null);
+
+  function setNoticeMessage(message: string | null, tone: AlertTone = 'info') {
+    setNotice(message ? {tone, message} : null);
+  }
 
   // Sync initial theme from ThemeProvider once mounted, and track external header toggle changes.
   useEffect(() => {
@@ -103,9 +169,141 @@ export function SettingsView({data}: SettingsViewProps) {
     }));
   }, [mounted, themePreference]);
 
+  // Hydrate saved shared language and Default Learning Context from localStorage once context loads.
+  useEffect(() => {
+    if (!contextPrefsLoaded || hasHydratedPrefs.current) return;
+    hasHydratedPrefs.current = true;
+
+    let nextLanguage: SettingsLanguage | null = null;
+    let nextPathId = data.defaultSettings.learning.defaultLearningPathId;
+    let nextSubjectId = data.defaultSettings.learning.defaultSubjectId;
+    let invalidSavedWarning: string | null = null;
+
+    // Validate seed defaults against current enrolled paths
+    if (
+      nextPathId &&
+      !enrolledPaths.some((path) => path.id === nextPathId)
+    ) {
+      nextPathId = '';
+      nextSubjectId = '';
+    } else if (nextPathId) {
+      const validIds = getMappedSubjectIds(
+        nextPathId,
+        enrolledPaths,
+        subjectCatalog,
+      );
+      if (nextSubjectId && !validIds.includes(nextSubjectId)) {
+        nextSubjectId = '';
+      }
+    }
+
+    try {
+      const savedLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      if (savedLang === 'english' || savedLang === 'hinglish') {
+        nextLanguage = savedLang;
+      }
+
+      const rawDefaults = window.localStorage.getItem(DEFAULT_CONTEXT_STORAGE_KEY);
+      if (rawDefaults) {
+        const parsed = JSON.parse(rawDefaults) as StoredDefaultLearningContext;
+        const savedPathId =
+          typeof parsed.defaultLearningPathId === 'string'
+            ? parsed.defaultLearningPathId
+            : '';
+        const savedSubjectId =
+          typeof parsed.defaultSubjectId === 'string'
+            ? parsed.defaultSubjectId
+            : '';
+
+        if (!savedPathId) {
+          nextPathId = '';
+          nextSubjectId = '';
+        } else if (enrolledPaths.some((path) => path.id === savedPathId)) {
+          nextPathId = savedPathId;
+          const validSubjectIds = getMappedSubjectIds(
+            savedPathId,
+            enrolledPaths,
+            subjectCatalog,
+          );
+          if (savedSubjectId && validSubjectIds.includes(savedSubjectId)) {
+            nextSubjectId = savedSubjectId;
+          } else {
+            nextSubjectId = '';
+            if (validSubjectIds.length > 0 && savedSubjectId) {
+              invalidSavedWarning =
+                'Your previously saved default subject is no longer available for this learning path. Please select a supported subject.';
+            }
+          }
+        } else {
+          nextPathId = '';
+          nextSubjectId = '';
+          invalidSavedWarning =
+            'Your previously saved default learning path is no longer enrolled. Choose a default learning path to personalize your experience.';
+        }
+      }
+    } catch {
+      // Ignore storage read errors in restricted environments.
+    }
+
+    setAppliedSettings((prev) => ({
+      ...prev,
+      general: nextLanguage
+        ? {...prev.general, language: nextLanguage}
+        : prev.general,
+      learning: {
+        ...prev.learning,
+        defaultLearningPathId: nextPathId,
+        defaultSubjectId: nextSubjectId,
+      },
+    }));
+    setDraftSettings((prev) => ({
+      ...prev,
+      general: nextLanguage
+        ? {...prev.general, language: nextLanguage}
+        : prev.general,
+      learning: {
+        ...prev.learning,
+        defaultLearningPathId: nextPathId,
+        defaultSubjectId: nextSubjectId,
+      },
+    }));
+
+    if (invalidSavedWarning) {
+      setDefaultPathError(invalidSavedWarning);
+    }
+  }, [
+    contextPrefsLoaded,
+    data.defaultSettings.learning.defaultLearningPathId,
+    data.defaultSettings.learning.defaultSubjectId,
+    enrolledPaths,
+    subjectCatalog,
+  ]);
+
   function applyThemePreview(nextTheme: ThemePreference) {
     internalThemeChangeRef.current = nextTheme;
     setThemePreference(nextTheme);
+  }
+
+  function persistSharedLanguage(nextLanguage: SettingsLanguage) {
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
+    } catch {
+      // Ignore storage write errors.
+    }
+  }
+
+  function persistDefaultLearningContext(
+    defaultLearningPathId: string,
+    defaultSubjectId: string,
+  ) {
+    try {
+      window.localStorage.setItem(
+        DEFAULT_CONTEXT_STORAGE_KEY,
+        JSON.stringify({defaultLearningPathId, defaultSubjectId}),
+      );
+    } catch {
+      // Ignore storage write errors.
+    }
   }
 
   const filteredCategories = useMemo(() => {
@@ -126,6 +324,30 @@ export function SettingsView({data}: SettingsViewProps) {
       setActiveCategory(filteredCategories[0].id);
     }
   }, [filteredCategories, activeCategory]);
+
+  // Compute validated defaults respecting current enrollments for accurate Reset state
+  const effectiveDefaultLearning = useMemo(() => {
+    const rawPathId = data.defaultSettings.learning.defaultLearningPathId;
+    const rawSubjectId = data.defaultSettings.learning.defaultSubjectId;
+    const validPath = enrolledPaths.find((path) => path.id === rawPathId) ?? null;
+    if (!validPath) {
+      return {
+        ...data.defaultSettings.learning,
+        defaultLearningPathId: '',
+        defaultSubjectId: '',
+      };
+    }
+    const validSubjectIds = getMappedSubjectIds(
+      validPath.id,
+      enrolledPaths,
+      subjectCatalog,
+    );
+    return {
+      ...data.defaultSettings.learning,
+      defaultLearningPathId: validPath.id,
+      defaultSubjectId: validSubjectIds.includes(rawSubjectId) ? rawSubjectId : '',
+    };
+  }, [data.defaultSettings.learning, enrolledPaths, subjectCatalog]);
 
   // Per-category dirty checks (isolated per section)
   const dirtyByCategory: Record<SettingsCategoryId, boolean> = useMemo(() => {
@@ -155,8 +377,10 @@ export function SettingsView({data}: SettingsViewProps) {
 
     const learningDirty =
       draftSettings.general.language !== appliedSettings.general.language ||
-      draftSettings.learning.activeSubject !==
-        appliedSettings.learning.activeSubject ||
+      draftSettings.learning.defaultLearningPathId !==
+        appliedSettings.learning.defaultLearningPathId ||
+      draftSettings.learning.defaultSubjectId !==
+        appliedSettings.learning.defaultSubjectId ||
       draftSettings.learning.difficultyLevel !==
         appliedSettings.learning.difficultyLevel ||
       draftSettings.learning.dailyGoalMinutes !==
@@ -210,16 +434,18 @@ export function SettingsView({data}: SettingsViewProps) {
             defaults.notifications.reminderWindow,
         learning:
           draftSettings.general.language === defaults.general.language &&
-          draftSettings.learning.activeSubject ===
-            defaults.learning.activeSubject &&
+          draftSettings.learning.defaultLearningPathId ===
+            effectiveDefaultLearning.defaultLearningPathId &&
+          draftSettings.learning.defaultSubjectId ===
+            effectiveDefaultLearning.defaultSubjectId &&
           draftSettings.learning.difficultyLevel ===
-            defaults.learning.difficultyLevel &&
+            effectiveDefaultLearning.difficultyLevel &&
           draftSettings.learning.dailyGoalMinutes ===
-            defaults.learning.dailyGoalMinutes &&
+            effectiveDefaultLearning.dailyGoalMinutes &&
           draftSettings.learning.hinglishCodeHints ===
-            defaults.learning.hinglishCodeHints &&
+            effectiveDefaultLearning.hinglishCodeHints &&
           draftSettings.learning.autoBookmarkWeakTopics ===
-            defaults.learning.autoBookmarkWeakTopics,
+            effectiveDefaultLearning.autoBookmarkWeakTopics,
         privacy:
           draftSettings.privacy.activityVisibility ===
             defaults.privacy.activityVisibility &&
@@ -228,7 +454,7 @@ export function SettingsView({data}: SettingsViewProps) {
         account: true,
         about: true,
       };
-    }, [draftSettings, data.defaultSettings]);
+    }, [draftSettings, data.defaultSettings, effectiveDefaultLearning]);
 
   const showActionBar =
     activeCategory === 'general' ||
@@ -282,6 +508,49 @@ export function SettingsView({data}: SettingsViewProps) {
     setNoticeMessage(null);
   }
 
+  function handleChangeDefaultPath(nextPathId: string) {
+    setDefaultPathError(null);
+    const validSubjectIds = getMappedSubjectIds(
+      nextPathId,
+      enrolledPaths,
+      subjectCatalog,
+    );
+
+    const currentSubjectId = draftSettings.learning.defaultSubjectId;
+    const isCurrentSubjectValid =
+      Boolean(currentSubjectId) && validSubjectIds.includes(currentSubjectId);
+
+    setDraftSettings((prev) => ({
+      ...prev,
+      learning: {
+        ...prev.learning,
+        defaultLearningPathId: nextPathId,
+        defaultSubjectId: isCurrentSubjectValid ? currentSubjectId : '',
+      },
+    }));
+
+    if (nextPathId && validSubjectIds.length > 0 && !isCurrentSubjectValid) {
+      setDefaultSubjectError(
+        'Select a default subject mapped to this learning path.',
+      );
+    } else {
+      setDefaultSubjectError(null);
+    }
+    setNoticeMessage(null);
+  }
+
+  function handleChangeDefaultSubject(nextSubjectId: string) {
+    setDefaultSubjectError(null);
+    setDraftSettings((prev) => ({
+      ...prev,
+      learning: {
+        ...prev.learning,
+        defaultSubjectId: nextSubjectId,
+      },
+    }));
+    setNoticeMessage(null);
+  }
+
   function handleUpdateLearning(patch: Partial<LearningSettingsState>) {
     setDraftSettings((prev) => ({
       ...prev,
@@ -292,7 +561,7 @@ export function SettingsView({data}: SettingsViewProps) {
       patch.difficultyLevel === 'advanced'
     ) {
       setNoticeMessage(
-        'Intermediate and Advanced tracks are marked Coming Soon. JavaScript Beginner lessons remain active in MVP v1 regardless of experience.',
+        'Intermediate and Advanced tracks are marked Coming Soon. Your preference is saved without restricting access to available lessons.',
       );
       return;
     }
@@ -336,6 +605,8 @@ export function SettingsView({data}: SettingsViewProps) {
     }
 
     if (activeCategory === 'learning') {
+      setDefaultPathError(null);
+      setDefaultSubjectError(null);
       setDraftSettings((prev) => ({
         ...prev,
         general: {
@@ -344,7 +615,9 @@ export function SettingsView({data}: SettingsViewProps) {
         },
         learning: {...appliedSettings.learning},
       }));
-      setNoticeMessage('Unsaved Learning preferences changes were discarded.');
+      setNoticeMessage(
+        'Unsaved Learning & Content changes were discarded.',
+      );
       return;
     }
 
@@ -393,16 +666,18 @@ export function SettingsView({data}: SettingsViewProps) {
     }
 
     if (activeCategory === 'learning') {
+      setDefaultPathError(null);
+      setDefaultSubjectError(null);
       setDraftSettings((prev) => ({
         ...prev,
         general: {
           ...prev.general,
           language: defaults.general.language,
         },
-        learning: {...defaults.learning},
+        learning: {...effectiveDefaultLearning},
       }));
       setNoticeMessage(
-        'Learning preferences reset to default values locally. Click Save to apply or Cancel to revert.',
+        'Learning & Content preferences reset to default values locally. Click Save to apply or Cancel to revert.',
       );
       return;
     }
@@ -418,7 +693,7 @@ export function SettingsView({data}: SettingsViewProps) {
     }
   }
 
-  // Save applies ONLY the active category to local preview state (honest info notice, no fake backend save)
+  // Save applies ONLY the active category to local preview state (no fake backend save)
   function handleSaveActiveSection() {
     if (activeCategory === 'general') {
       setAppliedSettings((prev) => ({
@@ -433,6 +708,7 @@ export function SettingsView({data}: SettingsViewProps) {
         },
       }));
       applyThemePreview(draftSettings.general.themePreference);
+      persistSharedLanguage(draftSettings.general.language);
       setNoticeMessage(
         'General preferences are applied locally in this browser preview. Server-side account sync will be connected when backend APIs are added.',
       );
@@ -451,6 +727,38 @@ export function SettingsView({data}: SettingsViewProps) {
     }
 
     if (activeCategory === 'learning') {
+      const selectedPathId = draftSettings.learning.defaultLearningPathId;
+      const selectedSubId = draftSettings.learning.defaultSubjectId;
+
+      if (selectedPathId) {
+        const isEnrolled = enrolledPaths.some(
+          (path) => path.id === selectedPathId,
+        );
+        if (!isEnrolled) {
+          const msg =
+            'Please choose a valid enrolled learning path before saving.';
+          setDefaultPathError(msg);
+          setNoticeMessage(msg, 'error');
+          return;
+        }
+
+        const validSubjectIds = getMappedSubjectIds(
+          selectedPathId,
+          enrolledPaths,
+          subjectCatalog,
+        );
+        if (validSubjectIds.length > 0 && !validSubjectIds.includes(selectedSubId)) {
+          const msg =
+            'Select a valid default subject mapped to the selected learning path before saving.';
+          setDefaultSubjectError(msg);
+          setNoticeMessage(msg, 'error');
+          return;
+        }
+      }
+
+      setDefaultPathError(null);
+      setDefaultSubjectError(null);
+
       setAppliedSettings((prev) => ({
         ...prev,
         general: {
@@ -459,8 +767,10 @@ export function SettingsView({data}: SettingsViewProps) {
         },
         learning: {...draftSettings.learning},
       }));
+      persistSharedLanguage(draftSettings.general.language);
+      persistDefaultLearningContext(selectedPathId, selectedSubId);
       setNoticeMessage(
-        'Learning preferences are updated locally for this preview session. Cloud profile persistence will be enabled when backend APIs are connected.',
+        'Learning & Content preferences are saved locally in this browser preview. Your active learning context and progress remain unchanged.',
       );
       return;
     }
@@ -482,9 +792,7 @@ export function SettingsView({data}: SettingsViewProps) {
 
       <SettingsOverviewBanner />
 
-      {noticeMessage && (
-        <AlertBanner tone="info" message={noticeMessage} />
-      )}
+      {notice && <AlertBanner tone={notice.tone} message={notice.message} />}
 
       {filteredCategories.length === 0 ? (
         <DashboardCard>
@@ -552,7 +860,15 @@ export function SettingsView({data}: SettingsViewProps) {
                     language={draftSettings.general.language}
                     learning={draftSettings.learning}
                     options={data.options}
+                    enrolledPaths={enrolledPaths}
+                    subjectCatalog={subjectCatalog}
+                    activePath={activePath}
+                    activeSubject={selectedSubject}
+                    defaultPathError={defaultPathError}
+                    defaultSubjectError={defaultSubjectError}
                     onChangeLanguage={handleLanguageChange}
+                    onChangeDefaultPath={handleChangeDefaultPath}
+                    onChangeDefaultSubject={handleChangeDefaultSubject}
                     onUpdateLearning={handleUpdateLearning}
                   />
                 )}
@@ -568,7 +884,7 @@ export function SettingsView({data}: SettingsViewProps) {
 
                 {activeCategory === 'account' && (
                   <AccountSettingsPanel
-                    account={data.accountSummary}
+                    account={resolvedAccountSummary}
                     onPlaceholderAction={(msg) => setNoticeMessage(msg)}
                   />
                 )}

@@ -3,17 +3,45 @@ import Link from 'next/link';
 import {Suspense} from 'react';
 import {AlertCircle, ArrowLeft} from 'lucide-react';
 import {InterviewSessionRouter} from '@/components/interview/InterviewSessionRouter';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getInterviewSessionSetup} from '@/services/interviewService';
+
+import type {InterviewDifficultyId} from '@/types/interview';
+
+interface InterviewSessionSearchParams {
+  path?: string;
+  subject?: string;
+  topic?: string;
+  difficulty?: string;
+}
 
 interface InterviewSessionPageProps {
   params: Promise<{sessionId: string}>;
+  searchParams: Promise<InterviewSessionSearchParams>;
+}
+
+function parseDifficultyParam(
+  raw?: string,
+): InterviewDifficultyId | undefined {
+  if (raw === 'beginner' || raw === 'intermediate' || raw === 'advanced') {
+    return raw;
+  }
+  return undefined;
 }
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: InterviewSessionPageProps): Promise<Metadata> {
+  const isMockData = IS_MOCK_DATA;
   const {sessionId} = await params;
-  const config = getInterviewSessionSetup(sessionId);
+  const sp = await searchParams;
+  const config = getInterviewSessionSetup(sessionId, isMockData, {
+    learningPathId: sp.path,
+    adminSubjectId: sp.subject,
+    topicId: sp.topic,
+    difficulty: parseDifficultyParam(sp.difficulty),
+  });
 
   if (!config) {
     return {
@@ -30,9 +58,17 @@ export async function generateMetadata({
 
 export default async function InterviewSessionPage({
   params,
+  searchParams,
 }: InterviewSessionPageProps) {
+  const isMockData = IS_MOCK_DATA;
   const {sessionId} = await params;
-  const config = getInterviewSessionSetup(sessionId);
+  const sp = await searchParams;
+  const config = getInterviewSessionSetup(sessionId, isMockData, {
+    learningPathId: sp.path,
+    adminSubjectId: sp.subject,
+    topicId: sp.topic,
+    difficulty: parseDifficultyParam(sp.difficulty),
+  });
 
   if (!config) {
     return (

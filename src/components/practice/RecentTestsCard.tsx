@@ -2,6 +2,7 @@
 
 import {ArrowRight, ChevronRight, Clock} from 'lucide-react';
 import {DashboardCard} from '@/components/ui/DashboardCard';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {RecentAttemptedTestItem} from '@/types/practice';
 
 interface RecentTestsCardProps {
@@ -44,6 +45,13 @@ export function RecentTestsCard({
         ) : undefined
       }
     >
+      {attempts.length === 0 ? (
+        <EmptyStateCard
+          icon={<Clock className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No tests attempted yet"
+          description="Your completed and in-progress test attempts with scores will appear here."
+        />
+      ) : (
       <ul className="divide-y divide-border">
         {visibleAttempts.map((item) => {
           const isHighScore = item.percentage !== null && item.percentage >= 75;
@@ -124,6 +132,7 @@ export function RecentTestsCard({
           );
         })}
       </ul>
+      )}
     </DashboardCard>
   );
 }

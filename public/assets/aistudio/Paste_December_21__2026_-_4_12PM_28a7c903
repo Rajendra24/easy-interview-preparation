@@ -1,0 +1,1495 @@
+# Task: Update Existing Dashboard UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript application for students and working professionals.
+
+The application provides:
+
+- Structured Learning.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+The application already has an implemented User Dashboard.
+
+We have recently updated these existing User App routes:
+
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+
+These pages now support our finalized content hierarchy:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Learning / Practice / Interview Content**
+
+### Current Task
+
+**UPDATE ONLY the existing Dashboard page.**
+
+**Existing Route:** `/dashboard`
+
+**Task Type:** Existing UI Enhancement.
+
+**Reference Image:** Attach the latest approved updated Dashboard screenshot.
+
+### Primary Objective
+
+Update the existing Dashboard to match the attached screenshot and support personalized, context-aware learning information.
+
+The Dashboard should use the same active Learning Path and Subject as the other updated User App pages.
+
+### Important
+
+This is an existing-page update.
+
+Do not rebuild the Dashboard from scratch.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Implementation
+
+Before changing anything, inspect:
+
+1. Existing `/dashboard` route.
+2. Existing Dashboard page component.
+3. Existing authenticated application layout.
+4. Existing Sidebar.
+5. Existing Header.
+6. Existing Welcome Banner.
+7. Existing Quick Action cards.
+8. Existing My Learning Progress component.
+9. Existing Practice Tests summary.
+10. Existing Learning Streak component.
+11. Existing Continue Learning section.
+12. Existing Upcoming Test section.
+13. Existing Recommended for You section.
+14. Existing Active Track sidebar component.
+15. Existing shared Learning Context component.
+16. Learning Context implementation in `/learn`.
+17. Learning Context implementation in `/practice`.
+18. Learning Context implementation in `/interview`.
+19. Learning Context implementation in `/revision`.
+20. Learning Context implementation in `/progress`.
+21. Existing Category/Subcategory mappings.
+22. Existing Learning Path–Subject relationships.
+23. Existing user profile/onboarding data.
+24. Existing user enrollments.
+25. Existing mock learning progress.
+26. Existing mock test records.
+27. Existing mock practice attempts.
+28. Existing recommendation data.
+29. Existing theme tokens.
+30. Existing design system.
+31. Existing responsive breakpoints.
+
+### Strict Requirements
+
+- Inspect the actual project structure.
+- Reuse existing components.
+- Reuse existing data structures.
+- Reuse existing state management.
+- Preserve current navigation.
+- Avoid duplicate implementations.
+
+Do not assume component names or file paths.
+
+---
+
+## 3. Strict Route Scope
+
+### Route to Update
+
+`/dashboard`
+
+### Routes That Must Remain Unchanged
+
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+- `/profile`
+- `/settings`
+
+### Existing Inner Pages
+
+Do not modify:
+
+- Learn Subject pages.
+- Learn Track pages.
+- Learn Topic Detail pages.
+- Practice Test Setup.
+- Practice Test Session.
+- Practice Test Result.
+- Interview Setup.
+- Interview Session.
+- Interview Result.
+- Weak Area Practice.
+- Topic Quick Revision.
+- Test History & Performance.
+
+### Strictly Avoid
+
+- Creating `/dashboard-new`.
+- Creating `/dashboard-v2`.
+- Creating duplicate Dashboard components.
+- Renaming existing routes.
+- Modifying Admin Panel.
+- Changing authentication.
+- Changing unrelated application features.
+
+---
+
+## 4. Mandatory Theme and Design System Rules
+
+The application already has a finalized design system.
+
+All Dashboard updates must use the existing theme architecture.
+
+### Reuse Existing
+
+- Theme provider.
+- Semantic color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Responsive breakpoints.
+- Card components.
+- Button components.
+- Select components.
+- Badge components.
+- Progress components.
+- Icons.
+- Layout components.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL values.
+- Arbitrary font sizes.
+- New font families.
+- Inline styling.
+- Arbitrary spacing values.
+- Duplicate theme variables.
+- New UI libraries.
+- Unnecessary dependencies.
+
+### Styling Priority
+
+1. Existing reusable components.
+2. Existing component variants.
+3. Existing design-system tokens.
+4. Existing utility classes.
+5. Minimal scoped styling only when necessary.
+
+### Important
+
+The attached screenshot is a visual reference.
+
+Do not manually copy colors, fonts or spacing values from the screenshot.
+
+Use the existing theme and component system.
+
+---
+
+## 5. Preserve Existing Application Layout
+
+The authenticated User App already has a common layout.
+
+### Sidebar Navigation
+
+Preserve:
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application branding.
+- Global search.
+- Theme toggle.
+- Notifications.
+- User profile menu.
+- Responsive navigation behavior.
+
+### Active Navigation
+
+Highlight Dashboard using the existing active-state styling.
+
+### Important
+
+Do not redesign Sidebar or Header.
+
+---
+
+## 6. Updated Dashboard Structure
+
+Follow the attached approved screenshot.
+
+The Dashboard should contain:
+
+1. Welcome Back Banner.
+2. Your Learning Context.
+3. Four Quick Action Cards.
+4. My Learning Progress.
+5. Practice Tests Summary.
+6. Learning Streak.
+7. Continue Learning.
+8. Upcoming Test.
+9. Recommended for You.
+
+### Important
+
+Preserve the existing Dashboard structure.
+
+The primary new addition is the shared Learning Context section.
+
+Existing cards should display context-aware data.
+
+---
+
+## 7. Welcome Back Banner
+
+Preserve the existing Welcome Banner.
+
+### Example Heading
+
+**Welcome Back, Rajendra!**
+
+### Description
+
+`Continue your learning, practice and get ready for your next interview.`
+
+### Requirements
+
+- Display the logged-in user's name dynamically.
+- Reuse the existing banner component.
+- Preserve the existing illustration.
+- Preserve the existing visual hierarchy.
+- Preserve responsive behavior.
+- Match the reference screenshot.
+
+### Important
+
+Do not hardcode the user's name.
+
+---
+
+## 8. Welcome Banner — Learning Context
+
+The previous Dashboard displayed a fixed JavaScript Beginner track.
+
+The updated Dashboard supports multiple Learning Paths and Subjects.
+
+### Requirements
+
+- Remove hardcoded JavaScript Beginner-specific banner information.
+- Use active Learning Context where context-specific information is displayed.
+- Keep the welcome message user-focused.
+- Do not duplicate the entire Learning Context selector inside the banner.
+
+### Important
+
+The detailed Learning Context must appear in its dedicated section below the banner.
+
+---
+
+## 9. Your Learning Context — New Section
+
+Add the shared Learning Context section shown in the reference screenshot.
+
+### Section Heading
+
+**Your Learning Context**
+
+### Display
+
+- Category.
+- Subcategory.
+- Learning Path selector.
+- Subject selector.
+- Explore Paths action.
+
+### Example Data
+
+Category:
+
+Working Professional.
+
+Subcategory:
+
+Software Development.
+
+Learning Path:
+
+Frontend Development.
+
+Subject:
+
+JavaScript.
+
+### Important
+
+These are illustrative values.
+
+Use valid relationships from the existing Admin hierarchy and shared mock data.
+
+---
+
+## 10. Reuse Existing Shared Learning Context
+
+The Learning Context component is already implemented on:
+
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+
+### Mandatory Requirements
+
+- Reuse the existing shared component.
+- Reuse existing Learning Path selection.
+- Reuse existing Subject selection.
+- Reuse existing Category/Subcategory display.
+- Reuse existing Explore Paths behavior.
+- Reuse existing shared state.
+- Reuse existing data mappings.
+
+### Strictly Avoid
+
+- Creating a new independent selector.
+- Creating duplicate Learning Path datasets.
+- Creating duplicate Subject datasets.
+- Creating separate Dashboard-only Learning Context state.
+- Introducing inconsistent selection behavior.
+
+---
+
+## 11. Category and Subcategory Personalization
+
+Category and Subcategory are captured during signup/onboarding.
+
+### Requirements
+
+- Read existing user profile data.
+- Display saved Category.
+- Display saved Subcategory.
+- Use existing Category/Subcategory mappings.
+- Recommend relevant Learning Paths.
+- Preserve access to other available Learning Paths.
+
+### Important
+
+Category and Subcategory personalize the experience.
+
+They must not permanently restrict users to only their signup category.
+
+---
+
+## 12. Learning Path Selector
+
+### Label
+
+**Learning Path**
+
+### Example
+
+Frontend Development.
+
+### Requirements
+
+- Display the active Learning Path.
+- Allow selection from valid enrolled Learning Paths.
+- Reuse existing enrollment data.
+- Update available Subjects.
+- Update Dashboard metrics.
+- Update Continue Learning.
+- Update Upcoming Test.
+- Update Recommended for You.
+- Preserve historical progress.
+
+### Important
+
+Switching Learning Paths must not delete or reset progress.
+
+---
+
+## 13. Subject Selector
+
+### Label
+
+**Subject**
+
+### Example
+
+JavaScript.
+
+### Requirements
+
+- Display Subjects mapped to the selected Learning Path.
+- Reuse the existing Subject Master.
+- Allow valid Subject switching.
+- Update learning progress.
+- Update practice metrics.
+- Update Continue Learning.
+- Update Upcoming Test.
+- Update recommendations.
+
+### Important
+
+Do not hardcode JavaScript as the only Subject.
+
+---
+
+## 14. Explore Paths Action
+
+### Button
+
+**Explore Paths**
+
+### Requirements
+
+- Reuse existing Explore Paths functionality.
+- Reuse existing Button component.
+- Preserve the current context.
+- Allow exploring other available Learning Paths.
+- Do not automatically enroll users.
+- Do not create a new route unless already supported.
+
+---
+
+## 15. Shared Context Synchronization
+
+The Dashboard must use the same active Learning Context as:
+
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+
+### Example
+
+If a user selects:
+
+Frontend Development → React
+
+on `/learn`, then visits `/dashboard`, the Dashboard should use React as the active Subject.
+
+### Requirements
+
+- Reuse existing shared state.
+- Use stable IDs.
+- Avoid stale selections.
+- Avoid duplicate state.
+- Preserve existing progress records.
+
+---
+
+## 16. Four Quick Action Cards
+
+Preserve the four existing Quick Action cards.
+
+### Card 1
+
+**Continue Learning**
+
+Description:
+
+`Pick up where you left off.`
+
+Navigation:
+
+Existing Learn flow.
+
+### Card 2
+
+**Practice Test**
+
+Description:
+
+`Test your knowledge.`
+
+Navigation:
+
+Existing Practice Tests flow.
+
+### Card 3
+
+**Interview Prep**
+
+Description:
+
+`Real interview questions.`
+
+Navigation:
+
+Existing Interview Preparation flow.
+
+### Card 4
+
+**Quick Revision**
+
+Description:
+
+`Revise key concepts.`
+
+Navigation:
+
+Existing Revision flow.
+
+### Requirements
+
+- Preserve existing card design.
+- Preserve existing icons.
+- Preserve existing hover states.
+- Preserve existing responsive layout.
+- Preserve existing navigation.
+- Use active Learning Context.
+
+---
+
+## 17. Quick Action Context Behavior
+
+When a user selects a Learning Path and Subject:
+
+### Continue Learning
+
+Open the relevant learning flow.
+
+### Practice Test
+
+Open the relevant Practice Tests page.
+
+### Interview Prep
+
+Open the relevant Interview Preparation page.
+
+### Quick Revision
+
+Open the relevant Revision page.
+
+### Important
+
+Reuse existing route navigation and shared context.
+
+Do not create duplicate setup or session flows.
+
+---
+
+## 18. My Learning Progress
+
+Preserve the existing My Learning Progress card.
+
+### Existing Elements
+
+- Circular progress indicator.
+- Overall Progress percentage.
+- Completed count.
+- In Progress count.
+- Not Started count.
+- Navigation action.
+
+### Requirements
+
+- Reuse existing progress component.
+- Preserve existing visual design.
+- Use selected Learning Path and Subject.
+- Use existing Topic/Section completion records.
+- Update values when context changes.
+
+### Important
+
+Do not hardcode the previous JavaScript Beginner progress values.
+
+---
+
+## 19. Learning Progress Calculation
+
+Use the existing learning-completion rules.
+
+### Example
+
+Total eligible Topics:
+
+25.
+
+Completed:
+
+17.
+
+In Progress:
+
+6.
+
+Not Started:
+
+2.
+
+### Requirements
+
+- Use existing Section/Topic relationships.
+- Avoid duplicate Topic counting.
+- Preserve existing completion logic.
+- Use valid context mappings.
+- Keep displayed totals consistent.
+
+### Important
+
+If the current Dashboard metric is Section-based rather than Topic-based, preserve that metric definition and label it accurately.
+
+Do not silently mix Section and Topic counts.
+
+---
+
+## 20. Practice Tests Summary
+
+Preserve the existing Practice Tests summary card.
+
+### Existing Elements
+
+- Total Tests.
+- Completed/Passed.
+- To Improve.
+- Navigation action.
+
+### Updated Example
+
+- 24 Tests Available.
+- 18 Completed.
+- 6 To Improve.
+
+### Requirements
+
+- Reuse existing summary-card design.
+- Reuse existing practice data.
+- Filter by active Learning Path and Subject.
+- Preserve existing test-completion logic.
+- Preserve existing pass/fail rules.
+- Avoid duplicate counting.
+
+### Important
+
+The screenshot values are illustrative.
+
+Do not hardcode them.
+
+---
+
+## 21. Practice Tests Metric Consistency
+
+### Requirements
+
+Clearly distinguish:
+
+- Available Tests.
+- Attempted Tests.
+- Completed Tests.
+- Passed Tests.
+- Tests Needing Improvement.
+
+### Important
+
+Do not assume:
+
+`Tests Available = Completed + To Improve`
+
+unless the existing data model explicitly defines those groups as mutually exclusive and exhaustive.
+
+Use labels that match the actual metric calculations.
+
+---
+
+## 22. Learning Streak
+
+Preserve the existing Learning Streak card.
+
+### Existing Elements
+
+- Current streak.
+- Days label.
+- Motivational message.
+- Weekly goal.
+- Streak icon.
+
+### Requirements
+
+- Reuse existing streak component.
+- Reuse existing user activity data.
+- Preserve existing streak calculation.
+- Preserve existing weekly goal.
+- Preserve existing visual design.
+
+### Important
+
+Learning Streak is a user-level metric.
+
+It should not reset when the user changes Learning Path or Subject.
+
+---
+
+## 23. Learning Streak Calculation
+
+### Requirements
+
+- Use existing activity records.
+- Follow existing daily activity rules.
+- Respect existing timezone handling.
+- Avoid duplicate activity-day counting.
+- Preserve historical streak records.
+
+### Important
+
+Do not invent a new streak formula.
+
+Do not use the current Subject to filter the global streak.
+
+---
+
+## 24. Continue Learning Section
+
+Preserve the existing Continue Learning section.
+
+### Existing Elements
+
+- Section heading.
+- View All action.
+- Learning item icon.
+- Learning item title.
+- Section/Topic description.
+- Progress bar.
+- Progress percentage.
+- Continue action.
+
+### Requirements
+
+- Reuse existing learning-item components.
+- Display items relevant to active Learning Path and Subject.
+- Prioritize in-progress content.
+- Preserve existing progress.
+- Preserve existing navigation.
+- Avoid unrelated Subjects.
+
+---
+
+## 25. Continue Learning Data Mapping
+
+Use the finalized hierarchy:
+
+Learning Path → Subject → Section → Topic.
+
+### Requirements
+
+- Use valid Subject mappings.
+- Use existing Topic progress.
+- Use existing Section relationships.
+- Display accurate progress.
+- Preserve completion state.
+- Use stable Topic IDs.
+- Preserve existing learning history.
+
+### Important
+
+Do not duplicate Topic records for each Learning Path.
+
+---
+
+## 26. Continue Learning Navigation
+
+When the user clicks Continue:
+
+### Expected Behavior
+
+- Use the active Learning Path.
+- Use the active Subject.
+- Open the relevant existing learning route.
+- Resume the relevant incomplete Topic.
+- Preserve learning progress.
+
+### Important
+
+Do not create new learning routes.
+
+Do not modify the existing Learn inner-page UI.
+
+---
+
+## 27. Continue Learning — View All
+
+### Action
+
+**View All**
+
+### Requirements
+
+- Preserve existing navigation.
+- Reuse the existing Learn route.
+- Preserve active Learning Context.
+- Do not create a duplicate learning list page.
+
+---
+
+## 28. Upcoming Test Section
+
+Preserve the existing Upcoming Test card.
+
+### Existing Elements
+
+- Test title.
+- Test date or availability information.
+- Duration.
+- Difficulty.
+- Start Test button.
+
+### Requirements
+
+- Reuse existing test-card component.
+- Show relevant tests for the selected Learning Path and Subject.
+- Preserve existing navigation.
+- Preserve existing test setup flow.
+
+---
+
+## 29. Upcoming Test — Data Accuracy
+
+### Important
+
+Do not display a fabricated scheduled date.
+
+### If a Scheduled Test Exists
+
+Display:
+
+- Test title.
+- Actual scheduled date.
+- Duration.
+- Difficulty.
+
+### If Only an Available Test Exists
+
+Display:
+
+- Recommended test title.
+- Available Now or equivalent label.
+- Duration.
+- Difficulty.
+
+### If No Test Exists
+
+Show an appropriate empty state.
+
+### Important
+
+Do not confuse a recommended available test with a scheduled test.
+
+---
+
+## 30. Start Test Action
+
+### Button
+
+**Start Test**
+
+### Requirements
+
+- Reuse existing Practice Test navigation.
+- Preserve active Learning Context.
+- Pass the correct Test ID.
+- Reuse the existing Test Setup flow.
+- Do not create a new Test Session implementation.
+- Do not bypass required setup steps.
+
+---
+
+## 31. Recommended for You Section
+
+Preserve the existing Recommended for You section.
+
+### Existing Elements
+
+- Section heading.
+- View All action.
+- Recommended cards.
+- Topic/Section icon.
+- Topic title.
+- Short description.
+
+### Requirements
+
+- Reuse existing recommendation cards.
+- Use selected Learning Path and Subject.
+- Use valid Topic mappings.
+- Prioritize relevant content.
+- Preserve existing navigation.
+- Avoid unrelated recommendations.
+
+---
+
+## 32. Recommendation Priority
+
+Use available existing mock data to prioritize:
+
+1. In-progress Topics.
+2. Incomplete prerequisite Topics.
+3. Weak Topics identified from performance.
+4. Relevant upcoming learning content.
+5. Recommended practice/interview preparation content.
+
+### Important
+
+Do not recommend a Topic as weak without supporting performance data.
+
+Do not invent AI-based recommendation logic.
+
+Use deterministic mock-data rules for this UI-first phase.
+
+---
+
+## 33. Recommended for You — View All
+
+### Action
+
+**View All**
+
+### Requirements
+
+- Preserve existing navigation.
+- Reuse the appropriate existing destination.
+- Preserve active Learning Context.
+- Do not create a duplicate recommendation route.
+
+---
+
+## 34. Active Track Sidebar Component
+
+The existing Sidebar contains an Active Track summary.
+
+### Previous Example
+
+JavaScript Beginner.
+
+10 Sections.
+
+### Updated Behavior
+
+Display the active Learning Path and relevant Subject information using the existing Sidebar component.
+
+### Example
+
+Frontend Development.
+
+JavaScript.
+
+### Requirements
+
+- Reuse existing Sidebar component.
+- Reuse existing shared Learning Context.
+- Avoid hardcoded JavaScript Beginner.
+- Preserve existing compact layout.
+- Preserve existing responsive behavior.
+
+### Important
+
+Do not redesign the Sidebar.
+
+If the Active Track component is shared across pages, update its data binding through the existing shared context architecture without altering unrelated page layouts.
+
+---
+
+## 35. Shared Subject Master
+
+Subjects are reusable master records.
+
+### Example
+
+JavaScript may be mapped to:
+
+- Frontend Development.
+- Full Stack Development.
+- Web Development.
+
+### Requirements
+
+- Reuse existing Subject IDs.
+- Reuse Learning Path–Subject mappings.
+- Avoid duplicate Subject records.
+- Preserve Learning Path context.
+- Preserve historical learning progress.
+
+### Important
+
+Do not add a single `learningPathId` directly to the Subject Master if the existing architecture uses many-to-many mappings.
+
+---
+
+## 36. Context-Specific Dashboard Data
+
+The Dashboard should display:
+
+### Subject-Specific
+
+- Learning Progress.
+- Practice Tests.
+- Continue Learning.
+- Upcoming Test.
+- Recommended for You.
+
+### User-Level
+
+- Welcome message.
+- Learning Streak.
+- User profile information.
+- Global notifications.
+
+### Important
+
+Do not filter user-level metrics by Subject unnecessarily.
+
+---
+
+## 37. Initial Dashboard Loading
+
+When `/dashboard` loads:
+
+### Priority 1
+
+Use the active shared Learning Context.
+
+### Priority 2
+
+Use an existing enrolled Learning Path.
+
+### Priority 3
+
+Use the recommended Learning Path based on Category/Subcategory.
+
+### Priority 4
+
+Show an appropriate empty state.
+
+### Requirements
+
+- Avoid undefined selections.
+- Avoid invalid Subject mappings.
+- Avoid automatically enrolling users.
+- Avoid misleading metrics.
+
+---
+
+## 38. Empty States
+
+Handle the following scenarios.
+
+### No Learning Path
+
+`Choose a Learning Path to personalize your dashboard.`
+
+### No Subjects
+
+`No subjects are currently available for this Learning Path.`
+
+### No Learning Progress
+
+`Start learning to track your progress.`
+
+### No Practice Tests
+
+`Practice tests will appear here when available.`
+
+### No Continue Learning Items
+
+`Choose a topic to start learning.`
+
+### No Upcoming Test
+
+`No tests are currently scheduled or recommended.`
+
+### No Recommendations
+
+`Explore your subjects to discover learning content.`
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Preserve dashboard layout.
+- Provide relevant actions.
+- Avoid fabricated values.
+
+---
+
+## 39. Mock Data Architecture
+
+This remains a UI-first implementation.
+
+### Reuse Existing Mock Data
+
+- User profile.
+- Category.
+- Subcategory.
+- Learning Paths.
+- User enrollments.
+- Subject Master.
+- Learning Path–Subject mappings.
+- Sections.
+- Topics.
+- Learning progress.
+- Practice Tests.
+- Practice attempts.
+- Learning streak.
+- Recommendations.
+- Existing Dashboard data structures.
+
+### Important
+
+Do not create duplicate master datasets.
+
+Do not introduce backend/database integration.
+
+---
+
+## 40. State Management
+
+Reuse the existing application state-management approach.
+
+### Required State
+
+- Active Learning Path.
+- Selected Subject.
+- Context-filtered learning progress.
+- Context-filtered practice metrics.
+- Continue Learning items.
+- Upcoming Test.
+- Recommendations.
+- User-level Learning Streak.
+
+### Requirements
+
+- Reuse shared context.
+- Use stable IDs.
+- Avoid unnecessary global state.
+- Avoid duplicated derived state.
+- Avoid stale calculations.
+- Preserve existing history.
+
+---
+
+## 41. Component Reuse
+
+Reuse existing Dashboard components wherever possible.
+
+### Components
+
+- Welcome Banner.
+- Learning Context.
+- Quick Action Cards.
+- Learning Progress.
+- Practice Tests Summary.
+- Learning Streak.
+- Continue Learning.
+- Upcoming Test.
+- Recommended for You.
+
+### Important
+
+Do not create new components when equivalent reusable components already exist.
+
+Follow existing folder structure and naming conventions.
+
+---
+
+## 42. Desktop Layout
+
+Follow the attached approved screenshot.
+
+### Layout Order
+
+1. Welcome Banner.
+2. Your Learning Context.
+3. Four Quick Actions.
+4. Three Summary Panels.
+5. Continue Learning.
+6. Upcoming Test.
+7. Recommended for You.
+
+### Requirements
+
+- Preserve existing layout proportions.
+- Preserve existing card styling.
+- Preserve existing spacing tokens.
+- Preserve existing typography.
+- Preserve existing responsive grid behavior.
+
+---
+
+## 43. Tablet Layout
+
+### Requirements
+
+- Preserve existing tablet navigation.
+- Allow Learning Context fields to wrap.
+- Adapt Quick Action cards.
+- Adapt summary panels.
+- Stack supporting sections when needed.
+- Preserve readable content.
+- Avoid horizontal overflow.
+
+### Important
+
+Reuse existing responsive breakpoints.
+
+---
+
+## 44. Mobile Layout
+
+### Requirements
+
+- Preserve existing mobile navigation.
+- Stack Learning Context fields.
+- Keep Learning Path selector accessible.
+- Keep Subject selector accessible.
+- Keep Explore Paths accessible.
+- Stack Quick Action cards responsively.
+- Stack summary panels.
+- Preserve progress readability.
+- Preserve Continue Learning actions.
+- Preserve Start Test action.
+- Avoid horizontal scrolling.
+
+### Important
+
+Do not create a separate mobile Dashboard route.
+
+---
+
+## 45. Light and Dark Theme
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse semantic colors.
+- Reuse existing card variants.
+- Reuse existing progress styling.
+- Preserve theme switching.
+- Maintain accessible contrast.
+
+### Important
+
+No hardcoded light-theme-only styles.
+
+---
+
+## 46. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible selectors.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible progress labels.
+- Correct button labels.
+- Sufficient contrast.
+- Responsive touch targets.
+
+### Important
+
+Preserve existing accessibility patterns.
+
+---
+
+## 47. Performance Requirements
+
+- Avoid unnecessary rerenders.
+- Reuse existing components.
+- Avoid duplicate datasets.
+- Avoid recalculating unrelated Subjects.
+- Keep context switching responsive.
+- Avoid unnecessary dependencies.
+- Use memoization only where justified.
+
+---
+
+## 48. Functional Testing Checklist
+
+### Route and Layout
+
+1. `/dashboard` loads successfully.
+2. Existing Sidebar remains unchanged.
+3. Existing Header remains unchanged.
+4. Dashboard menu is active.
+5. Welcome Banner displays correctly.
+
+### Learning Context
+
+6. Category displays correctly.
+7. Subcategory displays correctly.
+8. Learning Path loads correctly.
+9. Subject loads correctly.
+10. Learning Path switching works.
+11. Subject switching works.
+12. Explore Paths works.
+13. Shared context remains synchronized.
+
+### Quick Actions
+
+14. Continue Learning navigation works.
+15. Practice Test navigation works.
+16. Interview Prep navigation works.
+17. Quick Revision navigation works.
+
+### Learning Progress
+
+18. Overall Progress updates.
+19. Completed count updates.
+20. In Progress count updates.
+21. Not Started count updates.
+22. Progress values remain consistent.
+
+### Practice Tests
+
+23. Available Tests updates.
+24. Completed Tests updates.
+25. To Improve updates.
+26. Existing scoring rules are preserved.
+
+### Learning Streak
+
+27. Streak displays correctly.
+28. Streak does not reset when Subject changes.
+29. Weekly goal displays correctly.
+
+### Continue Learning
+
+30. Relevant items display.
+31. Progress bars update.
+32. Continue action works.
+33. View All works.
+
+### Upcoming Test
+
+34. Relevant test displays.
+35. Actual schedule/availability is represented correctly.
+36. Start Test works.
+37. Existing setup flow is preserved.
+
+### Recommendations
+
+38. Relevant recommendations display.
+39. Recommendation navigation works.
+40. View All works.
+
+### Responsive and Theme
+
+41. Desktop layout works.
+42. Tablet layout works.
+43. Mobile layout works.
+44. Light theme works.
+45. Dark theme works.
+46. Keyboard accessibility works.
+47. No horizontal overflow.
+
+### Regression
+
+48. `/learn` remains unchanged.
+49. `/practice` remains unchanged.
+50. `/interview` remains unchanged.
+51. `/revision` remains unchanged.
+52. `/progress` remains unchanged.
+53. Existing inner routes remain unchanged.
+54. Admin Panel remains unchanged.
+55. No TypeScript errors.
+56. Application builds successfully.
+
+---
+
+## 49. Final Verification
+
+Before completing, confirm:
+
+- Existing `/dashboard` route updated.
+- No duplicate Dashboard created.
+- Attached screenshot followed.
+- Existing design system reused.
+- Existing theme tokens reused.
+- No hardcoded styling introduced.
+- Shared Learning Context reused.
+- Category/Subcategory personalization works.
+- Learning Path switching works.
+- Subject switching works.
+- Welcome Banner preserved.
+- Four Quick Actions preserved.
+- Learning Progress preserved.
+- Practice Tests summary preserved.
+- Learning Streak preserved.
+- Continue Learning preserved.
+- Upcoming Test preserved.
+- Recommended for You preserved.
+- Active Track reflects the selected context.
+- Existing navigation preserved.
+- Existing mock data reused.
+- Empty states work.
+- Responsive layout works.
+- Light/Dark theme works.
+- No backend/database integration introduced.
+- No unrelated routes modified.
+
+---
+
+## 50. Final Output Required
+
+After implementation, provide:
+
+1. Summary of `/dashboard` changes.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Shared Learning Context integration.
+6. Learning Path switching behavior.
+7. Subject switching behavior.
+8. Learning Progress calculation logic.
+9. Practice Tests metric calculation.
+10. Learning Streak behavior.
+11. Continue Learning data mapping.
+12. Upcoming Test selection logic.
+13. Recommendation logic.
+14. Active Track behavior.
+15. Responsive implementation summary.
+16. Light/Dark theme verification.
+17. Confirmation that existing design tokens were reused.
+18. Confirmation that no manual hardcoded styling was introduced.
+19. Confirmation that unrelated routes remain unchanged.
+20. Any future backend integration requirements.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/dashboard` page UI to match the attached approved updated Dashboard screenshot.**
+
+Preserve the existing Dashboard architecture, Welcome Banner, Quick Action cards, Learning Progress, Practice Tests summary, Learning Streak, Continue Learning, Upcoming Test and Recommended for You.
+
+Reuse the shared Learning Context already implemented on `/learn`, `/practice`, `/interview`, `/revision` and `/progress`.
+
+Support Category/Subcategory personalization, Learning Path switching, Subject selection and context-aware Dashboard metrics.
+
+Do not redesign or modify other User App routes, existing inner pages or Admin Panel pages.
+
+Use the existing design system, theme tokens, reusable components, mock data and state-management architecture.
+
+Do not create duplicate routes, duplicate components, hardcoded styling, new UI libraries or backend/database integration.

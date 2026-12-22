@@ -1,0 +1,1320 @@
+# Task: Build Admin Add Lesson UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We have an existing **Easy Interview Preparation** application built with Next.js and TypeScript.
+
+The learner-facing application and Admin Panel are part of the same Next.js project.
+
+We are following the **Admin Panel UI-First Plan v1.1**.
+
+### Previously Implemented Admin Pages
+
+1. `/admin/login` — Admin Login
+2. `/admin` — Admin Dashboard
+3. `/admin/categories` — Categories List
+4. `/admin/categories/new` — Add Category / Subcategory
+5. `/admin/categories/[categoryId]` — Edit Category / Subcategory
+6. `/admin/learning-paths` — Learning Paths List
+7. `/admin/learning-paths/new` — Add Learning Path
+8. `/admin/learning-paths/[pathId]` — Edit Learning Path
+9. `/admin/subjects` — Subjects List
+10. `/admin/subjects/new` — Add Subject
+11. `/admin/subjects/[subjectId]` — Edit Subject
+12. `/admin/lessons` — Lessons List
+
+### Current Task
+
+Implement the **Add Lesson** page.
+
+Route:
+
+`/admin/lessons/new`
+
+This is Page 13 of the 25-page Admin UI plan.
+
+### References
+
+- Attached Add Lesson UI screenshot — primary visual reference.
+- `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — planning reference.
+- Existing Lessons List — mock data, hierarchy, navigation and styling.
+- Existing Add Subject — form validation, selection controls and form layout.
+- Existing Admin layout, Sidebar, Header and design system.
+
+Follow the screenshot closely.
+
+---
+
+## 2. Strict Application Protection Rules
+
+These rules are mandatory.
+
+1. Do not rebuild or restructure the existing application.
+2. Do not modify learner-facing pages.
+3. Do not redesign the Admin Dashboard.
+4. Do not modify completed Categories pages.
+5. Do not modify completed Learning Paths pages.
+6. Do not modify completed Subjects pages.
+7. Do not redesign the Lessons List.
+8. Do not replace the existing Admin Sidebar or Header.
+9. Do not modify global CSS, Tailwind configuration or theme tokens.
+10. Do not introduce unnecessary dependencies.
+11. Reuse existing components wherever possible.
+12. Preserve Light/Dark theme support.
+13. Keep new components and logic isolated within the Lessons module.
+14. Do not implement real backend APIs, database operations or authentication changes.
+15. Do not implement the Edit Lesson page in this task.
+
+### Allowed Changes
+
+Only:
+
+- Create `/admin/lessons/new`.
+- Create Add Lesson form components and utilities.
+- Reuse or minimally extend Lessons-specific mock data and types.
+- Connect the existing Lessons List Add Lesson button if needed.
+
+If broader shared changes are necessary, explain them and request approval first.
+
+---
+
+## 3. Content Hierarchy Architecture
+
+The application uses:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Lesson**
+
+Example:
+
+College Student → B.Tech → B.Tech CSE → Data Structures → Arrays → Introduction → Introduction to Arrays
+
+### Important Architecture Rules
+
+- Every Subcategory belongs to a Category.
+- Every Learning Path belongs to a Subcategory.
+- Subjects are reusable master records.
+- One Subject may be assigned to multiple Learning Paths.
+- Subject assignments use Learning Path–Subject mappings.
+- Sections and Topics organize content within the appropriate Learning Path and Subject context.
+- Every Lesson must be associated with a valid Topic and its corresponding hierarchy.
+- Do not create duplicate Subject master records.
+- Do not introduce Beginner/Intermediate/Advanced levels into the Category or Subject master records.
+
+### Data Integrity
+
+The selected Learning Path and Subject must be a valid mapped pair.
+
+The selected Section must belong to that context.
+
+The selected Topic must belong to the selected Section.
+
+Do not permit invalid combinations.
+
+---
+
+## 4. Page Layout
+
+Implement:
+
+`/admin/lessons/new`
+
+Reuse the existing Admin layout.
+
+### Header
+
+Breadcrumb:
+
+`Lessons > Add Lesson`
+
+Title:
+
+**Add Lesson**
+
+Description:
+
+**Create a new lesson and associate it with the appropriate hierarchy.**
+
+### Main Layout
+
+Use two columns on desktop.
+
+**Left Column:**
+
+1. Select Content Hierarchy
+2. Lesson Details
+3. Lesson Content
+4. Status
+5. Form Actions
+
+**Right Column:**
+
+1. Lesson Hierarchy
+2. What is a Lesson?
+3. Key Guidelines
+4. Content Type Examples
+
+Use the attached screenshot for layout, spacing, typography, borders, card styling and alignment.
+
+---
+
+## 5. Section 1 — Select Content Hierarchy
+
+Card Title:
+
+**1. Select Content Hierarchy \***
+
+Description:
+
+`Choose the category, learning path, subject, section and topic for this lesson.`
+
+Display six required dropdown fields in a responsive grid.
+
+### Row 1
+
+- Category
+- Subcategory
+- Learning Path
+
+### Row 2
+
+- Subject
+- Section
+- Topic
+
+### Category
+
+Label:
+
+**Category \***
+
+Options from existing Category master data.
+
+Example:
+
+- School Student
+- College Student
+- Working Professional
+- Job Preparation
+
+### Subcategory
+
+Label:
+
+**Subcategory \***
+
+Options must depend on the selected Category.
+
+Example:
+
+Category: College Student
+
+Subcategory: B.Tech
+
+### Learning Path
+
+Label:
+
+**Learning Path \***
+
+Options must depend on the selected Subcategory.
+
+Example:
+
+B.Tech CSE
+
+### Subject
+
+Label:
+
+**Subject \***
+
+Options must depend on the selected Learning Path.
+
+Use existing Learning Path–Subject mappings.
+
+Example:
+
+Data Structures
+
+Do not display unrelated Subjects.
+
+### Section
+
+Label:
+
+**Section \***
+
+Options must belong to the selected Learning Path and Subject context.
+
+Example:
+
+Arrays
+
+### Topic
+
+Label:
+
+**Topic \***
+
+Options must belong to the selected Section.
+
+Example:
+
+Introduction
+
+### Important
+
+The screenshot contains an example hierarchy.
+
+Do not hardcode those selections for all new Lessons.
+
+For a new Lesson, initialize hierarchy dropdowns with empty placeholder values unless the user arrives through a valid preselected context.
+
+Example placeholders:
+
+- Select Category
+- Select Subcategory
+- Select Learning Path
+- Select Subject
+- Select Section
+- Select Topic
+
+---
+
+## 6. Dependent Dropdown Behavior
+
+Implement cascading selection logic.
+
+### Category Change
+
+When Category changes:
+
+- Reset Subcategory.
+- Reset Learning Path.
+- Reset Subject.
+- Reset Section.
+- Reset Topic.
+
+### Subcategory Change
+
+When Subcategory changes:
+
+- Reset Learning Path.
+- Reset Subject.
+- Reset Section.
+- Reset Topic.
+
+### Learning Path Change
+
+When Learning Path changes:
+
+- Reset Subject.
+- Reset Section.
+- Reset Topic.
+
+### Subject Change
+
+When Subject changes:
+
+- Reset Section.
+- Reset Topic.
+
+### Section Change
+
+When Section changes:
+
+- Reset Topic.
+
+### Topic Change
+
+Keep the selected hierarchy and update the preview.
+
+### Dropdown Requirements
+
+- Use stable record IDs.
+- Derive options from existing hierarchy data.
+- Disable dependent dropdowns until their parent is selected.
+- Show helpful placeholders.
+- Show an appropriate empty state when no matching records exist.
+- Do not silently select unrelated fallback values.
+- Preserve correct mapping relationships.
+
+---
+
+## 7. Right Panel — Live Lesson Hierarchy
+
+Create a card titled:
+
+**Lesson Hierarchy**
+
+Display the hierarchy vertically.
+
+Example:
+
+Category → College Student
+
+↓
+
+Subcategory → B.Tech
+
+↓
+
+Learning Path → B.Tech CSE
+
+↓
+
+Subject → Data Structures
+
+↓
+
+Section → Arrays
+
+↓
+
+Topic → Introduction
+
+↓
+
+Lesson (You are here) → Introduction to Arrays
+
+### Requirements
+
+- Follow the screenshot's vertical diagram layout.
+- Use compact icons and colored labels.
+- Update dynamically as the user selects hierarchy fields.
+- Show placeholders for incomplete selections.
+- Show the current Lesson Title as the last item.
+- Do not hardcode example values.
+- Preserve responsive layout.
+- Use existing theme colors.
+
+### Example
+
+If Category is selected but Subcategory is empty:
+
+Category: College Student
+
+Subcategory: Not selected
+
+Learning Path: Not selected
+
+Subject: Not selected
+
+Section: Not selected
+
+Topic: Not selected
+
+Lesson: Untitled Lesson
+
+The hierarchy preview must reflect actual form state.
+
+---
+
+## 8. Section 2 — Lesson Details
+
+Card Title:
+
+**2. Lesson Details**
+
+Fields:
+
+1. Lesson Title
+2. Slug
+3. Short Description
+4. Duration
+
+Follow the attached screenshot.
+
+---
+
+## 9. Lesson Title
+
+Label:
+
+**Lesson Title \***
+
+Example:
+
+`Introduction to Arrays`
+
+### Requirements
+
+- Required.
+- Editable text input.
+- Minimum 3 characters.
+- Maximum 150 characters.
+- Trim leading and trailing whitespace.
+- Show inline validation errors.
+- Update the Lesson Hierarchy preview as the user types.
+
+### Validation Message
+
+`Please enter a lesson title.`
+
+### Duplicate Handling
+
+Use existing Lessons mock data to detect duplicate Lesson titles within the same Topic and Learning Path/Subject context.
+
+Do not reject the same generic title when used in genuinely different valid contexts unless the existing project defines stricter uniqueness.
+
+---
+
+## 10. Slug
+
+Label:
+
+**Slug \***
+
+Example:
+
+`arrays-introduction`
+
+Helper Text:
+
+`Use lowercase letters, numbers and hyphens only.`
+
+### Requirements
+
+- Required.
+- Auto-generate from Lesson Title.
+- Allow manual editing.
+- Use lowercase letters, numbers and hyphens.
+- No spaces.
+- No special characters.
+- No leading/trailing hyphens.
+- No consecutive hyphens.
+
+Suggested validation:
+
+```typescript
+/^[a-z0-9]+(?:-[a-z0-9]+)*$/
+```
+
+### Auto-Generation Behavior
+
+Example:
+
+Title:
+
+`Introduction to Arrays`
+
+Generated slug:
+
+`introduction-to-arrays`
+
+If the user manually edits the slug, do not overwrite it on later title changes.
+
+### Important
+
+Use the same slug uniqueness policy as the existing Lessons mock data.
+
+If the project uses globally unique Lesson slugs, validate globally.
+
+If slugs are scoped to a Topic or content context, validate within that scope.
+
+Do not invent a conflicting uniqueness rule.
+
+---
+
+## 11. Short Description
+
+Label:
+
+**Short Description**
+
+Example:
+
+`Learn what arrays are, their importance and basic operations with examples.`
+
+### Requirements
+
+- Optional.
+- Multiline textarea.
+- Maximum 200 characters.
+- Live character counter.
+- Show inline validation errors if the limit is exceeded.
+- Follow existing form styling.
+
+Example counter:
+
+`75 / 200`
+
+The counter must reflect the actual entered text length.
+
+---
+
+## 12. Duration
+
+Label:
+
+**Duration \***
+
+Example:
+
+`12 minutes`
+
+### Requirements
+
+- Required.
+- Numeric input.
+- Store duration in minutes.
+- Minimum: 1 minute.
+- Maximum: 600 minutes.
+- No negative values.
+- No decimal values.
+- Show inline validation errors.
+- Display a clock icon or unit label.
+
+### Validation
+
+`Please enter a valid lesson duration between 1 and 600 minutes.`
+
+Do not automatically derive duration from an external video URL.
+
+---
+
+## 13. Section 3 — Lesson Content
+
+Card Title:
+
+**3. Lesson Content \***
+
+This section allows the Admin to choose the type of Lesson material.
+
+### Content Type Options
+
+Display four selectable buttons or tabs:
+
+1. Video Lesson
+2. Article / Notes
+3. Presentation (PDF)
+4. External Link
+
+Use the screenshot's segmented selection layout.
+
+### Important
+
+Only one primary Content Type can be selected at a time.
+
+Default to **Video Lesson**, matching the screenshot, or reuse the project's existing default if already defined.
+
+Changing the Content Type must update the visible content fields.
+
+Do not submit stale hidden fields belonging to another Content Type.
+
+---
+
+## 14. Content Type A — Video Lesson
+
+When Video Lesson is selected, show:
+
+### Video URL / Embed Link
+
+Label:
+
+**Video URL / Embed Link \***
+
+Placeholder:
+
+`Enter YouTube, Vimeo or other video URL`
+
+### Requirements
+
+- Required for Video Lesson.
+- Accept valid HTTP/HTTPS URLs.
+- Support normal YouTube and Vimeo URLs.
+- Store the original URL in mock form data.
+- Show inline URL validation errors.
+- Do not automatically fetch video metadata.
+- Do not implement video uploads or streaming infrastructure.
+
+### Optional Notes / Transcript
+
+Label:
+
+**Notes / Transcript (Optional)**
+
+Provide the rich text editor described below.
+
+### Important
+
+Do not fetch or embed untrusted external content automatically.
+
+If a preview is included, use a safe URL validation strategy and avoid unsafe arbitrary HTML injection.
+
+---
+
+## 15. Content Type B — Article / Notes
+
+When Article / Notes is selected, show:
+
+### Article Content
+
+Label:
+
+**Article Content \***
+
+Use the rich text editor.
+
+### Requirements
+
+- Required.
+- Allow paragraphs, headings, lists, bold, italic, underline, links and code formatting where supported.
+- Validate that the content is not effectively empty.
+- Store editor content in local form state.
+- Do not implement backend content storage.
+
+### Optional Summary
+
+Reuse the Short Description field from Lesson Details.
+
+Do not create duplicate summary fields unnecessarily.
+
+---
+
+## 16. Content Type C — Presentation (PDF)
+
+When Presentation (PDF) is selected, show:
+
+### PDF URL
+
+Label:
+
+**PDF URL \***
+
+Placeholder:
+
+`Enter PDF document URL`
+
+### Requirements
+
+- Required for PDF Content Type.
+- Accept valid HTTP/HTTPS URLs.
+- Validate URL syntax.
+- Provide a clear helper text.
+- Do not implement PDF uploads.
+- Do not implement cloud storage.
+- Do not claim a PDF was uploaded.
+
+### Optional Notes
+
+Allow optional explanatory notes using the rich text editor.
+
+### Important
+
+A URL ending in `.pdf` may be accepted, but not every valid PDF URL ends with `.pdf`.
+
+Do not rely solely on the file extension to determine validity.
+
+---
+
+## 17. Content Type D — External Link
+
+When External Link is selected, show:
+
+### External Resource URL
+
+Label:
+
+**External Resource URL \***
+
+Placeholder:
+
+`Enter external learning resource URL`
+
+### Requirements
+
+- Required.
+- Accept valid HTTP/HTTPS URLs.
+- Validate URL syntax.
+- Allow links to official documentation, educational resources or reference websites.
+- Store the URL in mock form data.
+
+### Optional Resource Description
+
+Allow an optional short explanation or notes.
+
+Do not automatically fetch external website content.
+
+---
+
+## 18. Rich Text Editor
+
+Use the screenshot's Notes / Transcript editor as the visual reference.
+
+### Toolbar
+
+Provide the following controls where supported:
+
+- Paragraph / Heading
+- Bold
+- Italic
+- Underline
+- Inline Code
+- Bullet List
+- Numbered List
+- Text Alignment
+- Insert Link
+- Expand Editor
+
+### Requirements
+
+- Reuse an existing editor if the application already has one.
+- Do not install a new rich text editor package without approval.
+- If no rich text editor exists, implement a lightweight, functional editor using existing browser capabilities and project components.
+- Do not create decorative toolbar buttons that do nothing.
+- Maintain editor content in React state.
+- Preserve content when switching between content types during the current form session, but submit only fields relevant to the selected Content Type.
+- Ensure keyboard accessibility.
+- Support Light/Dark mode.
+
+### Content Safety
+
+- Do not allow arbitrary script execution.
+- Do not render unsafe unsanitized HTML.
+- If HTML sanitization is not already supported, use a safe structured text representation or plain-text fallback rather than inventing insecure HTML handling.
+- Do not add a new dependency solely for sanitization without approval.
+
+### Important
+
+The editor must be genuinely usable.
+
+If a toolbar action cannot be implemented safely with existing capabilities, omit or disable that action and clearly explain the limitation.
+
+---
+
+## 19. Section 4 — Status
+
+Card Title:
+
+**4. Status**
+
+Display radio options:
+
+- Published
+- Draft
+- In Review
+- Archived
+
+### Requirements
+
+- Exactly one status may be selected.
+- Use existing status styles and badges.
+- Use existing ContentStatus values.
+- Preserve Light/Dark theme support.
+
+### Default Status
+
+Use **Draft** as the initial value for a new Lesson, unless the existing Add Content pattern defines a different default.
+
+The screenshot shows Published selected as a visual example.
+
+Do not automatically publish new content simply because Published is selected in the screenshot.
+
+### Important
+
+This is UI-only development.
+
+Changing status must not trigger real publishing or backend operations.
+
+---
+
+## 20. Right Panel — What is a Lesson?
+
+Create an information card titled:
+
+**What is a Lesson?**
+
+Description:
+
+`A Lesson is a learning unit under a Topic that contains explanations, examples and study material such as videos, notes, PDFs or external resources.`
+
+### Requirements
+
+- Use the screenshot's compact information card style.
+- Include an information icon.
+- Informational only.
+
+---
+
+## 21. Right Panel — Key Guidelines
+
+Create a card titled:
+
+**Key Guidelines**
+
+Display:
+
+- Select the correct hierarchy (Category → Topic).
+- Use a clear and concise Lesson Title.
+- Add a short description of up to 200 characters.
+- Choose the appropriate content type.
+- Set the correct publication status.
+
+### Requirements
+
+- Use check icons.
+- Keep spacing consistent with the screenshot.
+- Informational only.
+- Support Light/Dark mode.
+
+---
+
+## 22. Right Panel — Content Type Examples
+
+Create a card titled:
+
+**Content Type Examples**
+
+Display four compact examples.
+
+### Video Lesson
+
+`YouTube, Vimeo, etc.`
+
+### Article / Notes
+
+`Text-based content`
+
+### Presentation (PDF)
+
+`Slides, study material`
+
+### External Link
+
+`Official docs, reference`
+
+### Requirements
+
+- Use distinct icons.
+- Follow the screenshot's two-column card layout.
+- Use existing theme tokens.
+- Do not make these examples clickable unless they have a real function.
+
+---
+
+## 23. Form Action Buttons
+
+At the bottom of the form, display:
+
+### Back to Lessons
+
+Label:
+
+**Back to Lessons**
+
+Include a left-arrow icon.
+
+Navigate to:
+
+`/admin/lessons`
+
+### Cancel
+
+Label:
+
+**Cancel**
+
+Behavior:
+
+- Discard unsaved local changes.
+- Navigate to `/admin/lessons`.
+- Do not modify mock Lesson data.
+
+### Save Lesson
+
+Label:
+
+**Save Lesson**
+
+Include a Save icon.
+
+### Validation Before Save
+
+Validate:
+
+1. Category selected.
+2. Subcategory selected.
+3. Learning Path selected.
+4. Subject selected.
+5. Section selected.
+6. Topic selected.
+7. Valid hierarchy relationships.
+8. Lesson Title.
+9. Slug.
+10. Description length.
+11. Duration.
+12. Content Type.
+13. Content Type-specific required fields.
+14. Status.
+
+### Invalid Form
+
+- Show inline validation errors.
+- Do not save.
+- Focus or scroll to the first invalid field where practical.
+
+### Valid Form
+
+This is UI-first development.
+
+If shared client-side mock state supports creating Lessons:
+
+- Generate a unique mock Lesson ID.
+- Add the Lesson to mock state.
+- Preserve valid hierarchy IDs.
+- Store only relevant Content Type fields.
+- Update local list counts where supported.
+- Navigate to Lessons List if appropriate.
+- Show accurate nonpersistent feedback.
+
+Example:
+
+`Lesson created successfully (UI demo — changes are not permanently saved).`
+
+If shared mock state is not implemented:
+
+- Validate the form.
+- Show an honest UI-only confirmation.
+- Do not claim the Lesson was permanently saved.
+
+Example:
+
+`Lesson form validated successfully (UI demo — no permanent save).`
+
+### Important
+
+Do not claim backend persistence.
+
+Do not implement database or API calls.
+
+---
+
+## 24. Suggested TypeScript Models
+
+Reuse existing project types where available.
+
+### Content Status
+
+```typescript
+type ContentStatus =
+  | "draft"
+  | "in_review"
+  | "published"
+  | "archived";
+```
+
+### Lesson Content Type
+
+```typescript
+type LessonContentType =
+  | "video"
+  | "article"
+  | "pdf"
+  | "external_link";
+```
+
+### Add Lesson Form
+
+```typescript
+interface AddLessonFormData {
+  categoryId: string;
+  subcategoryId: string;
+  learningPathId: string;
+  subjectId: string;
+  sectionId: string;
+  topicId: string;
+
+  title: string;
+  slug: string;
+  description: string;
+  durationMinutes: number | null;
+
+  contentType: LessonContentType;
+
+  videoUrl?: string;
+  articleContent?: string;
+  pdfUrl?: string;
+  externalUrl?: string;
+  notes?: string;
+
+  status: ContentStatus;
+}
+```
+
+### Lesson Record
+
+```typescript
+interface Lesson {
+  id: string;
+  title: string;
+  slug: string;
+  description?: string;
+
+  learningPathId: string;
+  subjectId: string;
+  sectionId: string;
+  topicId: string;
+
+  durationMinutes: number;
+  contentType: LessonContentType;
+
+  videoUrl?: string;
+  articleContent?: string;
+  pdfUrl?: string;
+  externalUrl?: string;
+  notes?: string;
+
+  status: ContentStatus;
+  createdAt?: string;
+  updatedAt: string;
+}
+```
+
+### Important
+
+- Category and Subcategory should be derived through the selected Learning Path when constructing the Lesson record.
+- Do not duplicate Category/Subcategory names in the Lesson master record.
+- Validate the Learning Path–Subject mapping.
+- Validate Section and Topic relationships.
+- Reuse existing mock data and types.
+- Avoid creating conflicting models.
+
+---
+
+## 25. Shared Mock Data Consistency
+
+Inspect existing data for:
+
+- Categories
+- Subcategories
+- Learning Paths
+- Subjects
+- Learning Path–Subject mappings
+- Sections
+- Topics
+- Lessons
+
+### Requirements
+
+- Reuse existing Category IDs.
+- Reuse existing Subcategory IDs.
+- Reuse existing Learning Path IDs.
+- Reuse existing Subject IDs.
+- Reuse existing Subject mapping relationships.
+- Reuse existing Section IDs.
+- Reuse existing Topic IDs.
+- Reuse existing Lesson types where possible.
+
+### Important
+
+If the existing mock data does not contain Sections or Topics, create a minimal, consistent Lessons-specific mock hierarchy.
+
+Do not create a separate conflicting Category, Learning Path or Subject master dataset.
+
+Do not modify completed Admin pages without approval.
+
+---
+
+## 26. Responsive Design
+
+Support:
+
+- Desktop: 1440px+
+- Laptop: 1024px
+- Tablet: 768px
+- Mobile: 375px and 430px
+
+### Requirements
+
+- Desktop: Two-column form and information layout.
+- Tablet: Stack columns when needed.
+- Mobile: Single-column layout.
+- Hierarchy dropdowns must wrap appropriately.
+- Lesson Details fields must adapt to screen width.
+- Content Type buttons must wrap or scroll within their own container.
+- Rich text editor must remain usable.
+- Status options must wrap.
+- Action buttons must remain accessible.
+- Right-side information cards must stack cleanly.
+- Reuse existing mobile Admin Sidebar behavior.
+- Avoid page-level horizontal overflow.
+
+---
+
+## 27. Light and Dark Theme
+
+The application already supports Light and Dark modes.
+
+Requirements:
+
+- Use existing theme tokens and CSS variables.
+- Do not create a separate theme system.
+- Ensure all inputs, dropdowns, cards, tabs, editor controls, badges and buttons work in both themes.
+- Use the screenshot as the Light Theme visual reference.
+- Derive Dark Theme styling from the existing application.
+- Preserve the existing theme toggle behavior.
+
+---
+
+## 28. UI-First Implementation Scope
+
+This task is frontend UI only.
+
+Use static/mock data.
+
+DO NOT:
+
+- Connect PostgreSQL or another database.
+- Create or modify APIs.
+- Implement real Lesson CRUD.
+- Implement backend publishing.
+- Implement media uploads.
+- Implement cloud storage.
+- Implement video hosting.
+- Implement automatic transcript generation.
+- Implement real PDF processing.
+- Change authentication.
+- Create Edit Lesson page.
+- Create separate Section or Topic management pages.
+- Modify completed Categories pages.
+- Modify completed Learning Paths pages.
+- Modify completed Subjects pages.
+- Redesign Lessons List.
+- Modify Dashboard or Login.
+- Modify learner-facing pages.
+- Install unnecessary dependencies.
+
+Keep the form and mock data architecture ready for future API integration.
+
+---
+
+## 29. Navigation and Functionality Testing
+
+### Flow A — Open Add Lesson
+
+1. Open `/admin/lessons`.
+2. Click Add Lesson.
+3. Navigate to `/admin/lessons/new`.
+4. Verify the form loads correctly.
+
+### Flow B — Hierarchy Selection
+
+1. Select College Student.
+2. Verify matching Subcategories appear.
+3. Select B.Tech.
+4. Verify matching Learning Paths appear.
+5. Select B.Tech CSE.
+6. Verify mapped Subjects appear.
+7. Select Data Structures.
+8. Verify valid Sections appear.
+9. Select Arrays.
+10. Verify valid Topics appear.
+11. Select Introduction.
+12. Verify the hierarchy preview updates.
+
+### Flow C — Parent Selection Change
+
+1. Complete the hierarchy.
+2. Change Category.
+3. Verify incompatible downstream fields reset.
+4. Verify no invalid Subject or Topic remains selected.
+
+### Flow D — Lesson Details
+
+1. Enter Lesson Title.
+2. Verify Slug auto-generates.
+3. Manually edit Slug.
+4. Change Lesson Title.
+5. Verify manually edited Slug remains unchanged.
+6. Enter Description.
+7. Verify character counter.
+8. Enter Duration.
+9. Verify numeric validation.
+
+### Flow E — Content Types
+
+1. Select Video Lesson.
+2. Verify Video URL field appears.
+3. Select Article / Notes.
+4. Verify Article Content editor appears.
+5. Select Presentation (PDF).
+6. Verify PDF URL field appears.
+7. Select External Link.
+8. Verify External Resource URL appears.
+9. Verify hidden fields do not trigger unrelated validation errors.
+
+### Flow F — Required Validation
+
+1. Leave required fields empty.
+2. Click Save Lesson.
+3. Verify inline errors appear.
+4. Complete all required fields.
+5. Verify validation succeeds.
+
+### Flow G — Save
+
+1. Complete a valid Lesson form.
+2. Click Save Lesson.
+3. Verify accurate UI-only success feedback.
+4. Verify no backend persistence is claimed.
+
+### Flow H — Cancel
+
+1. Enter Lesson data.
+2. Click Cancel.
+3. Verify navigation to Lessons List.
+4. Verify unsaved data is discarded.
+
+### Flow I — Responsive and Theme
+
+1. Test Desktop layout.
+2. Test Tablet layout.
+3. Test Mobile layout.
+4. Switch Light/Dark mode.
+5. Verify all form controls remain usable.
+
+---
+
+## 30. Final Verification
+
+Before finishing, verify:
+
+- `/admin/lessons/new` loads correctly.
+- Existing Admin Sidebar and Header are reused.
+- Breadcrumb navigation works.
+- All six hierarchy dropdowns work.
+- Dependent dropdowns reset correctly.
+- Subject options use valid Learning Path mappings.
+- Section and Topic options are context-specific.
+- Live Lesson Hierarchy preview works.
+- Lesson Title validation works.
+- Slug auto-generation and manual editing work.
+- Description character counter works.
+- Duration validation works.
+- All four Content Types work.
+- Required fields change according to Content Type.
+- Rich text editor is functional and safe.
+- Status selection works.
+- Save shows accurate UI-only feedback.
+- Back and Cancel navigation work.
+- Light/Dark mode works.
+- Responsive layout works.
+- No TypeScript or build errors.
+- No unnecessary dependencies.
+- Existing completed pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output
+
+Provide:
+
+1. Summary of implementation.
+2. List of created and modified files.
+3. Confirmation that cascading hierarchy selection works.
+4. Confirmation that Lesson Content Types work.
+5. Confirmation that validation works.
+6. Confirmation that existing pages remain unchanged.
+7. Any pending features or limitations.
+
+**Implement ONLY the Add Lesson UI at `/admin/lessons/new` and the minimal required navigation integration. Preserve all existing application pages and completed Admin modules.**

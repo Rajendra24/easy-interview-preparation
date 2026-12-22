@@ -14,6 +14,7 @@ interface TopicNavigationProps {
   totalTopics: number;
   previousTopic: RevisionTopicDetail | null;
   nextTopic: RevisionTopicDetail | null;
+  contextQuery?: string;
 }
 
 export function TopicNavigation({
@@ -21,6 +22,7 @@ export function TopicNavigation({
   totalTopics,
   previousTopic,
   nextTopic,
+  contextQuery = '',
 }: TopicNavigationProps) {
   return (
     <nav
@@ -28,7 +30,7 @@ export function TopicNavigation({
       className="flex flex-col gap-3 rounded-card border border-border bg-surface p-card-mobile shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-card-tablet"
     >
       <Link
-        href="/revision"
+        href={`/revision${contextQuery}`}
         className="inline-flex min-h-control items-center justify-center gap-2 rounded-control border border-border bg-surface px-btn-x type-small font-semibold text-ink hover:border-brand/50 hover:bg-subtle transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
       >
         <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -39,7 +41,7 @@ export function TopicNavigation({
       <div className="flex items-center justify-center gap-2.5">
         {previousTopic ? (
           <Link
-            href={`/revision/${previousTopic.slug}`}
+            href={`/revision/${previousTopic.slug}${contextQuery}`}
             aria-label={`Previous topic: ${previousTopic.title}`}
             className="inline-flex h-10 w-10 items-center justify-center rounded-pill border border-border bg-surface text-ink hover:border-brand/50 hover:bg-subtle transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
@@ -60,7 +62,7 @@ export function TopicNavigation({
 
         {nextTopic ? (
           <Link
-            href={`/revision/${nextTopic.slug}`}
+            href={`/revision/${nextTopic.slug}${contextQuery}`}
             aria-label={`Next topic: ${nextTopic.title}`}
             className="inline-flex h-10 w-10 items-center justify-center rounded-pill border border-border bg-surface text-ink hover:border-brand/50 hover:bg-subtle transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
@@ -78,7 +80,7 @@ export function TopicNavigation({
 
       {nextTopic ? (
         <Link
-          href={`/revision/${nextTopic.slug}`}
+          href={`/revision/${nextTopic.slug}${contextQuery}`}
           className="inline-flex min-h-control items-center justify-center gap-2 rounded-control bg-brand px-btn-x type-small font-semibold text-brand-foreground hover:bg-brand-hover transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           <span>Next Topic</span>
@@ -86,7 +88,7 @@ export function TopicNavigation({
         </Link>
       ) : (
         <Link
-          href="/revision"
+          href={`/revision${contextQuery}`}
           className="inline-flex min-h-control items-center justify-center gap-2 rounded-control bg-brand px-btn-x type-small font-semibold text-brand-foreground hover:bg-brand-hover transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           <span>Finish Revision</span>

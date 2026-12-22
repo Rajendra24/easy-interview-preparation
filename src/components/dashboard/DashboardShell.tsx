@@ -24,7 +24,14 @@ function DashboardShellFrame({
 }: DashboardShellProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const {activeNav, setActiveNav, searchQuery, setSearchQuery, notify} = useDashboard();
+  const {
+    activeNav,
+    setActiveNav,
+    trackSummary,
+    searchQuery,
+    setSearchQuery,
+    notify,
+  } = useDashboard();
 
   function handleSidebarNavigate(item: DashboardNavItem) {
     setActiveNav(item.id);
@@ -69,11 +76,13 @@ function DashboardShellFrame({
           onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
           onCloseMobile={() => setMobileDrawerOpen(false)}
           onNavigate={handleSidebarNavigate}
-          trackSummary={{
-            label: 'Active Track',
-            title: 'JavaScript Beginner',
-            meta: `10 Sections · ${user.preferredLanguage}`,
-          }}
+          trackSummary={
+            trackSummary ?? {
+              label: 'Active Track',
+              title: 'Choose Learning Path',
+              meta: user.preferredLanguage,
+            }
+          }
         />
 
         <main className="min-w-0 flex-1 overflow-x-hidden">

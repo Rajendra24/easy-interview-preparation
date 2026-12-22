@@ -86,6 +86,11 @@ export function SettingsCategoryNav({
                     >
                       {category.title}
                     </span>
+                    {category.badge && (
+                      <span className="shrink-0 rounded-pill bg-success-bg px-2 py-0.5 type-caption font-semibold text-success-text">
+                        {category.badge}
+                      </span>
+                    )}
                     {hasUnsaved && (
                       <span
                         title="Unsaved changes"

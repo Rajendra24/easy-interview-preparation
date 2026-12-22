@@ -1,4 +1,12 @@
 import type {
+  LearnCategoryOption,
+  LearningLanguage,
+  LearnPathOption,
+  LearnSubcategoryOption,
+  LearnSubjectOption,
+  LearnUserContext,
+} from '@/types/learn';
+import type {
   AppHeaderUser,
   AppNavItem,
   AppNotification,
@@ -41,10 +49,13 @@ export interface RevisionOverviewStats {
 
 export interface WeakAreaItem {
   id: string;
+  slug?: string;
+  adminSubjectId?: string;
   badgeText: string;
   title: string;
   subtitle: string;
-  scorePercent: number;
+  scorePercent: number | null;
+  isAssessed?: boolean;
   severity: 'critical' | 'moderate';
   tone: 'warning' | 'accent' | 'info' | 'secondary';
 }
@@ -60,6 +71,8 @@ export interface QuickRevisionToolItem {
 
 export interface ContinueRevisionItem {
   id: string;
+  topicSlug?: string;
+  adminSubjectId?: string;
   badgeText: string;
   title: string;
   subtitle: string;
@@ -70,6 +83,9 @@ export interface ContinueRevisionItem {
 
 export interface RevisionTopicItem {
   id: string;
+  slug?: string;
+  adminSubjectId?: string;
+  sectionName?: string;
   title: string;
   status: RevisionTopicStatus;
   icon: RevisionTopicIconKey;
@@ -89,13 +105,19 @@ export interface RevisionPageData {
   user: AppHeaderUser;
   navigation: AppNavItem[];
   notifications: AppNotification[];
+  categoriesMaster?: LearnCategoryOption[];
+  subcategoriesMaster?: LearnSubcategoryOption[];
+  learningPaths?: LearnPathOption[];
+  subjectCatalog?: Record<string, LearnSubjectOption>;
+  userContext?: LearnUserContext;
+  defaultLanguage?: LearningLanguage;
   bannerTitle: string;
   bannerSubtitle: string;
   bannerPillars: RevisionBannerPillar[];
   stats: RevisionOverviewStats;
   weakAreas: WeakAreaItem[];
   quickTools: QuickRevisionToolItem[];
-  continueRevision: ContinueRevisionItem;
+  continueRevision: ContinueRevisionItem | null;
   topics: RevisionTopicItem[];
   resources: RevisionResourceItem[];
 }
@@ -143,6 +165,8 @@ export interface RevisionTopicDetail {
   slug: string;
   legacyId: string;
   order: number;
+  adminSubjectId?: string;
+  sectionName?: string;
   subjectName: string;
   subjectCode: string;
   title: string;
@@ -193,6 +217,8 @@ export interface WeakPracticeQuestion {
 export interface WeakAreaTopicDetail {
   slug: string;
   legacyId: string;
+  adminSubjectId?: string;
+  isAssessed?: boolean;
   badgeText: string;
   title: string;
   subtitle: string;

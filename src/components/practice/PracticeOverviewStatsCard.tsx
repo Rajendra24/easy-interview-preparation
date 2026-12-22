@@ -1,9 +1,9 @@
 import {
   BarChart3,
-  CheckSquare,
+  CheckCircle2,
   ClipboardList,
   Clock,
-  Hourglass,
+  Percent,
 } from 'lucide-react';
 import {DashboardCard} from '@/components/ui/DashboardCard';
 import type {PracticeOverviewSummary} from '@/types/practice';
@@ -15,11 +15,16 @@ interface PracticeOverviewStatsCardProps {
 export function PracticeOverviewStatsCard({
   overview,
 }: PracticeOverviewStatsCardProps) {
+  const averageDisplay =
+    overview.averageScorePercent !== null
+      ? `${overview.averageScorePercent}%`
+      : '—';
+
   const stats = [
     {
-      id: 'total',
-      label: 'Total Tests',
-      value: overview.totalTests,
+      id: 'available',
+      label: 'Available Tests',
+      value: overview.availableTests,
       icon: ClipboardList,
       surfaceClass: 'bg-brand-soft border-brand/20',
       iconClass: 'text-brand',
@@ -27,37 +32,37 @@ export function PracticeOverviewStatsCard({
     },
     {
       id: 'completed',
-      label: 'Completed',
+      label: 'Completed Tests',
       value: overview.completedTests,
-      icon: CheckSquare,
+      icon: CheckCircle2,
       surfaceClass: 'bg-success-bg border-success/25',
       iconClass: 'text-success-text',
       valueClass: 'text-success-text',
+    },
+    {
+      id: 'average-score',
+      label: 'Average Score',
+      value: averageDisplay,
+      icon: Percent,
+      surfaceClass: 'bg-secondary-soft border-brand-secondary/25',
+      iconClass: 'text-brand-secondary-text',
+      valueClass: 'text-ink',
     },
     {
       id: 'in-progress',
       label: 'In Progress',
       value: overview.inProgressTests,
       icon: Clock,
-      surfaceClass: 'bg-warning-bg border-warning/25',
-      iconClass: 'text-warning-text',
-      valueClass: 'text-warning-text',
-    },
-    {
-      id: 'not-started',
-      label: 'Not Started',
-      value: overview.notStartedTests,
-      icon: Hourglass,
-      surfaceClass: 'bg-subtle border-border',
-      iconClass: 'text-ink-secondary',
-      valueClass: 'text-ink',
+      surfaceClass: 'bg-info-bg border-info/25',
+      iconClass: 'text-info-text',
+      valueClass: 'text-info-text',
     },
   ];
 
   return (
     <DashboardCard
-      title="Your Practice Overview"
-      icon={<BarChart3 className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+      title="Your Practice Stats"
+      icon={<BarChart3 className="h-icon-md w-icon-md" strokeWidth={1.85} />}
     >
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
         {stats.map((stat) => {
@@ -65,7 +70,7 @@ export function PracticeOverviewStatsCard({
           return (
             <div
               key={stat.id}
-              className={`flex flex-col items-center justify-center rounded-card-compact border p-3.5 text-center transition-colors duration-200 ease-out ${stat.surfaceClass}`}
+              className={`flex flex-col items-center justify-center rounded-card-compact border p-4 text-center transition-colors duration-200 ease-out ${stat.surfaceClass}`}
             >
               <Icon
                 className={`h-icon-md w-icon-md shrink-0 ${stat.iconClass}`}

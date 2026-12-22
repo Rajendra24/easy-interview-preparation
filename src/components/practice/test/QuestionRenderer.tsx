@@ -18,6 +18,8 @@ export function getQuestionTypeLabel(type: PracticeQuestion['type']): string {
       return 'MCQ';
     case 'multiple-select':
       return 'Multi-Select';
+    case 'true-false':
+      return 'True / False';
     case 'output':
       return 'Output';
     case 'fill-blank':
@@ -64,8 +66,10 @@ export function QuestionRenderer({
         />
       )}
 
-      {/* Single-choice MCQ & Output Questions */}
-      {(question.type === 'mcq' || question.type === 'output') &&
+      {/* Single-choice MCQ, True/False & Output Questions */}
+      {(question.type === 'mcq' ||
+        question.type === 'output' ||
+        question.type === 'true-false') &&
         question.options && (
           <div
             role="radiogroup"

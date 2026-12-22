@@ -1,16 +1,22 @@
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {LEARN_MOCK_DATA} from '@/data/learn';
 import {JAVASCRIPT_BEGINNER_LESSONS} from '@/data/lessons';
 import type {DynamicLessonRouteData} from '@/types/lesson';
 
 /**
  * Resolves a dynamic /learn/[subject]/[level]/[section] route into structured lesson data.
- * Returns null when the subject, level, or section slug is invalid/unavailable.
+ * Returns null when `isMockData` is false (no backend connected yet) or when slugs are invalid.
  */
 export function getDynamicLessonRouteData(
   subjectSlug: string,
   levelSlug: string,
   sectionSlug: string,
+  isMockData: boolean = IS_MOCK_DATA,
 ): DynamicLessonRouteData | null {
+  if (!isMockData) {
+    return null;
+  }
+
   const normalizedSubject = subjectSlug.toLowerCase();
   const normalizedLevel = levelSlug.toLowerCase();
   const normalizedSection = sectionSlug.toLowerCase();
@@ -33,7 +39,7 @@ export function getDynamicLessonRouteData(
 
   const currentSection = sections[currentIndex];
   const content = JAVASCRIPT_BEGINNER_LESSONS[currentSection.id];
-  if (!content) return null;
+  if (!content || !LEARN_MOCK_DATA.subject) return null;
 
   return {
     subjectSlug: subjectOption.id,

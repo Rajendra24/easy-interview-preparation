@@ -9,6 +9,7 @@ interface PerformanceOverviewProps {
   weakTopicsAvgPercent: number;
   practiceAttemptedCount: number;
   practiceCorrectCount: number;
+  isMockData?: boolean;
 }
 
 export function PerformanceOverview({
@@ -16,21 +17,27 @@ export function PerformanceOverview({
   weakTopicsAvgPercent,
   practiceAttemptedCount,
   practiceCorrectCount,
+  isMockData = true,
 }: PerformanceOverviewProps) {
   const livePracticePercent =
     practiceAttemptedCount > 0
       ? Math.round((practiceCorrectCount / practiceAttemptedCount) * 100)
       : null;
 
+  const strongCount = isMockData ? WEAK_AREA_MOCK_BASELINE.strongTopicsCount : 0;
+  const strongAvg = isMockData ? WEAK_AREA_MOCK_BASELINE.strongTopicsAvgPercent : 0;
+  const averageCount = isMockData ? WEAK_AREA_MOCK_BASELINE.averageTopicsCount : 0;
+  const averageAvg = isMockData ? WEAK_AREA_MOCK_BASELINE.averageTopicsAvgPercent : 0;
+
   const rows = [
     {
-      label: `Strong Topics (${WEAK_AREA_MOCK_BASELINE.strongTopicsCount})`,
-      value: `${WEAK_AREA_MOCK_BASELINE.strongTopicsAvgPercent}%`,
+      label: `Strong Topics (${strongCount})`,
+      value: `${strongAvg}%`,
       dotClass: 'bg-success',
     },
     {
-      label: `Average Topics (${WEAK_AREA_MOCK_BASELINE.averageTopicsCount})`,
-      value: `${WEAK_AREA_MOCK_BASELINE.averageTopicsAvgPercent}%`,
+      label: `Average Topics (${averageCount})`,
+      value: `${averageAvg}%`,
       dotClass: 'bg-warning',
     },
     {
@@ -59,7 +66,7 @@ export function PerformanceOverview({
       <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row lg:flex-col xl:flex-row">
         <CircularProgress
           value={weakTopicsAvgPercent}
-          subtitle="Mock Baseline"
+          subtitle={isMockData ? 'Mock Baseline' : 'Current Baseline'}
           tone={weakTopicsAvgPercent >= 70 ? 'success' : 'warning'}
         />
 
@@ -98,8 +105,9 @@ export function PerformanceOverview({
           </div>
         ) : (
           <p className="type-caption text-ink-muted">
-            Sample baseline metrics shown. Answer practice questions to track
-            your live accuracy.
+            {isMockData
+              ? 'Sample baseline metrics shown. Answer practice questions to track your live accuracy.'
+              : 'No practice data yet. Complete tests to track your accuracy across topics.'}
           </p>
         )}
       </div>

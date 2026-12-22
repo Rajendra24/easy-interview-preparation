@@ -1,3 +1,4 @@
+import {buildAdminDerivedPracticeTests} from '@/lib/practiceQuestionBank';
 import type {
   PracticeQuestion,
   PracticeTestDefinition,
@@ -702,10 +703,11 @@ const ES6_FEATURES_QUESTIONS: PracticeQuestion[] = [
   },
 ];
 
-export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
+export const CURATED_PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   {
     id: 'js-basics-test-1',
     aliases: ['test-js-basics', 'recent-js-basics-1'],
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'JavaScript Basics – Test 1',
@@ -714,6 +716,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Test your fundamentals of JavaScript (Basics, Variables, Data Types, etc.)',
     category: 'topic-wise',
+    difficulty: 'beginner',
+    testType: 'mixed',
+    sectionName: 'Core Fundamentals',
+    icon: 'code',
+    tone: 'brand',
     durationMinutes: 20,
     questionTypesLabel: 'MCQ, Output, Q&A',
     attemptsLabel: 'Unlimited',
@@ -732,6 +739,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   {
     id: 'test-functions-scope',
     aliases: ['functions-scope-test-1', 'recent-functions-scope-1'],
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'Functions & Scope – Test 1',
@@ -740,6 +748,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Practice function declarations, lexical scope, hoisting, and closures with timed questions.',
     category: 'topic-wise',
+    difficulty: 'beginner',
+    testType: 'mcq',
+    sectionName: 'Core Fundamentals',
+    icon: 'function',
+    tone: 'info',
     durationMinutes: 15,
     questionTypesLabel: 'MCQ, Output, Q&A',
     attemptsLabel: 'Unlimited',
@@ -758,6 +771,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   {
     id: 'test-objects-arrays',
     aliases: ['arrays-objects-test-1', 'recent-arrays-objects-1'],
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'Objects & Arrays – Test 1',
@@ -766,6 +780,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Validate your command over array methods, object iteration, immutability, and cloning.',
     category: 'topic-wise',
+    difficulty: 'beginner',
+    testType: 'coding-output',
+    sectionName: 'Core Fundamentals',
+    icon: 'braces',
+    tone: 'accent',
     durationMinutes: 15,
     questionTypesLabel: 'MCQ, Output, Coding',
     attemptsLabel: 'Unlimited',
@@ -778,6 +797,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   {
     id: 'test-async-js',
     aliases: ['async-js-test-1'],
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'Async JavaScript – Test 1',
@@ -786,6 +806,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Master the event loop, microtask queue, Promises, and async/await error handling.',
     category: 'topic-wise',
+    difficulty: 'intermediate',
+    testType: 'mcq',
+    sectionName: 'Asynchronous JavaScript',
+    icon: 'async',
+    tone: 'secondary',
     durationMinutes: 20,
     questionTypesLabel: 'MCQ, Output, Q&A',
     attemptsLabel: 'Unlimited',
@@ -798,6 +823,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   {
     id: 'test-dom-events',
     aliases: ['dom-events-test-1', 'recent-dom-events-1'],
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'DOM & Events – Test 1',
@@ -806,6 +832,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Check your browser DOM mastery across selectors, event bubbling, delegation, and safe updates.',
     category: 'topic-wise',
+    difficulty: 'beginner',
+    testType: 'mcq',
+    sectionName: 'DOM & Browser APIs',
+    icon: 'dom',
+    tone: 'brand',
     durationMinutes: 15,
     questionTypesLabel: 'MCQ, Fill-in-Blank',
     attemptsLabel: 'Unlimited',
@@ -824,6 +855,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   {
     id: 'test-es6-features',
     aliases: ['es6-features-test-1'],
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'ES6+ Essentials – Test 1',
@@ -832,6 +864,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Practice modern JavaScript features including destructuring, spread/rest, optional chaining, and modules.',
     category: 'topic-wise',
+    difficulty: 'beginner',
+    testType: 'multiple-select',
+    sectionName: 'Modern JavaScript',
+    icon: 'layers',
+    tone: 'info',
     durationMinutes: 15,
     questionTypesLabel: 'MCQ, Output, Multi-Select',
     attemptsLabel: 'Unlimited',
@@ -849,6 +886,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   },
   {
     id: 'test-full-js-beginner-1',
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'JavaScript Beginner – Full Mock 1',
@@ -857,6 +895,10 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Timed mock covering core basics, scope, closures, arrays, and objects for interview readiness.',
     category: 'full-length',
+    difficulty: 'beginner',
+    testType: 'mixed',
+    icon: 'file',
+    tone: 'brand',
     durationMinutes: 25,
     questionTypesLabel: 'MCQ, Output, Coding, Q&A',
     attemptsLabel: 'Unlimited',
@@ -884,6 +926,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   },
   {
     id: 'test-full-js-beginner-2',
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'JavaScript Beginner – Full Mock 2',
@@ -892,6 +935,10 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Comprehensive beginner mock spanning Async JavaScript, DOM events, ES6+, and debugging.',
     category: 'full-length',
+    difficulty: 'beginner',
+    testType: 'mixed',
+    icon: 'file',
+    tone: 'secondary',
     durationMinutes: 30,
     questionTypesLabel: 'MCQ, Output, Multi-Select, Q&A',
     attemptsLabel: 'Unlimited',
@@ -912,6 +959,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   },
   {
     id: 'test-interview-output-qa',
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'JavaScript Output & Hoisting Round',
@@ -920,6 +968,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'Focused interview round featuring code output prediction, coercion, hoisting, and event loop order.',
     category: 'interview',
+    difficulty: 'intermediate',
+    testType: 'coding-output',
+    sectionName: 'Interview Rounds',
+    icon: 'briefcase',
+    tone: 'accent',
     durationMinutes: 20,
     questionTypesLabel: 'Output, Fill-in-Blank, Q&A',
     attemptsLabel: 'Unlimited',
@@ -938,6 +991,7 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
   },
   {
     id: 'test-interview-core-concepts',
+    adminSubjectId: 'subject-002',
     subjectName: 'JavaScript',
     subjectCode: 'JS',
     title: 'Core JS Interview Readiness Set',
@@ -946,6 +1000,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     description:
       'High-frequency fresher interview questions blending conceptual MCQs, debugging, and short verbal answers.',
     category: 'interview',
+    difficulty: 'intermediate',
+    testType: 'mixed',
+    sectionName: 'Interview Rounds',
+    icon: 'briefcase',
+    tone: 'brand',
     durationMinutes: 20,
     questionTypesLabel: 'MCQ, Coding, Interview Q&A',
     attemptsLabel: 'Unlimited',
@@ -968,6 +1027,11 @@ export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
     ].map((q, idx) => ({...q, id: `ic-q${idx + 1}`, order: idx + 1})),
     weakAreaTargetTestId: 'test-functions-scope',
   },
+];
+
+export const PRACTICE_TEST_DEFINITIONS: PracticeTestDefinition[] = [
+  ...CURATED_PRACTICE_TEST_DEFINITIONS,
+  ...buildAdminDerivedPracticeTests(),
 ];
 
 export function resolvePracticeTestById(

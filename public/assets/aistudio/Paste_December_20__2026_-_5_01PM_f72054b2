@@ -1,0 +1,1818 @@
+# Task: Update Existing Quick Revision & Weak Areas Page UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript application for structured learning, practice tests, interview preparation and personalized revision.
+
+The User App and Admin Panel already have their main pages implemented.
+
+We are currently updating existing User App pages to support the finalized Admin content hierarchy.
+
+### Current Task
+
+**UPDATE the existing Quick Revision & Weak Areas page. Do not create a new page.**
+
+**Existing Main Route:** `/revision`
+
+**Task Type:** Existing UI Modification / Enhancement
+
+**Reference Image:** Attach the latest approved Quick Revision & Weak Areas UI screenshot.
+
+### Primary Objective
+
+Update the existing `/revision` page to match the attached approved UI while preserving the original revision architecture, components and functionality.
+
+Introduce personalized revision content based on:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Revision Content**
+
+Weak-area identification must use relevant performance data from existing Practice Tests and supported Interview Preparation assessments.
+
+### Existing Inner Screens
+
+The application already has:
+
+1. Weak Area Practice.
+2. Topic Quick Revision.
+
+**Both inner screens must retain their existing visual design.**
+
+Only make the minimum necessary changes to their data filtering, state, context passing and progress calculations.
+
+### Scope
+
+- Update the main `/revision` page UI.
+- Reuse the shared Learning Context from `/learn`, `/practice` and `/interview`.
+- Make revision statistics context-aware.
+- Make weak-topic recommendations context-aware.
+- Make topic revision content dynamic.
+- Preserve existing inner-screen layouts.
+- Preserve existing navigation and progress behavior.
+- Use existing mock data.
+- Do not implement backend or database integration.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Implementation
+
+Before modifying code, inspect:
+
+1. Existing `/revision` route.
+2. Existing Revision page components.
+3. Existing Weak Area Practice screen.
+4. Existing Topic Quick Revision screen.
+5. Existing inner-screen routes and parameters.
+6. Existing Revision Overview cards.
+7. Existing Weak Areas to Focus panel.
+8. Existing Quick Revision actions.
+9. Existing Continue Revision component.
+10. Existing Revision by Topics section.
+11. Existing Revision Resources panel.
+12. Existing revision progress state.
+13. Existing weak-topic calculation logic.
+14. Existing Practice Test results and attempts.
+15. Existing Interview Preparation results.
+16. Existing Topic and Section mappings.
+17. Existing revision notes and summaries.
+18. Existing flashcard functionality.
+19. Existing reusable Sidebar and Header.
+20. Existing theme configuration.
+21. Existing design tokens.
+22. Existing responsive breakpoints.
+23. Existing shared Learning Context.
+24. Existing user enrollment data.
+25. Existing mock-data architecture.
+26. Existing language preference.
+
+### Important
+
+Inspect actual files and routes before implementation.
+
+Do not assume folder names or create duplicate routes.
+
+Preserve all existing revision functionality.
+
+---
+
+## 3. Strict Existing Route Protection
+
+### Main Route to Update
+
+`/revision`
+
+### Existing Inner Screens to Preserve
+
+- Weak Area Practice.
+- Topic Quick Revision.
+
+### Mandatory Rules
+
+- Update `/revision` in place.
+- Do not create `/revision-new`.
+- Do not create `/revision-v2`.
+- Do not create duplicate Revision pages.
+- Do not rename existing inner routes.
+- Do not remove existing inner routes.
+- Do not redesign Weak Area Practice.
+- Do not redesign Topic Quick Revision.
+- Do not modify authentication.
+- Do not redesign the shared Sidebar.
+- Do not redesign the shared Header.
+- Do not modify unrelated pages.
+
+### Allowed Inner-Screen Changes
+
+Only changes required for:
+
+- Receiving the selected Learning Path.
+- Receiving the selected Subject.
+- Receiving the selected Section/Topic.
+- Loading the correct revision content.
+- Loading the correct weak-topic questions.
+- Preserving active revision/practice state.
+- Updating progress and performance data.
+- Maintaining existing navigation compatibility.
+
+### Important
+
+The visual appearance of both inner screens must remain unchanged.
+
+---
+
+## 4. Strict Theme and Design System Rules
+
+The project already has a finalized design system.
+
+All updates must follow the existing theme and component architecture.
+
+### Reuse Existing
+
+- Theme provider.
+- Semantic color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Layout tokens.
+- Responsive breakpoints.
+- Button components.
+- Card components.
+- Select components.
+- Input components.
+- Badge components.
+- Progress components.
+- Tabs.
+- Dialogs.
+- Icons.
+- Light/Dark theme support.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL colors.
+- Arbitrary font sizes.
+- New font families.
+- Arbitrary spacing values.
+- Inline CSS styling.
+- Unnecessary CSS overrides.
+- Duplicate global theme variables.
+- Duplicate reusable components.
+- New UI libraries.
+- Unnecessary dependencies.
+
+### Styling Priority
+
+1. Existing shared components.
+2. Existing component variants.
+3. Existing theme tokens.
+4. Existing design-system utility classes.
+5. Minimal scoped styling only when necessary.
+
+### Important
+
+The screenshot is a visual reference.
+
+Use existing theme tokens to reproduce the design.
+
+Do not manually copy screenshot colors, font sizes or spacing values.
+
+---
+
+## 5. Existing Application Layout
+
+Preserve the existing authenticated application layout.
+
+### Sidebar Menu
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application branding.
+- Global search.
+- Theme switch.
+- Notifications.
+- User profile menu.
+- Existing responsive navigation.
+
+### Active Sidebar Item
+
+Highlight **Revision** using the existing active-menu styling.
+
+### Important
+
+Do not redesign the Sidebar or Header.
+
+---
+
+## 6. Updated Main Page Structure
+
+The updated `/revision` page must follow the attached approved screenshot.
+
+### Sections
+
+1. Breadcrumb and Page Header.
+2. Shared Learning Context Selector.
+3. Revise · Practice · Improve Banner.
+4. Your Revision Overview.
+5. Weak Areas to Focus.
+6. Quick Revision.
+7. Continue Revision.
+8. Revision by Topics.
+9. Revision Resources.
+
+### Important
+
+Preserve the original page structure.
+
+The new Learning Context is the primary UI addition.
+
+Do not replace the original revision experience with a generic question-list dashboard.
+
+---
+
+## 7. Page Header
+
+### Breadcrumb
+
+`Dashboard / Quick Revision & Weak Areas`
+
+### Title
+
+**Quick Revision & Weak Areas**
+
+### Description
+
+`Revise important concepts, focus on weak topics, and improve your interview readiness.`
+
+### Language Selector
+
+- English.
+- Hinglish.
+
+### Requirements
+
+- Reuse existing breadcrumb.
+- Reuse existing heading components.
+- Reuse existing language selector.
+- Preserve language-switching behavior.
+- Maintain responsive alignment.
+- Follow the attached screenshot.
+
+---
+
+## 8. Shared Learning Context Section
+
+Reuse the same Learning Context component already implemented on:
+
+- `/learn`.
+- `/practice`.
+- `/interview`.
+
+### Display
+
+1. Your Learning Context.
+2. Learning Path.
+3. Subject.
+4. Explore Paths.
+
+### Example
+
+Category:
+
+Working Professional.
+
+Subcategory:
+
+Software Development.
+
+Learning Path:
+
+Frontend Development.
+
+Subject:
+
+JavaScript.
+
+### Important
+
+Do not create another independent Learning Context component.
+
+Reuse the shared implementation and shared state.
+
+---
+
+## 9. Category and Subcategory Personalization
+
+The user selects Category and Subcategory during signup or onboarding.
+
+### Requirements
+
+- Read the user's saved Category.
+- Read the user's saved Subcategory.
+- Display them automatically.
+- Do not force repeated selection.
+- Reuse existing mock user-profile data.
+- Preserve the Admin hierarchy relationships.
+
+### Important
+
+Category is used for personalization, not access restriction.
+
+Users must be able to explore Learning Paths from other categories.
+
+---
+
+## 10. Learning Path Selector
+
+### Label
+
+**Learning Path**
+
+### Example
+
+Frontend Development.
+
+### Requirements
+
+- Display the active Learning Path.
+- Show enrolled Learning Paths.
+- Allow switching between enrolled paths.
+- Update available Subjects.
+- Update Revision Overview.
+- Update Weak Areas.
+- Update Revision by Topics.
+- Update Continue Revision.
+- Preserve previous revision progress.
+
+### Important
+
+Switching Learning Paths must not delete existing progress or history.
+
+---
+
+## 11. Subject Selector
+
+### Label
+
+**Subject**
+
+### Example
+
+JavaScript.
+
+### Requirements
+
+- Show Subjects mapped to the active Learning Path.
+- Reuse existing Subject Master.
+- Allow switching between mapped Subjects.
+- Update revision topics.
+- Update weak-topic recommendations.
+- Update revision progress.
+- Update revision resources.
+- Update Continue Revision.
+
+### Important
+
+Do not hardcode JavaScript as the only Subject.
+
+---
+
+## 12. Reusable Subject Architecture
+
+The Admin Panel already uses reusable Subjects.
+
+### Example
+
+JavaScript may belong to:
+
+- Frontend Development.
+- Full Stack Development.
+- Web Development.
+
+### Requirements
+
+- Reuse stable Subject IDs.
+- Reuse Learning Path–Subject mappings.
+- Do not duplicate Subjects for each path.
+- Do not store Category/Subcategory directly on Subject records.
+- Derive Category through the selected Learning Path.
+
+### Important
+
+Shared Topics and Lessons must retain stable content IDs.
+
+---
+
+## 13. Explore Paths Action
+
+### Button
+
+**Explore Paths**
+
+### Purpose
+
+Allow users to discover other Learning Paths.
+
+### Requirements
+
+- Reuse existing Button component.
+- Reuse existing exploration behavior.
+- Preserve current learning context.
+- Do not restrict users to their signup Category.
+- Do not automatically enroll users without confirmation.
+
+### Important
+
+Do not create a new Explore Paths route unless already implemented or approved.
+
+---
+
+## 14. Learning Context Synchronization
+
+The selected Learning Path and Subject must remain synchronized across:
+
+- `/learn`.
+- `/practice`.
+- `/interview`.
+- `/revision`.
+
+### Example
+
+If the user selects:
+
+Frontend Development → JavaScript
+
+on `/learn`, `/revision` should load the same active context by default.
+
+### Requirements
+
+- Reuse shared learning-context state.
+- Avoid independent duplicate state.
+- Preserve valid selections.
+- Use stable IDs.
+- Avoid stale Subject data.
+
+---
+
+## 15. Revise · Practice · Improve Banner
+
+Preserve the existing introductory banner.
+
+### Heading
+
+**Revise · Practice · Improve**
+
+### Description
+
+`Quickly revise key concepts, strengthen weak areas, and be fully prepared for your interview.`
+
+### Highlights
+
+- Quick Revision.
+- Focus on Weak Areas.
+- Better Performance.
+
+### Requirements
+
+- Reuse existing banner components.
+- Reuse existing icons.
+- Preserve existing layout.
+- Follow the approved screenshot.
+- Maintain responsive behavior.
+
+### Important
+
+Do not replace this banner with unrelated promotional content.
+
+---
+
+## 16. Your Revision Overview
+
+Preserve the existing four summary cards.
+
+### Card 1 — Topics
+
+Number of revision-eligible Topics in the selected Subject/context.
+
+### Card 2 — Revised
+
+Number of Topics marked as revised.
+
+### Card 3 — Need Focus
+
+Number of Topics currently identified as weak.
+
+### Card 4 — Revision Progress
+
+Percentage of revision-eligible Topics completed.
+
+### Requirements
+
+- Reuse existing stat cards.
+- Reuse existing icons.
+- Reuse existing progress styles.
+- Calculate values from mock data.
+- Update values when Learning Path or Subject changes.
+
+### Important
+
+The screenshot values are illustrative, not fixed data.
+
+---
+
+## 17. Revision Progress Calculation
+
+Use one consistent calculation method.
+
+### Suggested Formula
+
+Revision Progress =
+
+`(Revised Topics / Total Revision-Eligible Topics) × 100`
+
+### Requirements
+
+- Avoid division by zero.
+- Display 0% when no revision progress exists.
+- Use actual mock completion records.
+- Avoid independently hardcoding the card percentage.
+- Keep counts and percentages consistent.
+
+### Important
+
+A Topic should only count as Revised when the existing revision-completion criteria are satisfied.
+
+Simply opening a Topic must not automatically mark it complete.
+
+---
+
+## 18. Weak Areas to Focus
+
+Preserve the existing Weak Areas panel.
+
+### Heading
+
+**Weak Areas to Focus**
+
+### Example Topics
+
+- Async JavaScript.
+- Closures.
+- Higher Order Functions.
+
+### Each Weak Topic Card Should Display
+
+- Topic icon.
+- Topic name.
+- Short description.
+- Performance percentage.
+- Revise action.
+
+### Requirements
+
+- Reuse existing weak-topic cards.
+- Reuse existing status styling.
+- Use the selected Subject.
+- Sort or prioritize weaker Topics using existing logic.
+- Preserve existing navigation.
+
+---
+
+## 19. Weak Area Identification
+
+Weak Topics should be identified from meaningful performance data.
+
+### Primary Source
+
+Practice Test results and question-level performance.
+
+### Secondary Source
+
+Interview Preparation performance where structured, comparable evaluation data exists.
+
+### Requirements
+
+- Use existing attempt history.
+- Map attempted questions to Topics.
+- Calculate Topic-level performance.
+- Use existing weakness thresholds if defined.
+- Avoid mixing unrelated Subjects.
+- Avoid duplicate counting of the same attempt.
+- Preserve historical performance.
+
+### Important
+
+Do not classify a Topic as weak simply because it has not been studied.
+
+Unattempted and weak are different states.
+
+---
+
+## 20. Weak Topic Performance
+
+### Example
+
+Async JavaScript:
+
+42%.
+
+Closures:
+
+50%.
+
+Higher Order Functions:
+
+56%.
+
+### Requirements
+
+- Derive percentages from existing performance records.
+- Use consistent scoring logic.
+- Avoid hardcoded percentages.
+- Handle Topics with insufficient data.
+- Preserve existing visual progress indicators.
+
+### Important
+
+If performance evidence is insufficient, show an appropriate Not Assessed state instead of inventing a weak score.
+
+---
+
+## 21. Weak Area Thresholds
+
+Before implementing weakness classification, inspect the existing project's thresholds.
+
+### Requirements
+
+- Reuse existing threshold definitions.
+- Do not introduce conflicting threshold logic.
+- Keep calculations consistent with Practice Tests.
+- Support future configurable thresholds without requiring a UI redesign.
+
+### Important
+
+Do not silently classify all Topics below an arbitrary percentage as weak if the project already defines another rule.
+
+---
+
+## 22. Weak Areas — View All
+
+### Action
+
+**View All**
+
+### Expected Behavior
+
+Open the existing Weak Area Practice screen or its existing weak-topic overview behavior.
+
+### Requirements
+
+- Preserve the existing route.
+- Pass the selected Learning Path.
+- Pass the selected Subject.
+- Pass relevant weak Topic IDs.
+- Preserve existing navigation.
+
+### Important
+
+Do not create a new Weak Area Practice route.
+
+Inspect and reuse the actual existing route.
+
+---
+
+## 23. Quick Revision Section
+
+Preserve the existing Quick Revision panel.
+
+### Heading
+
+**Quick Revision**
+
+### Description
+
+`Short & focused revision for important topics.`
+
+### Existing Cards
+
+1. Topic Summaries.
+2. Cheat Sheets.
+3. Flashcards.
+4. Revision Videos.
+
+### Requirements
+
+- Reuse existing cards.
+- Reuse existing icons.
+- Preserve existing descriptions.
+- Preserve existing actions.
+- Preserve existing layout.
+- Match the screenshot.
+
+---
+
+## 24. Topic Summaries
+
+### Purpose
+
+Allow users to quickly revise important concepts.
+
+### Requirements
+
+- Load summaries for the selected Subject.
+- Use existing Topic mappings.
+- Navigate to the existing Topic Quick Revision screen.
+- Preserve existing summary content.
+- Use existing mock data.
+
+### Important
+
+Do not create a duplicate Topic Revision page.
+
+---
+
+## 25. Cheat Sheets
+
+### Purpose
+
+Provide concise revision material.
+
+### Requirements
+
+- Preserve existing Cheat Sheets card.
+- Load relevant resources where available.
+- Reuse existing resource-navigation behavior.
+- Do not invent downloadable files.
+
+### Important
+
+If a resource is unavailable, show the existing unavailable state.
+
+---
+
+## 26. Flashcards
+
+### Purpose
+
+Support quick question-and-answer recall.
+
+### Requirements
+
+- Preserve existing Flashcards card.
+- Reuse existing flashcard functionality.
+- Use selected Subject/Topic context.
+- Preserve existing interaction behavior.
+- Avoid creating a second flashcard system.
+
+### Important
+
+If flashcards are available inside Topic Quick Revision, reuse that functionality.
+
+---
+
+## 27. Revision Videos
+
+### Card
+
+**Revision Videos**
+
+### Status
+
+Coming Soon.
+
+### Requirements
+
+- Preserve the existing card.
+- Preserve Coming Soon status.
+- Reuse existing Badge component.
+- Do not implement video generation or playback functionality.
+
+### Important
+
+Do not create new video routes during this update.
+
+---
+
+## 28. Continue Revision
+
+Preserve the existing Continue Revision panel.
+
+### Heading
+
+**Continue Revision**
+
+### Example
+
+JavaScript Basics — Quick Revision.
+
+Topics:
+
+Variables, Data Types, Operators.
+
+Progress:
+
+4 of 8 Topics.
+
+### Requirements
+
+- Reuse existing card.
+- Reuse existing Progress component.
+- Reuse existing Continue button.
+- Load the last incomplete revision for the selected context.
+- Preserve existing progress.
+
+---
+
+## 29. Continue Revision Behavior
+
+When the user clicks Continue:
+
+1. Identify the active Learning Path.
+2. Identify the selected Subject.
+3. Find the relevant incomplete revision.
+4. Restore the last active Topic.
+5. Restore existing revision state.
+6. Navigate to the existing Topic Quick Revision screen.
+
+### Important
+
+Do not reset previously completed Topics.
+
+Do not navigate to an unrelated Subject.
+
+---
+
+## 30. Revision by Topics
+
+Preserve the existing topic-list section.
+
+### Heading
+
+**Revision by Topics**
+
+### Description
+
+`All revision topics for [Selected Subject].`
+
+### Each Topic Card Should Display
+
+- Topic icon.
+- Topic name.
+- Revision status.
+- Navigation action.
+
+### Statuses
+
+- Revised.
+- In Progress.
+- Need Focus.
+- Not Started.
+
+### Requirements
+
+- Reuse existing topic cards.
+- Reuse existing status badges.
+- Use the selected Subject.
+- Preserve existing navigation.
+- Maintain the approved layout.
+
+---
+
+## 31. Topic Status Rules
+
+### Revised
+
+The Topic satisfies existing revision-completion criteria.
+
+### In Progress
+
+Revision has started but is incomplete.
+
+### Need Focus
+
+Performance evidence identifies the Topic as weak.
+
+### Not Started
+
+No revision activity exists.
+
+### Important
+
+Weakness and revision completion are separate concepts.
+
+A Topic may be revised but still weak based on assessment performance.
+
+If the existing UI displays only one primary status, use a consistent precedence rule without losing either underlying state.
+
+---
+
+## 32. Revision by Topics — View All
+
+### Action
+
+**View All**
+
+### Requirements
+
+- Reuse existing navigation.
+- Show available revision Topics for the selected Subject.
+- Preserve Section/Topic hierarchy.
+- Avoid duplicate Topic records.
+- Do not create an unnecessary new page.
+
+---
+
+## 33. Revision Resources
+
+Preserve the existing Revision Resources panel.
+
+### Heading
+
+**Revision Resources**
+
+### Existing Items
+
+1. Key Concepts List.
+2. Common Interview Questions.
+3. Revision Notes (PDF).
+
+### Requirements
+
+- Reuse existing resource cards.
+- Reuse existing icons.
+- Preserve existing descriptions.
+- Preserve existing navigation.
+- Use relevant Subject context where supported.
+
+### Important
+
+Do not implement a new resource-management backend.
+
+Do not generate fake PDF files or download links.
+
+---
+
+## 34. Weak Area Practice — Preserve Existing UI
+
+The application already has a Weak Area Practice screen.
+
+### Strict Requirement
+
+**DO NOT REDESIGN THIS SCREEN.**
+
+Preserve:
+
+- Existing layout.
+- Existing page header.
+- Existing summary cards.
+- Existing weak-topic list.
+- Existing performance chart.
+- Existing question display.
+- Existing answer options.
+- Existing Previous/Next navigation.
+- Existing Show Explanation.
+- Existing Mark for Revision.
+- Existing Quick Actions.
+- Existing Improvement Plan.
+- Existing responsive behavior.
+- Existing theme styling.
+
+### Allowed Changes
+
+Only data mapping, context passing, filtering and progress updates.
+
+---
+
+## 35. Weak Area Practice — Updated Context Data
+
+The screen should receive or resolve:
+
+- Learning Path ID.
+- Subject ID.
+- Weak Topic IDs.
+- Selected Topic ID.
+- Existing practice attempt ID, if applicable.
+
+### Requirements
+
+- Load weak Topics for the selected Subject.
+- Load matching Practice Questions.
+- Preserve existing practice state.
+- Preserve question navigation.
+- Preserve existing answer interactions.
+- Preserve existing progress.
+
+### Important
+
+Do not rebuild the question runner.
+
+---
+
+## 36. Weak Area Practice — Question Source
+
+Questions must come from the existing Admin-managed Practice Question Bank.
+
+### Supported Types
+
+- MCQ.
+- Multiple Select.
+- True/False.
+- Coding.
+- Output Based.
+
+### Requirements
+
+- Use existing question IDs.
+- Use existing Topic mappings.
+- Use published/available questions.
+- Respect existing question-type support.
+- Avoid duplicate questions.
+- Preserve the existing question-runner behavior.
+
+### Important
+
+The screenshot currently displays an MCQ.
+
+Do not force unsupported question types into the existing MCQ interface.
+
+If the existing Weak Area Practice runner only supports MCQs, keep that limitation until the appropriate runner integration is available.
+
+---
+
+## 37. Weak Area Practice — Performance Data
+
+Preserve the existing performance panel.
+
+### Example Metrics
+
+- Weak Topics.
+- Practice Questions.
+- Estimated Time.
+- Average Baseline Score.
+- Mock Target Gain.
+
+### Requirements
+
+- Use available mock attempt data.
+- Calculate actual question counts.
+- Preserve existing performance logic.
+- Label estimates clearly.
+- Avoid presenting fabricated gains as achieved improvements.
+
+### Important
+
+Mock Target Gain is a target or estimate, not a guaranteed result.
+
+---
+
+## 38. Weak Area Practice — Improvement Tracking
+
+The user may revise concepts and then practice again.
+
+### Expected Behavior
+
+1. Identify weak Topic.
+2. Revise relevant concepts.
+3. Practice targeted questions.
+4. Evaluate performance.
+5. Update weak-topic performance.
+6. Track improvement over subsequent attempts.
+
+### Important
+
+Completing revision alone must not automatically improve an assessment score.
+
+Improvement should be calculated from actual practice performance.
+
+---
+
+## 39. Weak Area Practice — Quick Actions
+
+Preserve existing actions.
+
+### Actions
+
+- Practice All Weak Topics.
+- Retake Previous Practice.
+- Review Concepts First.
+
+### Requirements
+
+- Preserve existing buttons.
+- Preserve existing navigation.
+- Use the selected Subject context.
+- Preserve previous attempts.
+- Avoid creating duplicate practice sessions.
+
+---
+
+## 40. Topic Quick Revision — Preserve Existing UI
+
+The application already has a Topic Quick Revision screen.
+
+### Strict Requirement
+
+**DO NOT REDESIGN THIS SCREEN.**
+
+Preserve:
+
+- Existing page layout.
+- Existing breadcrumb.
+- Existing Topic heading.
+- Existing revision status.
+- Existing five tabs.
+- Existing code examples.
+- Existing Topic Progress.
+- Existing Quick Actions.
+- Existing Related Topics.
+- Existing Next Topic navigation.
+- Existing responsive behavior.
+- Existing theme styling.
+
+### Allowed Changes
+
+Only content mapping, state, navigation context and progress updates.
+
+---
+
+## 41. Topic Quick Revision — Existing Tabs
+
+Preserve these five tabs:
+
+1. Summary.
+2. Key Concepts.
+3. Examples.
+4. Interview Q&A.
+5. Flashcards.
+
+### Requirements
+
+- Preserve existing tab styling.
+- Preserve existing tab switching.
+- Preserve existing content layout.
+- Preserve existing interaction behavior.
+
+### Important
+
+Do not add unnecessary new tabs.
+
+---
+
+## 42. Topic Quick Revision — Dynamic Content
+
+The Topic Quick Revision screen must load content for the selected Topic.
+
+### Example
+
+Subject:
+
+JavaScript.
+
+Topic:
+
+JavaScript Basics.
+
+### Required Content
+
+- Topic summary.
+- Key concepts.
+- Examples.
+- Relevant Interview Questions.
+- Flashcards.
+
+### Requirements
+
+- Use stable Topic IDs.
+- Reuse existing Topic content.
+- Preserve existing mock revision data.
+- Avoid showing JavaScript content for unrelated Subjects.
+- Handle missing content gracefully.
+
+---
+
+## 43. Topic Quick Revision — Learning vs Revision Content
+
+The Learn page contains full learning material.
+
+The Revision page contains concise revision material.
+
+### Requirements
+
+- Preserve this distinction.
+- Reuse existing Topic relationships.
+- Use summaries and key points for quick recall.
+- Do not duplicate full Lesson content unnecessarily.
+- Keep revision content focused.
+
+### Important
+
+Do not replace the existing Learn lesson experience.
+
+---
+
+## 44. Topic Quick Revision — Interview Q&A
+
+The Interview Q&A tab should use relevant existing Interview Questions.
+
+### Requirements
+
+- Use the separate Interview Question Bank.
+- Match questions by Subject and Topic.
+- Respect published/available status.
+- Respect inclusion flags where applicable.
+- Avoid unrelated questions.
+- Preserve existing tab UI.
+
+### Important
+
+Do not substitute Practice Test MCQs for descriptive Interview Q&A unless the existing design explicitly supports that behavior.
+
+---
+
+## 45. Topic Quick Revision — Progress
+
+Preserve the existing Topic Progress panel.
+
+### Requirements
+
+- Use existing revision-completion state.
+- Preserve existing tab progress behavior.
+- Avoid hardcoded completion percentages.
+- Do not automatically mark a Topic revised merely because the page opened.
+- Preserve existing completion criteria.
+
+### Important
+
+A Topic's revision completion and its assessment performance are separate metrics.
+
+---
+
+## 46. Topic Quick Revision — Related Topics
+
+Preserve the existing Related Topics panel.
+
+### Requirements
+
+- Show relevant Topics from the selected Subject.
+- Prefer the current Section or related mappings.
+- Use existing Topic IDs.
+- Preserve navigation.
+- Avoid unrelated Subjects.
+- Avoid duplicate Topics.
+
+---
+
+## 47. Topic Quick Revision — Navigation
+
+Preserve:
+
+- Back to Revision.
+- Previous Topic.
+- Next Topic.
+
+### Requirements
+
+- Use existing routes.
+- Preserve selected Learning Path.
+- Preserve selected Subject.
+- Preserve Section/Topic context.
+- Preserve completed revision progress.
+- Prevent invalid navigation.
+
+### Important
+
+Do not rename existing inner routes.
+
+---
+
+## 48. Shared Content and Progress Rules
+
+Subjects and Topics may be reused across multiple Learning Paths.
+
+### Requirements
+
+- Keep Subject and Topic IDs stable.
+- Avoid duplicate revision-completion records.
+- Reuse shared Topic completion where appropriate.
+- Calculate Learning Path progress independently.
+- Preserve original context for assessment attempts.
+
+### Important
+
+Switching Learning Paths must not erase historical revision or practice data.
+
+---
+
+## 49. Initial Page Loading Behavior
+
+When `/revision` loads:
+
+### Priority 1
+
+Use the active Learning Path shared with `/learn`, `/practice` and `/interview`.
+
+### Priority 2
+
+Use an enrolled Learning Path.
+
+### Priority 3
+
+Use recommended content based on signup Category/Subcategory.
+
+### Priority 4
+
+Show an appropriate empty state.
+
+### Requirements
+
+- Avoid undefined selectors.
+- Avoid stale Subject data.
+- Avoid automatically enrolling the user.
+- Avoid misleading revision statistics.
+
+---
+
+## 50. Empty States
+
+Handle the following scenarios.
+
+### No Learning Path
+
+`Choose a Learning Path to start revising.`
+
+### No Subjects
+
+`No subjects are available for this Learning Path.`
+
+### No Revision Topics
+
+`No revision topics are available for this subject.`
+
+### No Weak Areas Identified
+
+`No weak areas identified yet. Complete a Practice Test to discover topics that need more attention.`
+
+### No Performance Data
+
+Show Not Assessed rather than a fabricated score.
+
+### No Continue Revision
+
+`Start revising a topic to track your progress.`
+
+### No Revision Resources
+
+Show an appropriate unavailable state.
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Provide relevant recovery actions.
+- Avoid broken buttons.
+- Avoid fake data.
+
+---
+
+## 51. Mock Data Architecture
+
+This remains a UI-first update.
+
+### Reuse Existing Mock Data
+
+- Categories.
+- Subcategories.
+- Learning Paths.
+- Subject Master.
+- Learning Path–Subject mappings.
+- Sections.
+- Topics.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+- Practice Test attempts.
+- Interview Preparation results.
+- Revision summaries.
+- Revision flashcards.
+- Revision resources.
+- Revision completion.
+- User enrollments.
+- User progress.
+
+### Important
+
+Do not create duplicate master datasets.
+
+Extend existing mock-data structures minimally where necessary.
+
+---
+
+## 52. State Management
+
+Use the existing application state-management approach.
+
+### Required State Responsibilities
+
+- Active Learning Path.
+- Selected Subject.
+- Revision Topics.
+- Revision completion.
+- Weak-topic performance.
+- Selected weak Topic.
+- Active weak-area practice.
+- Current practice question.
+- Saved answers.
+- Active revision Topic.
+- Revision tab state.
+- Continue Revision destination.
+- Existing language preference.
+
+### Requirements
+
+- Use stable IDs.
+- Avoid duplicated derived state.
+- Reuse shared Learning Context.
+- Preserve active practice context.
+- Avoid unnecessary global state.
+- Avoid unnecessary rerenders.
+
+---
+
+## 53. Component Reuse
+
+Reuse existing components wherever possible.
+
+Potential responsibilities:
+
+- RevisionPageHeader.
+- LearningContextSelector.
+- RevisionReadinessBanner.
+- RevisionOverview.
+- WeakAreasPanel.
+- QuickRevisionPanel.
+- ContinueRevisionCard.
+- RevisionTopicList.
+- RevisionResourcesPanel.
+- RevisionEmptyState.
+
+### Important
+
+These are conceptual component names.
+
+Do not create duplicates if equivalent components already exist.
+
+Follow existing naming conventions and folder structure.
+
+---
+
+## 54. Desktop Layout
+
+Follow the attached approved screenshot.
+
+### Requirements
+
+- Preserve Sidebar.
+- Preserve Header.
+- Display Learning Context near the top.
+- Preserve introductory banner.
+- Preserve overview cards.
+- Preserve weak-area cards.
+- Preserve Quick Revision.
+- Preserve Continue Revision.
+- Preserve Revision by Topics.
+- Preserve Revision Resources.
+- Maintain existing content width.
+- Maintain consistent spacing.
+
+### Important
+
+Use existing layout tokens.
+
+---
+
+## 55. Tablet Layout
+
+Requirements:
+
+- Preserve existing tablet navigation.
+- Learning Context fields wrap appropriately.
+- Overview cards adapt.
+- Weak-topic cards remain readable.
+- Quick Revision cards adapt.
+- Topic cards remain accessible.
+- Supporting panels move appropriately.
+- No horizontal overflow.
+
+### Important
+
+Reuse existing responsive breakpoints.
+
+---
+
+## 56. Mobile Layout
+
+Requirements:
+
+- Preserve existing mobile navigation.
+- Stack Learning Context fields.
+- Keep Learning Path and Subject selectors accessible.
+- Keep Explore Paths accessible.
+- Stack introductory banner content.
+- Make overview cards responsive.
+- Stack weak-topic cards.
+- Keep Revise actions accessible.
+- Stack Quick Revision cards.
+- Display Revision by Topics in a readable single-column layout.
+- Move supporting panels below main content.
+- Prevent horizontal overflow.
+
+### Important
+
+Do not create a separate mobile route.
+
+---
+
+## 57. Light and Dark Theme
+
+Both themes must work.
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse existing semantic color tokens.
+- Reuse existing card variants.
+- Reuse existing border tokens.
+- Reuse existing typography tokens.
+- Reuse existing button variants.
+- Preserve existing theme-switching behavior.
+
+### Important
+
+No hardcoded light-only styling.
+
+No duplicate dark-theme CSS.
+
+---
+
+## 58. Accessibility Requirements
+
+Implement:
+
+- Semantic headings.
+- Accessible selectors.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible progress indicators.
+- Accessible status labels.
+- Correct disabled states.
+- Screen-reader-friendly buttons.
+- Sufficient contrast.
+- Mobile-friendly touch targets.
+
+### Important
+
+Preserve existing accessibility behavior in both inner screens.
+
+---
+
+## 59. Performance Requirements
+
+- Avoid unnecessary rerenders.
+- Reuse existing components.
+- Avoid duplicated mock-data arrays.
+- Avoid loading unrelated Subject content.
+- Keep active practice question sets stable.
+- Preserve existing route performance.
+- Do not introduce unnecessary dependencies.
+- Use memoization only where justified.
+
+---
+
+## 60. Functional Testing Checklist
+
+### Main Page
+
+1. `/revision` loads successfully.
+2. Sidebar and Header remain unchanged.
+3. Revision menu is active.
+4. Breadcrumb and heading display correctly.
+5. English/Hinglish switching works.
+
+### Learning Context
+
+6. Category/Subcategory display correctly.
+7. Active Learning Path loads.
+8. Learning Path switching works.
+9. Subject switching works.
+10. Subject mappings are valid.
+11. Shared context works across Learn, Practice, Interview and Revision.
+12. Cross-category exploration remains possible.
+
+### Revision Overview
+
+13. Topics count updates.
+14. Revised count updates.
+15. Need Focus count updates.
+16. Revision Progress updates.
+17. Values remain internally consistent.
+
+### Weak Areas
+
+18. Weak Topics match the selected Subject.
+19. Performance percentages are calculated correctly.
+20. Unattempted Topics are not automatically classified as weak.
+21. View All works.
+22. Revise actions work.
+
+### Quick Revision
+
+23. Topic Summaries action works.
+24. Cheat Sheets behavior is preserved.
+25. Flashcards behavior is preserved.
+26. Revision Videos retains Coming Soon status.
+
+### Continue Revision
+
+27. Correct incomplete revision loads.
+28. Continue opens the correct Topic.
+29. Previous progress is preserved.
+
+### Revision by Topics
+
+30. Topics match the selected Subject.
+31. Topic statuses display correctly.
+32. Topic navigation works.
+33. View All works.
+
+### Revision Resources
+
+34. Existing resources display.
+35. Existing resource navigation works.
+36. Missing resources are handled.
+
+### Weak Area Practice
+
+37. Existing route works.
+38. Existing UI remains visually unchanged.
+39. Correct weak Topics load.
+40. Correct Practice Questions load.
+41. Answer selection works.
+42. Previous/Next works.
+43. Show Explanation works.
+44. Mark for Revision works.
+45. Quick Actions work.
+46. Performance metrics remain consistent.
+47. Active practice state is preserved.
+
+### Topic Quick Revision
+
+48. Existing route works.
+49. Existing UI remains visually unchanged.
+50. Correct Topic content loads.
+51. Summary tab works.
+52. Key Concepts tab works.
+53. Examples tab works.
+54. Interview Q&A tab works.
+55. Flashcards tab works.
+56. Topic Progress works.
+57. Related Topics work.
+58. Previous/Next Topic works.
+
+### Responsive and Theme
+
+59. Desktop layout works.
+60. Tablet layout works.
+61. Mobile layout works.
+62. Light theme works.
+63. Dark theme works.
+64. Keyboard accessibility works.
+65. No horizontal overflow.
+
+### Regression
+
+66. `/learn` remains functional.
+67. `/practice` remains functional.
+68. `/interview` remains functional.
+69. Existing test-taking routes remain functional.
+70. Existing Interview Setup, Session and Result remain functional.
+71. `/progress` remains unchanged.
+72. `/profile` remains unchanged.
+73. `/settings` remains unchanged.
+74. Existing Admin Panel remains unchanged.
+75. No TypeScript errors.
+76. Application builds successfully.
+
+---
+
+## 61. Final Verification
+
+Before completing, confirm:
+
+- Existing `/revision` route updated.
+- No duplicate Revision page created.
+- Latest approved screenshot followed.
+- Existing design system reused.
+- Existing theme tokens reused.
+- No hardcoded styling introduced.
+- Shared Learning Context reused.
+- Category/Subcategory personalization works.
+- Learning Path switching works.
+- Subject switching works.
+- Revision banner preserved.
+- Revision Overview preserved.
+- Weak Areas preserved.
+- Quick Revision preserved.
+- Continue Revision preserved.
+- Revision by Topics preserved.
+- Revision Resources preserved.
+- Weak Area Practice UI unchanged.
+- Topic Quick Revision UI unchanged.
+- Correct Topic content loads.
+- Correct weak-area questions load.
+- Existing progress is preserved.
+- Performance calculations are consistent.
+- Empty states work.
+- Responsive layout works.
+- Light/Dark theme works.
+- No backend/database integration introduced.
+- Unrelated pages remain unchanged.
+
+---
+
+## 62. Final Output Required
+
+After implementation, provide:
+
+1. Summary of changes made to `/revision`.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Shared Learning Context integration details.
+6. Learning Path switching behavior.
+7. Subject switching behavior.
+8. Revision Overview calculation details.
+9. Weak-topic identification logic.
+10. Weak Area Practice context-passing changes.
+11. Weak Area Practice question-filtering changes.
+12. Topic Quick Revision content-mapping changes.
+13. Topic revision progress behavior.
+14. Existing inner-route compatibility.
+15. Confirmation that Weak Area Practice UI remains unchanged.
+16. Confirmation that Topic Quick Revision UI remains unchanged.
+17. Responsive implementation summary.
+18. Light/Dark theme verification.
+19. Confirmation that existing design tokens were reused.
+20. Confirmation that no manual hardcoded styling was introduced.
+21. Confirmation that unrelated routes remain unchanged.
+22. Any pending backend integration requirements.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/revision` main page UI to match the attached approved Quick Revision & Weak Areas screenshot.**
+
+Preserve the original revision architecture:
+
+**Quick Revision & Weak Areas → Weak Area Practice / Topic Quick Revision**
+
+Reuse the shared Learning Context already implemented in `/learn`, `/practice` and `/interview`.
+
+Support Category/Subcategory personalization, Learning Path switching, Subject selection, dynamic revision topics and performance-based weak-area recommendations.
+
+**Do not redesign Weak Area Practice or Topic Quick Revision.**
+
+Only make the minimum necessary internal data, state, filtering and routing changes required for compatibility with the new learning hierarchy.
+
+Preserve the existing theme, design tokens, reusable components, revision resources, progress tracking, question interactions and navigation.
+
+Do not create duplicate routes, duplicate components, hardcoded styling, new UI libraries or backend/database integration.

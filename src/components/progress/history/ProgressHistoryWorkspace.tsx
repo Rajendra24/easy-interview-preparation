@@ -15,12 +15,12 @@ import {
   filterHistoryByDateRange,
   filterHistoryByType,
   HISTORY_DATE_RANGES,
-  TEST_HISTORY_RECORDS,
 } from '@/data/progressHistory';
 import type {
   HistoryDateRangeId,
   HistoryTabId,
   TestHistoryFilterType,
+  TestHistoryRecord,
 } from '@/types/progress';
 import {AccuracySummary} from './AccuracySummary';
 import {HistoryTopicPerformanceCard} from './HistoryTopicPerformanceCard';
@@ -39,7 +39,13 @@ interface StoredFilters {
   typeFilter: TestHistoryFilterType;
 }
 
-export function ProgressHistoryWorkspace() {
+interface ProgressHistoryWorkspaceProps {
+  records: TestHistoryRecord[];
+}
+
+export function ProgressHistoryWorkspace({
+  records,
+}: ProgressHistoryWorkspaceProps) {
   const {searchQuery} = useWorkspace();
 
   const [activeTab, setActiveTab] = useState<HistoryTabId>('overview');
@@ -132,8 +138,8 @@ export function ProgressHistoryWorkspace() {
 
   // Date-scoped records drive Overview Metrics, Trend Chart, Accuracy, Topic Breakdown & Improvement
   const dateScopedRecords = useMemo(
-    () => filterHistoryByDateRange(TEST_HISTORY_RECORDS, dateRange),
-    [dateRange],
+    () => filterHistoryByDateRange(records, dateRange),
+    [records, dateRange],
   );
 
   // Table records additionally apply Test Type filter and global header search query
@@ -239,6 +245,7 @@ export function ProgressHistoryWorkspace() {
           {/* Test History Table + Filters + Pagination */}
           <TestHistoryTable
             records={paginatedRecords}
+            hasAnyRecords={records.length > 0}
             totalFilteredCount={filteredTableRecords.length}
             typeFilter={typeFilter}
             dateRange={dateRange}

@@ -1,5 +1,12 @@
 import type {ThemePreference} from '@/components/ThemeProvider';
 import type {SelectDropdownOption} from '@/components/ui/SelectDropdown';
+import type {
+  LearnCategoryOption,
+  LearnPathOption,
+  LearnSubcategoryOption,
+  LearnSubjectOption,
+  LearnUserContext,
+} from '@/types/learn';
 import type {AppHeaderUser, AppNavItem, AppNotification} from '@/types/navigation';
 
 export type SettingsCategoryId =
@@ -23,6 +30,7 @@ export interface SettingsCategoryItem {
   id: SettingsCategoryId;
   title: string;
   description: string;
+  badge?: string;
 }
 
 export interface GeneralSettingsState {
@@ -41,6 +49,8 @@ export interface NotificationSettingsState {
 
 export interface LearningSettingsState {
   activeSubject: SettingsSubjectId;
+  defaultLearningPathId: string;
+  defaultSubjectId: string;
   difficultyLevel: SettingsDifficultyLevel;
   dailyGoalMinutes: SettingsDailyGoal;
   hinglishCodeHints: boolean;
@@ -102,4 +112,9 @@ export interface SettingsPageData {
   options: SettingsOptionsCatalog;
   accountSummary: SettingsAccountSummary;
   about: SettingsAboutInfo;
+  userContext?: LearnUserContext;
+  categoriesMaster?: LearnCategoryOption[];
+  subcategoriesMaster?: LearnSubcategoryOption[];
+  learningPaths?: LearnPathOption[];
+  subjectCatalog?: Record<string, LearnSubjectOption>;
 }

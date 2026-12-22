@@ -1,9 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import {useCallback, useEffect, useState} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
+import {AlertCircle, ArrowLeft} from 'lucide-react';
 import {
   getStoredTestRecord,
+  resolveAnyPracticeTestById,
   saveActiveTestAttempt,
   startFreshTestAttempt,
   submitActiveTestAttempt,
@@ -19,7 +22,8 @@ import {TestInstructions} from './TestInstructions';
 import {TestResult} from './TestResult';
 
 interface PracticeTestWorkspaceProps {
-  test: PracticeTestDefinition;
+  test?: PracticeTestDefinition | null;
+  testId?: string;
 }
 
 function parseViewParam(rawView: string | null): PracticeTestView | null {
@@ -29,28 +33,43 @@ function parseViewParam(rawView: string | null): PracticeTestView | null {
   return null;
 }
 
-export function PracticeTestWorkspace({test}: PracticeTestWorkspaceProps) {
+export function PracticeTestWorkspace({
+  test: initialTest = null,
+  testId,
+}: PracticeTestWorkspaceProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  const targetId = initialTest?.id ?? testId ?? '';
   const rawView = searchParams.get('view');
   const parsedView = parseViewParam(rawView);
   const isRetake = searchParams.get('retake') === '1';
 
+  const [resolvedTest, setResolvedTest] =
+    useState<PracticeTestDefinition | null>(initialTest);
+  const [notFound, setNotFound] = useState(false);
   const [record, setRecord] = useState<StoredTestRecord | null>(null);
   const [transitionNotice, setTransitionNotice] = useState<string | null>(null);
 
-  // Hydrate persisted mock attempt & result state from localStorage
+  // Hydrate static or localStorage Custom Test definition + persisted attempt/result state
   useEffect(() => {
-    setRecord(getStoredTestRecord(test.id));
-  }, [test.id]);
+    const matched = initialTest ?? resolveAnyPracticeTestById(targetId);
+    if (!matched) {
+      setResolvedTest(null);
+      setNotFound(true);
+      return;
+    }
+    setNotFound(false);
+    setResolvedTest(matched);
+    setRecord(getStoredTestRecord(matched.id));
+  }, [initialTest, targetId]);
 
   // Keep URL query parameter synchronized and block invalid view transitions
   useEffect(() => {
-    if (!record) return;
+    if (!resolvedTest || !record) return;
 
     if (!parsedView) {
-      router.replace(`/practice/${test.id}?view=instructions`);
+      router.replace(`/practice/${resolvedTest.id}?view=instructions`);
       return;
     }
 
@@ -58,7 +77,7 @@ export function PracticeTestWorkspace({test}: PracticeTestWorkspaceProps) {
       setTransitionNotice(
         'Results are available after you complete and submit this practice test.',
       );
-      router.replace(`/practice/${test.id}?view=instructions`);
+      router.replace(`/practice/${resolvedTest.id}?view=instructions`);
       return;
     }
 
@@ -66,21 +85,23 @@ export function PracticeTestWorkspace({test}: PracticeTestWorkspaceProps) {
       setTransitionNotice(
         'Review the test instructions and click Start Test to begin a timed attempt.',
       );
-      router.replace(`/practice/${test.id}?view=instructions`);
+      router.replace(`/practice/${resolvedTest.id}?view=instructions`);
     }
-  }, [parsedView, record, router, test.id]);
+  }, [parsedView, record, resolvedTest, router]);
 
   const handleStartFresh = useCallback(() => {
+    if (!resolvedTest) return;
     setTransitionNotice(null);
-    const updated = startFreshTestAttempt(test.id);
+    const updated = startFreshTestAttempt(resolvedTest.id);
     setRecord(updated);
-    router.push(`/practice/${test.id}?view=attempt`);
-  }, [router, test.id]);
+    router.push(`/practice/${resolvedTest.id}?view=attempt`);
+  }, [resolvedTest, router]);
 
   const handleContinueAttempt = useCallback(() => {
+    if (!resolvedTest) return;
     setTransitionNotice(null);
-    router.push(`/practice/${test.id}?view=attempt`);
-  }, [router, test.id]);
+    router.push(`/practice/${resolvedTest.id}?view=attempt`);
+  }, [resolvedTest, router]);
 
   const handleSaveAttempt = useCallback((attempt: TestAttemptState) => {
     const updated = saveActiveTestAttempt(attempt);
@@ -89,26 +110,63 @@ export function PracticeTestWorkspace({test}: PracticeTestWorkspaceProps) {
 
   const handleSubmitAttempt = useCallback(
     (attempt: TestAttemptState) => {
+      if (!resolvedTest) return;
       setTransitionNotice(null);
       const {record: updated} = submitActiveTestAttempt(attempt);
       setRecord(updated);
-      router.replace(`/practice/${test.id}?view=result`);
+      router.replace(`/practice/${resolvedTest.id}?view=result`);
     },
-    [router, test.id],
+    [resolvedTest, router],
   );
 
   const handleRetakeTest = useCallback(() => {
+    if (!resolvedTest) return;
     setTransitionNotice(null);
-    router.push(`/practice/${test.id}?view=instructions&retake=1`);
-  }, [router, test.id]);
+    router.push(`/practice/${resolvedTest.id}?view=instructions&retake=1`);
+  }, [resolvedTest, router]);
 
   const handlePracticeWeakAreas = useCallback(() => {
-    const targetTestId = test.weakAreaTargetTestId ?? test.id;
+    if (!resolvedTest) return;
+    const targetTestId = resolvedTest.weakAreaTargetTestId ?? resolvedTest.id;
     router.push(`/practice/${targetTestId}?view=instructions`);
-  }, [router, test.id, test.weakAreaTargetTestId]);
+  }, [resolvedTest, router]);
+
+  if (notFound) {
+    return (
+      <section
+        aria-labelledby="custom-test-not-found-heading"
+        className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-border bg-surface p-card-mobile text-center shadow-card sm:p-card-desktop"
+      >
+        <span
+          aria-hidden="true"
+          className="inline-flex h-12 w-12 items-center justify-center rounded-card-compact bg-error-bg text-error-text"
+        >
+          <AlertCircle className="h-6 w-6" strokeWidth={2} />
+        </span>
+
+        <div>
+          <h1 id="custom-test-not-found-heading" className="type-h2 text-ink">
+            Practice Test Not Found
+          </h1>
+          <p className="mt-2 type-small text-ink-secondary">
+            We couldn&apos;t find a practice test matching &ldquo;{targetId}&rdquo;.
+            Please choose an available test or create a new Custom Test from Practice Tests.
+          </p>
+        </div>
+
+        <Link
+          href="/practice"
+          className="mt-2 inline-flex min-h-control items-center gap-2 rounded-control bg-brand px-btn-x type-small font-semibold text-brand-foreground shadow-header hover:bg-brand-hover transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+          <span>Back to Practice Tests</span>
+        </Link>
+      </section>
+    );
+  }
 
   // Initial client hydration skeleton matching card surface tokens
-  if (!record) {
+  if (!resolvedTest || !record) {
     return (
       <div
         aria-busy="true"
@@ -130,8 +188,8 @@ export function PracticeTestWorkspace({test}: PracticeTestWorkspaceProps) {
   if (effectiveView === 'attempt' && record.activeAttempt) {
     return (
       <TestAttempt
-        key={`${test.id}-attempt-${record.activeAttempt.attemptNumber}`}
-        test={test}
+        key={`${resolvedTest.id}-attempt-${record.activeAttempt.attemptNumber}`}
+        test={resolvedTest}
         initialAttempt={record.activeAttempt}
         onSaveAttempt={handleSaveAttempt}
         onSubmitAttempt={handleSubmitAttempt}
@@ -142,7 +200,7 @@ export function PracticeTestWorkspace({test}: PracticeTestWorkspaceProps) {
   if (effectiveView === 'result' && record.latestResult) {
     return (
       <TestResult
-        test={test}
+        test={resolvedTest}
         result={record.latestResult}
         onRetakeTest={handleRetakeTest}
         onPracticeWeakAreas={handlePracticeWeakAreas}
@@ -152,7 +210,7 @@ export function PracticeTestWorkspace({test}: PracticeTestWorkspaceProps) {
 
   return (
     <TestInstructions
-      test={test}
+      test={resolvedTest}
       isRetake={isRetake}
       hasInProgressAttempt={Boolean(record.activeAttempt)}
       noticeMessage={transitionNotice}

@@ -4,6 +4,7 @@ import {
 } from '@/data/practiceTestsCatalog';
 import {buildTestResult} from '@/lib/practiceScoring';
 import type {
+  PracticeTestDefinition,
   QuestionAnswerValue,
   StoredTestRecord,
   TestAttempt,
@@ -11,6 +12,7 @@ import type {
 } from '@/types/practice';
 
 const STORAGE_KEY = 'eip-practice-tests-state-v1';
+const CUSTOM_TESTS_STORAGE_KEY = 'eip-custom-practice-tests-v1';
 
 type StoredStateMap = Record<string, StoredTestRecord>;
 
@@ -175,7 +177,11 @@ function createSeededState(): StoredStateMap {
   return state;
 }
 
-export function loadPracticeState(): StoredStateMap {
+export function loadPracticeState(isMockData: boolean = true): StoredStateMap {
+  if (!isMockData) {
+    return {};
+  }
+
   const seeded = createSeededState();
   if (typeof window === 'undefined') {
     return seeded;
@@ -204,8 +210,52 @@ export function savePracticeState(nextState: StoredStateMap): void {
   }
 }
 
+export function loadCustomPracticeTests(
+  isMockData: boolean = true,
+): PracticeTestDefinition[] {
+  if (!isMockData || typeof window === 'undefined') {
+    return [];
+  }
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_TESTS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as PracticeTestDefinition[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCustomPracticeTest(test: PracticeTestDefinition): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const existing = loadCustomPracticeTests(true).filter(
+      (item) => item.id !== test.id,
+    );
+    const updated = [test, ...existing];
+    window.localStorage.setItem(
+      CUSTOM_TESTS_STORAGE_KEY,
+      JSON.stringify(updated),
+    );
+  } catch {
+    // Ignore quota/storage errors cleanly
+  }
+}
+
+export function resolveAnyPracticeTestById(
+  testId: string,
+): PracticeTestDefinition | null {
+  const staticMatch = resolvePracticeTestById(testId);
+  if (staticMatch) return staticMatch;
+  const normalized = testId.trim().toLowerCase();
+  const customTests = loadCustomPracticeTests(true);
+  return (
+    customTests.find((item) => item.id.toLowerCase() === normalized) ?? null
+  );
+}
+
 export function getStoredTestRecord(testId: string): StoredTestRecord {
-  const resolved = resolvePracticeTestById(testId);
+  const resolved = resolveAnyPracticeTestById(testId);
   const canonicalId = resolved?.id ?? testId;
   const all = loadPracticeState();
   return (
@@ -223,7 +273,7 @@ export function getStoredTestRecord(testId: string): StoredTestRecord {
  * Resets selected answers, question index to 0, and timer to full test duration.
  */
 export function startFreshTestAttempt(testId: string): StoredTestRecord {
-  const test = resolvePracticeTestById(testId);
+  const test = resolveAnyPracticeTestById(testId);
   if (!test) {
     throw new Error(`Unknown practice test: ${testId}`);
   }
@@ -294,7 +344,7 @@ export function submitActiveTestAttempt(attempt: TestAttempt): {
   record: StoredTestRecord;
   result: TestResult;
 } {
-  const test = resolvePracticeTestById(attempt.testId);
+  const test = resolveAnyPracticeTestById(attempt.testId);
   if (!test) {
     throw new Error(`Unknown practice test: ${attempt.testId}`);
   }

@@ -1,0 +1,1688 @@
+# Task: Update Existing Interview Preparation Page UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript application for structured learning, practice tests and interview preparation.
+
+The User App and Admin Panel already have their main UI pages implemented.
+
+We are currently updating existing User App pages to support the finalized learning hierarchy.
+
+### Current Task
+
+**UPDATE the existing Interview Preparation page. Do not create a new page.**
+
+**Existing Main Route:** `/interview`
+
+**Task Type:** Existing UI Modification / Enhancement
+
+**Reference Image:** Attach the latest approved Interview Preparation UI screenshot.
+
+### Primary Objective
+
+Update the existing `/interview` page to match the attached approved UI design while preserving the original Interview Preparation architecture and functionality.
+
+Introduce personalized content based on:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Interview Questions**
+
+The application already has separate inner screens for:
+
+- Interview Setup.
+- Interview Session.
+- Interview Result.
+
+These screens must remain visually unchanged.
+
+Only make the minimum necessary data-mapping, state, routing and context-passing updates to keep them compatible with the new learning hierarchy.
+
+### Scope
+
+- Update the main `/interview` UI.
+- Reuse the Learning Context already implemented in `/learn` and `/practice`.
+- Update interview-question filtering and progress data.
+- Preserve existing preparation areas.
+- Preserve existing resources.
+- Preserve existing Setup → Session → Result workflow.
+- Preserve existing inner-page visual design.
+- Use mock data only.
+- Do not implement backend or database integration.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Implementation
+
+Before modifying any code, inspect:
+
+1. Existing `/interview` page.
+2. Existing Interview Preparation components.
+3. Existing Interview Setup page.
+4. Existing Interview Session page.
+5. Existing Interview Result page.
+6. Existing navigation between those pages.
+7. Existing interview-question data.
+8. Existing interview-session state.
+9. Existing interview results.
+10. Existing progress calculations.
+11. Existing Choose a Topic section.
+12. Existing Preparation Areas.
+13. Existing Quick Resources.
+14. Existing Continue Preparation section.
+15. Existing Interview Questions list.
+16. Existing Sidebar and Header.
+17. Existing theme configuration.
+18. Existing design tokens.
+19. Existing responsive breakpoints.
+20. Existing `/learn` Learning Context implementation.
+21. Existing `/practice` Learning Context implementation.
+22. Existing shared mock-data architecture.
+23. Existing language preference.
+24. Existing user enrollment and active-path state.
+
+### Important
+
+Inspect the actual project structure and route names.
+
+Do not assume or invent inner-page routes.
+
+Reuse existing implementations instead of rebuilding them.
+
+---
+
+## 3. Strict Route Protection
+
+### Main Route to Update
+
+`/interview`
+
+### Existing Inner Screens to Preserve
+
+- Interview Setup.
+- Interview Session.
+- Interview Result.
+
+### Mandatory Rules
+
+- Update `/interview` in place.
+- Do not create `/interview-new`.
+- Do not create `/interview-v2`.
+- Do not create duplicate Interview Preparation pages.
+- Do not rename existing inner routes.
+- Do not remove existing inner routes.
+- Do not redesign Interview Setup.
+- Do not redesign Interview Session.
+- Do not redesign Interview Result.
+- Do not change existing authentication.
+- Do not modify unrelated pages.
+
+### Allowed Inner-Screen Changes
+
+Only changes required for:
+
+- Receiving selected Learning Path.
+- Receiving selected Subject.
+- Receiving selected Section/Topic.
+- Receiving selected Difficulty.
+- Loading the correct Interview Questions.
+- Preserving interview-session state.
+- Associating results with the correct learning context.
+- Maintaining existing navigation compatibility.
+
+### Important
+
+The existing visual appearance of all three inner screens must remain unchanged.
+
+---
+
+## 4. Strict Existing Design System Rules
+
+The application already has an established theme and component system.
+
+### Reuse Existing
+
+- Theme provider.
+- Color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Layout tokens.
+- Responsive breakpoints.
+- Button components.
+- Card components.
+- Select components.
+- Input components.
+- Badge components.
+- Progress components.
+- Icons.
+- Light/Dark theme support.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL colors.
+- Arbitrary font sizes.
+- New font families.
+- Arbitrary spacing values.
+- Inline CSS styling.
+- Unnecessary CSS overrides.
+- Duplicate theme variables.
+- Duplicate reusable components.
+- New UI libraries.
+- Unnecessary dependencies.
+
+### Styling Priority
+
+1. Existing shared components.
+2. Existing component variants.
+3. Existing theme tokens.
+4. Existing design-system utility classes.
+5. Minimal scoped styling only if absolutely necessary.
+
+### Important
+
+The attached screenshot is a visual reference.
+
+Use existing project tokens to reproduce the design.
+
+Do not manually copy screenshot styling values.
+
+---
+
+## 5. Existing Application Layout
+
+Preserve the existing authenticated application layout.
+
+### Sidebar Menu
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application branding.
+- Global search.
+- Theme switch.
+- Notifications.
+- User profile menu.
+- Existing responsive navigation.
+
+### Active Sidebar Item
+
+Highlight **Interview Preparation** using the existing active-menu styling.
+
+### Important
+
+Do not redesign the shared Sidebar or Header.
+
+---
+
+## 6. Updated Main Page Structure
+
+The updated `/interview` page must follow the attached approved screenshot.
+
+### Section Order
+
+1. Breadcrumb and Page Header.
+2. Learning Context Selector.
+3. Complete Interview Readiness Banner.
+4. Interview Preparation Progress.
+5. Quick Resources.
+6. Preparation Areas.
+7. Continue Preparation.
+8. Subject-wise Interview Questions.
+
+### Layout
+
+Use the existing responsive content layout.
+
+Preserve the main content and supporting right-column arrangement shown in the screenshot.
+
+### Important
+
+Do not replace the original page with a generic interview-question listing dashboard.
+
+---
+
+## 7. Page Header
+
+### Breadcrumb
+
+`Dashboard / Interview Preparation`
+
+### Title
+
+**Interview Preparation**
+
+### Description
+
+`Get interview-ready with real questions, strategies and hands-on practice.`
+
+### Language Selector
+
+- English.
+- Hinglish.
+
+### Requirements
+
+- Reuse existing breadcrumb.
+- Reuse existing heading components.
+- Reuse existing language selector.
+- Preserve language-switching behavior.
+- Match the screenshot layout.
+- Maintain responsive alignment.
+
+---
+
+## 8. Shared Learning Context Section
+
+Add the same Learning Context functionality already implemented in `/learn` and `/practice`.
+
+### Display
+
+1. Your Learning Context.
+2. Learning Path.
+3. Subject.
+4. Explore Paths.
+
+### Example
+
+Category:
+
+Working Professional.
+
+Subcategory:
+
+Software Development.
+
+Learning Path:
+
+Frontend Development.
+
+Subject:
+
+JavaScript.
+
+### Important
+
+Do not build a separate learning-context system for Interview Preparation.
+
+Reuse the existing shared implementation.
+
+---
+
+## 9. Category and Subcategory Personalization
+
+The user's Category and Subcategory are selected during signup or onboarding.
+
+### Requirements
+
+- Load the current user's saved Category.
+- Load the current user's saved Subcategory.
+- Display them automatically.
+- Do not force the user to select them again.
+- Use the existing shared mock user-profile state.
+- Preserve existing category/subcategory relationships.
+
+### Important
+
+Category is used for personalization, not access restriction.
+
+A user can explore Learning Paths from other categories.
+
+---
+
+## 10. Learning Path Selector
+
+### Label
+
+**Learning Path**
+
+### Example
+
+Frontend Development.
+
+### Requirements
+
+- Display the user's active Learning Path.
+- Show enrolled Learning Paths.
+- Allow switching between enrolled paths.
+- Update mapped Subjects.
+- Update Interview Questions.
+- Update interview progress.
+- Update Continue Preparation.
+- Preserve previous interview sessions.
+- Preserve previous interview results.
+
+### Important
+
+Changing the Learning Path must not delete historical interview data.
+
+---
+
+## 11. Subject Selector
+
+### Label
+
+**Subject**
+
+### Example
+
+JavaScript.
+
+### Requirements
+
+- Display Subjects mapped to the active Learning Path.
+- Reuse the existing Subject Master.
+- Allow switching between mapped Subjects.
+- Update interview-question data.
+- Update progress.
+- Update preparation history.
+- Update Continue Preparation.
+- Update available Setup defaults.
+
+### Important
+
+Do not hardcode JavaScript as the only Subject.
+
+---
+
+## 12. Reusable Subject Architecture
+
+The Admin Panel already uses reusable Subjects.
+
+### Example
+
+JavaScript may be mapped to:
+
+- Frontend Development.
+- Full Stack Development.
+- Web Development.
+
+### Requirements
+
+- Reuse existing Subject IDs.
+- Reuse Learning Path–Subject mappings.
+- Do not duplicate Subjects per Learning Path.
+- Do not store Category/Subcategory directly on Subject records.
+- Derive Category context through Learning Path.
+- Preserve stable Interview Question IDs.
+
+### Important
+
+Interview Questions should not be duplicated unnecessarily across Learning Paths.
+
+---
+
+## 13. Explore Paths Action
+
+### Button
+
+**Explore Paths**
+
+### Purpose
+
+Allow users to discover other Learning Paths.
+
+### Requirements
+
+- Reuse existing Button component.
+- Reuse existing exploration behavior from `/learn` or `/practice`.
+- Preserve the active learning context.
+- Do not restrict users to their signup Category.
+- Do not automatically enroll users without confirmation.
+
+### Important
+
+Do not create a new Explore Paths route unless one already exists.
+
+---
+
+## 14. Learning Context Synchronization
+
+The active Learning Path and Subject must remain synchronized across:
+
+- `/learn`.
+- `/practice`.
+- `/interview`.
+
+### Example
+
+If the user selects:
+
+Frontend Development → JavaScript
+
+on `/learn`, the `/interview` page should load the same active context by default.
+
+### Requirements
+
+- Reuse existing shared state.
+- Avoid duplicate independent context state.
+- Preserve valid user selections.
+- Avoid stale Subject data.
+- Use stable IDs internally.
+
+### Important
+
+Do not reset the shared context when navigating between pages.
+
+---
+
+## 15. Complete Interview Readiness Banner
+
+Preserve the original Interview Readiness banner.
+
+### Heading
+
+**Complete Interview Readiness**
+
+### Description
+
+`Practice real interview questions, learn key concepts, and build confidence for your next interview.`
+
+### Banner Highlights
+
+- Key Questions.
+- Code & Explain.
+- Real Interview Style.
+
+### Requirements
+
+- Reuse existing banner structure where available.
+- Match the attached screenshot.
+- Reuse existing icons.
+- Reuse existing card styling.
+- Preserve responsive behavior.
+
+### Important
+
+Do not replace this banner with unrelated statistics or promotional content.
+
+---
+
+## 16. Interview Preparation Progress
+
+Preserve the existing progress section.
+
+### Heading
+
+**Your Interview Prep Progress**
+
+### Example Data
+
+Overall Progress:
+
+42%.
+
+Topics Completed:
+
+3 / 10.
+
+Questions Practiced:
+
+32 / 76.
+
+Interview Sets:
+
+2.
+
+### Requirements
+
+- Reuse existing progress components.
+- Reuse existing circular progress indicator.
+- Reuse existing icons.
+- Use mock data from the selected learning context.
+- Keep values internally consistent.
+
+### Important
+
+The values above are illustrative screenshot data, not mandatory hardcoded values.
+
+---
+
+## 17. Context-Based Progress Calculation
+
+Progress must be calculated for the selected Learning Path and Subject.
+
+### Required Metrics
+
+1. Overall Interview Preparation Progress.
+2. Topics Completed.
+3. Questions Practiced.
+4. Interview Sets Completed.
+
+### Requirements
+
+- Use existing progress logic where available.
+- Filter by selected Learning Path.
+- Filter by selected Subject.
+- Use existing session and question-attempt data.
+- Avoid double-counting the same question.
+- Preserve historical attempts.
+
+### Important
+
+Do not calculate progress using unrelated Practice Tests attempts.
+
+Interview Preparation progress and Practice Tests progress are separate metrics.
+
+---
+
+## 18. Shared Content and Progress Rules
+
+A Subject may be reused in multiple Learning Paths.
+
+### Requirements
+
+- Keep Interview Question IDs stable.
+- Avoid duplicate question attempts.
+- Reuse question-level completion where appropriate.
+- Calculate Learning Path progress independently.
+- Preserve each interview session's original Learning Path context.
+
+### Example
+
+If a user has already practiced a shared JavaScript question in one Learning Path, that question may appear as practiced in another path.
+
+However, each Learning Path's overall completion must be calculated from its own mapped content.
+
+### Important
+
+Do not erase or duplicate historical attempts when switching paths.
+
+---
+
+## 19. Quick Resources Section
+
+Preserve the existing Quick Resources panel.
+
+### Heading
+
+**Quick Resources**
+
+### Existing Items
+
+1. Interview Tips.
+2. Common Patterns.
+3. Cheat Sheets.
+
+### Requirements
+
+- Reuse existing resource cards.
+- Reuse existing icons.
+- Preserve existing navigation.
+- Preserve existing descriptions.
+- Match the screenshot.
+- Maintain responsive behavior.
+
+### Important
+
+Do not create a new Resources management system as part of this task.
+
+If resources are currently mock-only, preserve that behavior.
+
+---
+
+## 20. Preparation Areas
+
+Preserve the existing Preparation Areas section.
+
+### Heading
+
+**Preparation Areas**
+
+### Existing Cards
+
+1. Interview Questions.
+2. Coding Practice.
+3. System Design.
+4. Mock Interview.
+
+### Requirements
+
+- Reuse existing cards.
+- Preserve existing card layout.
+- Preserve existing icons.
+- Preserve existing statuses.
+- Preserve existing navigation.
+- Match the attached screenshot.
+
+### Important
+
+Do not replace Preparation Areas with a generic question-type filter panel.
+
+---
+
+## 21. Interview Questions Preparation Area
+
+### Card Title
+
+**Interview Questions**
+
+### Description
+
+`Topic-wise real interview questions with detailed answers.`
+
+### Primary Action
+
+**Setup**
+
+### Expected Behavior
+
+Open the existing Interview Setup screen.
+
+### Requirements
+
+- Preserve existing Setup navigation.
+- Pass the active Learning Path.
+- Pass the active Subject.
+- Preserve any valid current Topic context.
+- Use existing interview configuration defaults.
+
+### Important
+
+Do not create a new Interview Setup screen.
+
+---
+
+## 22. Coding Practice Area
+
+### Card Title
+
+**Coding Practice**
+
+### Description
+
+`Common coding problems and approach with solutions.`
+
+### Requirements
+
+- Preserve existing card.
+- Preserve existing availability status.
+- Preserve existing navigation if implemented.
+- Do not implement a new coding engine.
+
+### Important
+
+If Coding Practice is not fully implemented, do not present it as fully functional.
+
+Follow the existing project's availability state.
+
+---
+
+## 23. System Design Area
+
+### Card Title
+
+**System Design**
+
+### Description
+
+`Basics to advanced design concepts with examples.`
+
+### Status
+
+Coming Soon.
+
+### Requirements
+
+- Preserve the existing card.
+- Preserve Coming Soon status.
+- Use existing Badge component.
+- Avoid navigating to an unimplemented page.
+
+### Important
+
+Do not build System Design functionality in this task.
+
+---
+
+## 24. Mock Interview Area
+
+### Card Title
+
+**Mock Interview**
+
+### Description
+
+`Timed interview sets and structured readiness walkthroughs.`
+
+### Status
+
+Coming Soon.
+
+### Requirements
+
+- Preserve the existing card.
+- Preserve Coming Soon status.
+- Do not introduce new mock interview functionality.
+- Do not create new routes.
+
+### Important
+
+The existing Interview Session is not automatically equivalent to a new Mock Interview feature.
+
+Keep the two concepts separate.
+
+---
+
+## 25. Continue Preparation Section
+
+Preserve the existing Continue Preparation card.
+
+### Heading
+
+**Continue Preparation**
+
+### Example
+
+JavaScript — Interview Questions.
+
+Section:
+
+Functions & Scope.
+
+Difficulty:
+
+Intermediate.
+
+Progress:
+
+40%.
+
+Completed:
+
+4 of 10.
+
+### Requirements
+
+- Reuse existing card.
+- Reuse existing Progress component.
+- Reuse existing Resume action.
+- Load the user's latest resumable interview session for the active context.
+- Preserve existing session data.
+
+### Important
+
+Do not display a Resume button for a session that cannot actually be resumed.
+
+---
+
+## 26. Resume Preparation Behavior
+
+When the user clicks Resume:
+
+1. Identify the current active Learning Path.
+2. Identify the selected Subject.
+3. Find the appropriate unfinished interview session.
+4. Restore the saved session configuration.
+5. Restore current question position.
+6. Restore existing answers.
+7. Navigate to the existing Interview Session route.
+
+### Important
+
+Do not start a new session when resuming an existing session.
+
+Do not lose saved answers.
+
+---
+
+## 27. Interview Questions Section
+
+Preserve the existing question-list section.
+
+### Example Heading
+
+**JavaScript — Interview Questions**
+
+### Requirements
+
+- Use the selected Subject name dynamically.
+- Load available Interview Questions.
+- Group or display questions according to existing UI behavior.
+- Show relevant Section/Topic.
+- Show Difficulty.
+- Show practice status.
+- Show Start, Continue or Review action.
+
+### Important
+
+Do not replace the existing question-list design with the previously proposed All Questions / Topic Wise / Company Wise tab system.
+
+---
+
+## 28. Interview Question Data Source
+
+Interview Questions are managed separately from Practice Questions in the Admin Panel.
+
+### Requirements
+
+Use the existing Interview Question Master.
+
+Each question should support relevant existing metadata such as:
+
+- Question ID.
+- Question text.
+- Answer.
+- Subject.
+- Section/Topic mapping.
+- Difficulty.
+- Tags.
+- Estimated answer time.
+- Publication status.
+- Interview Preparation inclusion flag.
+
+### Important
+
+Do not load MCQ-based Practice Questions as Interview Questions.
+
+Keep both question banks separate.
+
+---
+
+## 29. Interview Question Filtering
+
+Questions must be filtered using:
+
+1. Active Learning Path.
+2. Selected Subject.
+3. Valid Section/Topic mappings.
+4. Published/available status.
+5. Interview Preparation inclusion flag.
+6. Difficulty where applicable.
+
+### Requirements
+
+- Use stable question IDs.
+- Avoid duplicate questions.
+- Avoid archived or unpublished questions.
+- Preserve existing topic relationships.
+- Use existing mock data.
+
+### Important
+
+Do not show unrelated Subject questions.
+
+---
+
+## 30. Interview Question Statuses
+
+Preserve the existing question-practice states.
+
+### Not Started
+
+Action:
+
+**Start**
+
+### In Progress
+
+Action:
+
+**Continue**
+
+### Practiced
+
+Action:
+
+**Review**
+
+### Requirements
+
+- Reuse existing status indicators.
+- Reuse existing action buttons.
+- Preserve existing progress.
+- Preserve existing navigation.
+- Update statuses from existing mock attempt data.
+
+### Important
+
+Do not mark a question Practiced simply because the user opened it.
+
+Use the existing completion criteria.
+
+---
+
+## 31. Interview Question Actions
+
+### Start
+
+Open the existing interview preparation flow with the selected question or relevant configuration.
+
+### Continue
+
+Resume the existing unfinished question/session.
+
+### Review
+
+Open the existing review or answer experience.
+
+### Requirements
+
+- Preserve existing action semantics.
+- Preserve existing routes.
+- Pass correct context.
+- Do not create duplicate screens.
+
+### Important
+
+Inspect current behavior before changing any action.
+
+---
+
+## 32. Interview Setup — Preserve Existing UI
+
+The application already has an Interview Setup screen.
+
+### Strict Requirement
+
+**DO NOT REDESIGN THIS SCREEN.**
+
+Preserve:
+
+- Existing layout.
+- Existing form components.
+- Existing typography.
+- Existing spacing.
+- Existing colors.
+- Existing responsive behavior.
+- Existing buttons.
+- Existing validation.
+- Existing navigation.
+
+### Allowed Changes
+
+Only update data initialization and context mapping.
+
+---
+
+## 33. Interview Setup — New Context Data
+
+When navigating from `/interview` to Interview Setup, provide:
+
+- Learning Path ID.
+- Subject ID.
+- Selected Section ID, if applicable.
+- Selected Topic ID, if applicable.
+- Selected Difficulty, if applicable.
+- Existing preparation-area identifier.
+- Existing session configuration.
+
+### Requirements
+
+- Prefill Subject using the active context.
+- Prefill Learning Path where supported.
+- Preserve existing question-count options.
+- Preserve existing difficulty selection.
+- Preserve existing setup validation.
+- Use existing UI controls.
+
+### Important
+
+Do not add visible new fields unless the existing screen genuinely requires them.
+
+Prefer passing context through existing state and configuration models.
+
+---
+
+## 34. Interview Setup — Question Availability
+
+Before starting a session:
+
+1. Resolve the active Learning Path.
+2. Resolve the selected Subject.
+3. Resolve valid Topics.
+4. Apply Difficulty.
+5. Apply existing setup options.
+6. Filter the Interview Question Bank.
+7. Verify sufficient questions are available.
+
+### Requirements
+
+- Use only published/available Interview Questions.
+- Avoid duplicate questions.
+- Respect the requested question count.
+- Show existing validation messages when insufficient questions exist.
+
+### Important
+
+Do not generate fake questions to satisfy the requested count.
+
+---
+
+## 35. Interview Session — Preserve Existing UI
+
+The application already has an Interview Session screen.
+
+### Strict Requirement
+
+**DO NOT REDESIGN THIS SCREEN.**
+
+Preserve:
+
+- Existing layout.
+- Existing question display.
+- Existing answer interaction.
+- Existing navigation controls.
+- Existing timer, if implemented.
+- Existing progress indicator.
+- Existing save/continue behavior.
+- Existing session completion behavior.
+- Existing responsive design.
+
+### Allowed Changes
+
+Only update question loading and session-context handling.
+
+---
+
+## 36. Interview Session — Updated Data Flow
+
+The Interview Session should receive:
+
+- Session ID.
+- Learning Path ID.
+- Subject ID.
+- Selected Topic IDs.
+- Difficulty.
+- Question IDs.
+- Current question position.
+- Existing answers.
+- Existing session status.
+
+### Requirements
+
+- Load questions from the correct Subject.
+- Preserve the selected question set.
+- Preserve the existing question order.
+- Preserve saved answers.
+- Preserve the current position.
+- Preserve the original session context.
+
+### Important
+
+Do not regenerate the question set during an active session.
+
+---
+
+## 37. Interview Session — Context Switching Safety
+
+If the user changes Learning Path or Subject elsewhere in the application:
+
+### Existing Active Session
+
+Must retain its original configuration.
+
+### Requirements
+
+- Do not silently replace session questions.
+- Do not overwrite session Subject.
+- Do not change session difficulty.
+- Do not lose saved answers.
+- Resume using the session's original context.
+
+### Important
+
+Active sessions must be independent of later changes to the global learning-context selector.
+
+---
+
+## 38. Interview Result — Preserve Existing UI
+
+The application already has an Interview Result screen.
+
+### Strict Requirement
+
+**DO NOT REDESIGN THIS SCREEN.**
+
+Preserve:
+
+- Existing result layout.
+- Existing score or performance display.
+- Existing feedback.
+- Existing answer review.
+- Existing summary cards.
+- Existing action buttons.
+- Existing responsive design.
+- Existing theme behavior.
+
+### Allowed Changes
+
+Only update result data association and calculations where required.
+
+---
+
+## 39. Interview Result — Updated Data Mapping
+
+Each completed result should be associated with:
+
+- Session ID.
+- User ID.
+- Learning Path ID.
+- Subject ID.
+- Selected Topics.
+- Difficulty.
+- Practiced Question IDs.
+- Existing answer data.
+- Existing feedback.
+- Existing completion timestamp.
+
+### Requirements
+
+- Preserve existing result history.
+- Preserve existing score/feedback logic.
+- Avoid duplicate completion records.
+- Update Interview Preparation progress correctly.
+- Ensure results remain accessible after switching paths.
+
+### Important
+
+Do not introduce a new scoring algorithm during this UI update.
+
+---
+
+## 40. Complete Interview Workflow
+
+The updated flow must remain:
+
+**Interview Preparation → Interview Setup → Interview Session → Interview Result**
+
+### Step 1 — Interview Preparation
+
+User selects or confirms:
+
+- Learning Path.
+- Subject.
+
+### Step 2 — Interview Setup
+
+Existing setup screen opens with relevant context.
+
+### Step 3 — Interview Session
+
+Existing session screen loads matching questions.
+
+### Step 4 — Interview Result
+
+Existing result screen displays performance for that session.
+
+### Important
+
+Do not add unnecessary intermediate screens.
+
+---
+
+## 41. Navigation Compatibility
+
+Inspect existing routes for:
+
+- Interview Setup.
+- Interview Session.
+- Interview Result.
+
+### Requirements
+
+- Preserve actual existing route names.
+- Preserve existing route parameters.
+- Preserve existing navigation.
+- Preserve deep-link compatibility where supported.
+- Preserve existing Back actions.
+- Preserve existing Resume behavior.
+
+### Important
+
+Do not invent route names based on assumptions.
+
+---
+
+## 42. Initial Page Loading Behavior
+
+When `/interview` loads:
+
+### Priority 1
+
+Use the active Learning Path shared with `/learn` and `/practice`.
+
+### Priority 2
+
+Use an existing enrolled Learning Path.
+
+### Priority 3
+
+Use recommended content based on signup Category/Subcategory.
+
+### Priority 4
+
+Display an appropriate empty state.
+
+### Requirements
+
+- Avoid undefined selectors.
+- Avoid unrelated Subject data.
+- Avoid automatically enrolling the user.
+- Avoid showing misleading progress.
+
+---
+
+## 43. Empty States
+
+Handle the following scenarios.
+
+### No Learning Path
+
+`Choose a Learning Path to begin interview preparation.`
+
+### No Subjects
+
+`No subjects are available for this Learning Path.`
+
+### No Interview Questions
+
+`No interview questions are available for the selected subject.`
+
+### No Previous Session
+
+`Start your first interview preparation session.`
+
+### No Completed Questions
+
+Display 0% progress where appropriate.
+
+### No Resources
+
+Show an appropriate unavailable state without broken links.
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Provide meaningful recovery actions.
+- Avoid fake data.
+- Avoid broken navigation.
+
+---
+
+## 44. Mock Data Architecture
+
+This remains a UI-first implementation.
+
+### Reuse Existing Mock Data
+
+- Categories.
+- Subcategories.
+- Learning Paths.
+- Subject Master.
+- Learning Path–Subject mappings.
+- Sections.
+- Topics.
+- Interview Questions.
+- Interview Sessions.
+- Interview Results.
+- User enrollments.
+- User progress.
+- Existing resources.
+
+### Important
+
+Do not create duplicate master datasets.
+
+Do not create a second Interview Question Bank.
+
+Extend existing mock-data structures minimally if necessary.
+
+---
+
+## 45. State Management
+
+Use the existing application state-management approach.
+
+### Required State Responsibilities
+
+- Active Learning Path.
+- Selected Subject.
+- Selected preparation area.
+- Interview Setup configuration.
+- Active Interview Session.
+- Session question set.
+- Current question position.
+- Saved answers.
+- Interview results.
+- Interview progress.
+- Existing language preference.
+
+### Requirements
+
+- Use stable IDs.
+- Avoid duplicated derived state.
+- Reuse shared Learning Context state.
+- Preserve session-specific context.
+- Avoid unnecessary global state.
+- Avoid unnecessary rerenders.
+
+---
+
+## 46. Component Reuse
+
+Reuse existing components wherever possible.
+
+Potential component responsibilities:
+
+- InterviewPageHeader.
+- LearningContextSelector.
+- InterviewReadinessBanner.
+- InterviewProgressCard.
+- QuickResourcesPanel.
+- PreparationAreas.
+- PreparationAreaCard.
+- ContinuePreparationCard.
+- InterviewQuestionList.
+- InterviewQuestionCard.
+- InterviewEmptyState.
+
+### Important
+
+These are conceptual names only.
+
+Do not create duplicate components if equivalent components already exist.
+
+Follow the project's current naming conventions and folder structure.
+
+---
+
+## 47. Desktop Layout
+
+Follow the attached approved screenshot.
+
+### Requirements
+
+- Preserve existing Sidebar.
+- Preserve existing Header.
+- Display Learning Context near the top.
+- Display Interview Readiness banner.
+- Preserve Progress and Quick Resources layout.
+- Preserve Preparation Areas.
+- Preserve Continue Preparation.
+- Preserve Interview Questions list.
+- Maintain existing content width.
+- Maintain consistent spacing.
+
+### Important
+
+Use existing layout tokens and responsive grid components.
+
+---
+
+## 48. Tablet Layout
+
+Requirements:
+
+- Preserve existing tablet navigation.
+- Learning Context fields wrap appropriately.
+- Readiness banner adapts.
+- Progress panel remains readable.
+- Quick Resources moves appropriately.
+- Preparation Areas adapt to available width.
+- Question cards remain accessible.
+- No horizontal overflow.
+
+### Important
+
+Reuse existing responsive breakpoints.
+
+---
+
+## 49. Mobile Layout
+
+Requirements:
+
+- Preserve existing mobile navigation.
+- Stack Learning Context fields.
+- Keep Learning Path and Subject selectors accessible.
+- Keep Explore Paths accessible.
+- Stack Readiness banner content.
+- Make progress readable.
+- Stack Preparation Areas.
+- Stack Continue Preparation.
+- Display Interview Questions in a single column.
+- Keep Start/Continue/Review actions accessible.
+- Move Quick Resources appropriately.
+- Prevent horizontal overflow.
+
+### Important
+
+Do not create a separate mobile page.
+
+---
+
+## 50. Light and Dark Theme
+
+Both themes must work.
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse existing semantic color tokens.
+- Reuse existing card variants.
+- Reuse existing border tokens.
+- Reuse existing typography tokens.
+- Reuse existing button variants.
+- Preserve existing theme-switching behavior.
+
+### Important
+
+No hardcoded light-only styling.
+
+No duplicate dark-theme CSS.
+
+---
+
+## 51. Accessibility Requirements
+
+Implement:
+
+- Semantic headings.
+- Accessible selectors.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible progress indicators.
+- Accessible status labels.
+- Correct disabled states.
+- Screen-reader-friendly buttons.
+- Sufficient contrast.
+- Mobile-friendly touch targets.
+
+### Important
+
+Preserve existing accessibility behavior in Setup, Session and Result screens.
+
+---
+
+## 52. Performance Requirements
+
+- Avoid unnecessary rerenders.
+- Reuse existing components.
+- Avoid duplicated mock-data arrays.
+- Avoid loading unrelated Subject questions.
+- Keep session question sets stable.
+- Preserve existing route performance.
+- Do not introduce unnecessary dependencies.
+- Use memoization only where justified.
+
+---
+
+## 53. Functional Testing Checklist
+
+### Main Page
+
+1. `/interview` loads successfully.
+2. Existing Sidebar remains unchanged.
+3. Existing Header remains unchanged.
+4. Interview Preparation menu is active.
+5. Breadcrumb and page heading display correctly.
+6. English/Hinglish selection works.
+
+### Learning Context
+
+7. Category/Subcategory display correctly.
+8. Active Learning Path loads.
+9. Learning Path switching works.
+10. Subject switching works.
+11. Subject mappings are valid.
+12. `/learn`, `/practice` and `/interview` share the active context.
+13. Cross-category exploration remains possible.
+
+### Main UI
+
+14. Interview Readiness banner displays correctly.
+15. Interview Progress updates.
+16. Quick Resources display correctly.
+17. Preparation Areas display correctly.
+18. Coming Soon statuses remain correct.
+19. Continue Preparation displays correct data.
+20. Interview Questions match the selected Subject.
+21. Start/Continue/Review actions work.
+
+### Interview Setup
+
+22. Existing Setup route works.
+23. Existing Setup UI remains visually unchanged.
+24. Selected Learning Path is passed correctly.
+25. Selected Subject is passed correctly.
+26. Topic/Difficulty defaults work.
+27. Question availability validation works.
+
+### Interview Session
+
+28. Existing Session route works.
+29. Existing Session UI remains visually unchanged.
+30. Correct Interview Questions load.
+31. Question order remains stable.
+32. Saved answers are preserved.
+33. Resume restores the correct session.
+34. Changing global Learning Context does not alter an active session.
+
+### Interview Result
+
+35. Existing Result route works.
+36. Existing Result UI remains visually unchanged.
+37. Correct session results display.
+38. Results retain Learning Path and Subject context.
+39. Previous results remain accessible.
+40. Progress updates correctly.
+41. Existing feedback/scoring logic remains unchanged.
+
+### Responsive and Theme
+
+42. Desktop layout works.
+43. Tablet layout works.
+44. Mobile layout works.
+45. Light theme works.
+46. Dark theme works.
+47. Keyboard accessibility works.
+48. No horizontal overflow.
+
+### Regression
+
+49. `/learn` remains functional.
+50. `/practice` remains functional.
+51. Existing Practice Test routes remain functional.
+52. `/revision` remains unchanged.
+53. `/progress` remains unchanged.
+54. `/profile` remains unchanged.
+55. `/settings` remains unchanged.
+56. Existing Admin Panel remains unchanged.
+57. No TypeScript errors.
+58. Application builds successfully.
+
+---
+
+## 54. Final Verification
+
+Before completing, confirm:
+
+- Existing `/interview` route updated.
+- No duplicate Interview Preparation page created.
+- Latest approved screenshot followed.
+- Existing design system reused.
+- Existing theme tokens reused.
+- No hardcoded styling introduced.
+- Shared Learning Context reused.
+- Category/Subcategory personalization works.
+- Learning Path switching works.
+- Subject switching works.
+- Interview Readiness banner preserved.
+- Interview Progress preserved.
+- Quick Resources preserved.
+- Preparation Areas preserved.
+- Continue Preparation preserved.
+- Interview Questions preserved.
+- Interview Setup UI unchanged.
+- Interview Session UI unchanged.
+- Interview Result UI unchanged.
+- Correct Interview Questions are loaded.
+- Existing session state is preserved.
+- Existing results are preserved.
+- Progress calculations are consistent.
+- Responsive layout works.
+- Light/Dark theme works.
+- No backend/database integration introduced.
+- Unrelated pages remain unchanged.
+
+---
+
+## 55. Final Output Required
+
+After implementation, provide:
+
+1. Summary of changes made to `/interview`.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Learning Context integration details.
+6. Learning Path switching behavior.
+7. Subject switching behavior.
+8. Interview Question filtering logic.
+9. Interview Progress calculation details.
+10. Interview Setup context-passing changes.
+11. Interview Session data-loading changes.
+12. Interview Result data-association changes.
+13. Existing inner-route compatibility.
+14. Confirmation that Setup UI remains unchanged.
+15. Confirmation that Session UI remains unchanged.
+16. Confirmation that Result UI remains unchanged.
+17. Responsive implementation summary.
+18. Light/Dark theme verification.
+19. Confirmation that existing design tokens were reused.
+20. Confirmation that no unnecessary manual styling was introduced.
+21. Confirmation that unrelated pages remain unchanged.
+22. Any pending backend integration requirements.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/interview` main page UI to match the attached approved Interview Preparation screenshot.**
+
+Preserve the original Interview Preparation architecture:
+
+**Interview Preparation → Interview Setup → Interview Session → Interview Result**
+
+Reuse the shared Learning Context already implemented in `/learn` and `/practice`.
+
+Support Category/Subcategory personalization, Learning Path switching, Subject selection and context-based Interview Questions.
+
+**Do not redesign Interview Setup, Interview Session or Interview Result.**
+
+Only make the minimum necessary internal data, state and routing changes required for compatibility with the new learning hierarchy.
+
+Preserve the existing theme, design tokens, reusable components, progress tracking, resources, preparation areas and navigation.
+
+Do not create duplicate routes, duplicate components, hardcoded styling, new UI libraries or backend/database integration.

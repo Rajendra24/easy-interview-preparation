@@ -1,0 +1,1518 @@
+# Task: Update Existing User Profile UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript application for personalized learning, practice tests, interview preparation, revision and performance tracking.
+
+The User App and Admin Panel are already implemented.
+
+We recently updated the following User App routes:
+
+- `/dashboard`
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+
+These routes now support the finalized content hierarchy:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Learning / Practice / Interview Content**
+
+### Current Task
+
+**UPDATE ONLY the existing User Profile page.**
+
+**Existing Route:** `/profile`
+
+**Task Type:** Existing UI Update / Enhancement
+
+**Reference Image:** Attach the latest approved updated Profile screenshot.
+
+### Primary Objective
+
+Enhance the existing Profile page with a dedicated **Learning Profile** tab.
+
+The Learning Profile should display:
+
+- User Category.
+- User Subcategory.
+- Active Learning Context.
+- Enrolled Learning Paths.
+- Learning Summary.
+- Learning Progress.
+- Achievements.
+
+### Strict Scope
+
+- Update only `/profile`.
+- Preserve the existing Profile page.
+- Add the new Learning Profile tab.
+- Reuse existing shared Learning Context data.
+- Reuse existing Category/Subcategory master data.
+- Reuse existing Learning Path enrollment data.
+- Reuse existing Progress components.
+- Preserve existing Profile tabs and their functionality.
+- Preserve existing application theme and reusable components.
+- Do not introduce backend/database integration.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Code
+
+Before making changes, inspect:
+
+1. Existing `/profile` route.
+2. Existing Profile page component.
+3. Existing Profile tabs.
+4. Existing Overview tab.
+5. Existing Edit Profile tab.
+6. Existing Change Password tab.
+7. Existing Preferences tab.
+8. Existing Profile Banner.
+9. Existing Personal Information card.
+10. Existing Learning Progress card.
+11. Existing Achievements card.
+12. Existing Study Preferences card.
+13. Existing Recent Activity card.
+14. Existing Profile summary cards.
+15. Existing authenticated layout.
+16. Existing Sidebar.
+17. Existing Header.
+18. Existing shared Learning Context component.
+19. Learning Context implementation in `/dashboard`.
+20. Learning Context implementation in `/learn`.
+21. Learning Context implementation in `/practice`.
+22. Learning Context implementation in `/interview`.
+23. Learning Context implementation in `/revision`.
+24. Learning Context implementation in `/progress`.
+25. Existing user profile/onboarding data.
+26. Existing Category/Subcategory master data.
+27. Existing Learning Path master data.
+28. Existing user enrollments.
+29. Existing Learning Path–Subject mappings.
+30. Existing Subject Master.
+31. Existing learning progress records.
+32. Existing practice test attempts.
+33. Existing achievement records.
+34. Existing theme tokens.
+35. Existing design system.
+36. Existing responsive breakpoints.
+
+### Important
+
+Inspect the actual project structure before implementation.
+
+Do not assume file paths or component names.
+
+Reuse existing code wherever possible.
+
+---
+
+## 3. Strict Route Protection
+
+### Route to Update
+
+`/profile`
+
+### Routes That Must Remain Unchanged
+
+- `/dashboard`
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+- `/settings`
+
+### Existing Inner Routes
+
+Do not modify:
+
+- Learn inner pages.
+- Practice Test Setup.
+- Practice Test Session.
+- Practice Test Result.
+- Interview Setup.
+- Interview Session.
+- Interview Result.
+- Weak Area Practice.
+- Topic Quick Revision.
+- Test History & Performance.
+
+### Strictly Avoid
+
+- Creating `/profile-new`.
+- Creating `/profile-v2`.
+- Creating duplicate Profile pages.
+- Renaming the existing route.
+- Changing authentication.
+- Modifying Admin Panel.
+- Modifying unrelated User App routes.
+
+---
+
+## 4. Mandatory Theme and Design System Rules
+
+The project already has a finalized design system.
+
+All changes must use the existing theme architecture.
+
+### Reuse Existing
+
+- Theme provider.
+- Semantic color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Responsive breakpoints.
+- Card components.
+- Button components.
+- Tab components.
+- Badge components.
+- Progress components.
+- Form components.
+- Icons.
+- Layout components.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL values.
+- Arbitrary font sizes.
+- New font families.
+- Inline styling.
+- Arbitrary spacing values.
+- Duplicate theme variables.
+- New UI libraries.
+- Unnecessary dependencies.
+- Duplicate shared components.
+
+### Styling Priority
+
+1. Existing reusable components.
+2. Existing component variants.
+3. Existing design-system tokens.
+4. Existing utility classes.
+5. Minimal scoped styling only when necessary.
+
+### Important
+
+The screenshot is a visual reference.
+
+Do not manually copy colors, font sizes or spacing values from the screenshot.
+
+Use the existing design system.
+
+---
+
+## 5. Preserve Existing Application Layout
+
+The authenticated User App already has a shared layout.
+
+### Sidebar
+
+Preserve:
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application branding.
+- Global search.
+- Theme switch.
+- Notifications.
+- User profile menu.
+- Responsive navigation.
+
+### Active Navigation
+
+Highlight **Profile** using the existing Sidebar active-state styling.
+
+### Important
+
+Do not redesign Sidebar or Header.
+
+---
+
+## 6. Updated Profile Page Structure
+
+Follow the attached approved screenshot.
+
+### Main Sections
+
+1. Breadcrumb and Page Header.
+2. Existing Profile Banner.
+3. Updated Profile Tabs.
+4. New Learning Profile tab content.
+5. Existing Overview tab content.
+6. Existing Edit Profile tab.
+7. Existing Change Password tab.
+8. Existing Preferences tab.
+
+### Important
+
+The attached screenshot shows the **Learning Profile tab selected**.
+
+Do not replace the existing Overview tab with the Learning Profile.
+
+Both must remain available.
+
+---
+
+## 7. Page Header
+
+### Breadcrumb
+
+`Dashboard / Profile`
+
+### Page Title
+
+**My Profile**
+
+### Description
+
+`Manage your account, track your learning journey, and update your preferences.`
+
+### Requirements
+
+- Reuse existing Breadcrumb component.
+- Reuse existing Page Header.
+- Preserve existing typography.
+- Preserve existing spacing.
+- Preserve responsive layout.
+
+---
+
+## 8. Preserve Existing Profile Banner
+
+Keep the existing Profile Banner.
+
+### Existing Elements
+
+- User Avatar.
+- Full Name.
+- Role/Goal.
+- User Type.
+- Joined Date.
+- Active Learning Path summary.
+
+### Example
+
+Name:
+
+Rajendra Kumar.
+
+Role:
+
+Frontend Developer.
+
+User Type:
+
+Working Professional.
+
+### Requirements
+
+- Reuse existing Profile Banner.
+- Display user information dynamically.
+- Preserve avatar editing behavior.
+- Preserve existing joined-date formatting.
+- Preserve existing responsive layout.
+
+### Important
+
+Do not hardcode the user's personal information.
+
+---
+
+## 9. Update Active Track in Profile Banner
+
+The previous Profile displayed a fixed JavaScript Beginner track.
+
+The updated Profile should display the current Learning Path.
+
+### Example
+
+**Frontend Development**
+
+Active Learning Path.
+
+### Requirements
+
+- Read the existing shared Learning Context.
+- Display the active Learning Path.
+- Reuse existing active-track UI.
+- Preserve existing navigation behavior.
+- Avoid hardcoded JavaScript Beginner.
+
+### Important
+
+Do not create a separate Profile-only Learning Path state.
+
+---
+
+## 10. Updated Profile Tabs
+
+The existing Profile has four tabs:
+
+1. Overview.
+2. Edit Profile.
+3. Change Password.
+4. Preferences.
+
+### New Requirement
+
+Add a fifth tab:
+
+**Learning Profile**
+
+### Final Tab Order
+
+1. Overview.
+2. Learning Profile.
+3. Edit Profile.
+4. Change Password.
+5. Preferences.
+
+### Requirements
+
+- Reuse existing Tabs component.
+- Preserve existing tab styling.
+- Preserve existing tab navigation.
+- Preserve keyboard accessibility.
+- Preserve responsive behavior.
+- Do not duplicate tab state.
+
+### Important
+
+The screenshot displays Learning Profile as the active tab for demonstration.
+
+Keep the existing default tab behavior unless the existing application has a reason to change it.
+
+---
+
+## 11. Learning Profile — New Tab
+
+### Tab Name
+
+**Learning Profile**
+
+### Heading
+
+**Learning Profile**
+
+### Description
+
+`Your learning background and enrolled learning paths.`
+
+### Main Sections
+
+1. Category.
+2. Subcategory.
+3. Active Learning Context.
+4. My Learning Paths.
+5. Learning Summary.
+6. Learning Progress.
+7. Achievements.
+
+### Header Action
+
+**Edit Learning Profile**
+
+### Important
+
+Follow the attached screenshot.
+
+---
+
+## 12. Category Card
+
+### Label
+
+**Category**
+
+### Example
+
+Working Professional.
+
+### Requirements
+
+- Read the user's selected Category.
+- Reuse existing Category Master.
+- Use the saved Category ID.
+- Display the Category name.
+- Reuse existing card styling.
+- Handle missing Category data.
+
+### Important
+
+Do not hardcode Working Professional.
+
+---
+
+## 13. Subcategory Card
+
+### Label
+
+**Subcategory**
+
+### Example
+
+Software Development.
+
+### Requirements
+
+- Read the user's selected Subcategory.
+- Reuse existing Subcategory Master.
+- Validate its Category relationship.
+- Display the Subcategory name.
+- Reuse existing card styling.
+- Handle missing Subcategory data.
+
+### Important
+
+Do not hardcode Software Development.
+
+---
+
+## 14. Category/Subcategory Personalization Rules
+
+Category and Subcategory are captured during signup/onboarding.
+
+### Requirements
+
+- Preserve the saved Category.
+- Preserve the saved Subcategory.
+- Use existing master data.
+- Use existing relationship mappings.
+- Allow exploring Learning Paths outside the signup Category.
+- Preserve existing enrollments.
+
+### Important
+
+Category/Subcategory should personalize recommendations.
+
+They must not permanently restrict user access to other Learning Paths.
+
+---
+
+## 15. Active Learning Context Card
+
+### Section Heading
+
+**Active Learning Context**
+
+### Description
+
+`Your currently selected learning context across the app.`
+
+### Example
+
+Learning Path:
+
+Frontend Development.
+
+Subject:
+
+JavaScript.
+
+### Status
+
+Active.
+
+### Requirements
+
+- Reuse existing shared Learning Context state.
+- Display the active Learning Path.
+- Display the selected Subject.
+- Display the Active badge.
+- Preserve existing state synchronization.
+- Use existing card components.
+
+### Important
+
+This is a read-only summary.
+
+Do not create duplicate Learning Path and Subject dropdowns inside Profile.
+
+---
+
+## 16. Active Learning Context Synchronization
+
+The active context must remain consistent with:
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+
+### Example
+
+If the user selects:
+
+Frontend Development → React
+
+on `/learn`, the Profile Learning Context should display:
+
+Frontend Development / React.
+
+### Requirements
+
+- Reuse existing shared state.
+- Use stable IDs.
+- Avoid stale selections.
+- Avoid duplicate local state.
+- Preserve historical progress.
+
+---
+
+## 17. My Learning Paths — New Section
+
+### Heading
+
+**My Learning Paths**
+
+### Description
+
+Display the user's enrolled Learning Paths.
+
+### Example
+
+Frontend Development.
+
+Full Stack Development.
+
+### Each Learning Path Card
+
+- Learning Path icon.
+- Learning Path name.
+- Mapped Subjects.
+- Enrollment status.
+- Navigation action.
+
+### Requirements
+
+- Reuse existing Learning Path master data.
+- Reuse existing user enrollments.
+- Reuse existing Learning Path–Subject mappings.
+- Preserve existing enrollment status.
+- Avoid duplicate Learning Path records.
+
+---
+
+## 18. My Learning Paths — Data Rules
+
+### Requirements
+
+- Display enrolled Learning Paths only.
+- Do not confuse recommended Paths with enrolled Paths.
+- Use stable Learning Path IDs.
+- Use valid Subject mappings.
+- Preserve historical enrollments.
+- Preserve learning progress.
+- Support multiple enrolled Paths.
+
+### Important
+
+Do not assume that the user can have only one Learning Path.
+
+---
+
+## 19. Learning Path Card Behavior
+
+Each Learning Path card should support existing navigation behavior.
+
+### Requirements
+
+- Display the Learning Path name.
+- Display a short Subject summary.
+- Display enrollment status.
+- Provide a navigation action.
+- Reuse existing route navigation.
+
+### Important
+
+If opening a Learning Path changes the active Learning Context, use the existing shared context action.
+
+Do not silently change context merely by rendering a card.
+
+---
+
+## 20. My Learning Paths — View All
+
+### Action
+
+**View All**
+
+### Requirements
+
+- Reuse an existing destination if available.
+- Preserve existing navigation conventions.
+- Do not create a new route unnecessarily.
+- Do not automatically enroll the user.
+- Do not change active context without user action.
+
+### Important
+
+If the project does not have a dedicated enrolled-paths route, use an existing appropriate Learning Path view or an in-page expanded list.
+
+---
+
+## 21. Learning Summary — Current Subject
+
+### Section Heading
+
+**Learning Summary**
+
+### Context Label
+
+**Current Subject**
+
+### Existing Summary Cards
+
+1. Topics.
+2. Practice Tests.
+3. Questions Practiced.
+4. Overall Score.
+
+### Requirements
+
+- Reuse existing Profile summary-card components.
+- Reuse existing progress calculations.
+- Use the active Learning Path and Subject.
+- Keep values consistent with `/progress`.
+- Preserve existing card styling.
+
+### Important
+
+Do not create separate calculation rules for Profile.
+
+---
+
+## 22. Topics Summary
+
+### Requirements
+
+- Use valid Topics mapped to the active Subject.
+- Use existing Topic completion records.
+- Avoid duplicate Topic counting.
+- Preserve existing completion rules.
+- Handle no Topic data.
+
+### Important
+
+Do not hardcode the screenshot's example Topic count.
+
+---
+
+## 23. Practice Tests Summary
+
+### Requirements
+
+- Use relevant Practice Test records.
+- Use existing completion logic.
+- Filter by active Learning Context.
+- Avoid duplicate counting.
+- Preserve existing metric definitions.
+
+### Important
+
+Do not mix available tests with completed attempts.
+
+---
+
+## 24. Questions Practiced Summary
+
+### Requirements
+
+- Use existing practice attempt records.
+- Count answered questions according to existing rules.
+- Preserve correct-answer tracking.
+- Avoid duplicate attempt counting.
+- Filter by relevant context.
+
+### Important
+
+Do not hardcode example values.
+
+---
+
+## 25. Overall Score Summary
+
+### Requirements
+
+- Reuse existing Overall Score calculation.
+- Use relevant completed attempts.
+- Preserve existing scoring rules.
+- Handle zero attempts.
+- Keep percentages within valid bounds.
+
+### Important
+
+Do not invent a new scoring formula.
+
+---
+
+## 26. Learning Progress Panel
+
+Preserve the existing Learning Progress component.
+
+### Existing Elements
+
+- Circular progress indicator.
+- Overall Progress percentage.
+- Topics Completed.
+- Tests Completed.
+- Questions Practiced.
+
+### Requirements
+
+- Reuse existing component.
+- Preserve existing visual design.
+- Use current Learning Context.
+- Keep values consistent with `/progress`.
+- Preserve existing progress calculation rules.
+
+### Important
+
+Do not create a duplicate Progress component.
+
+---
+
+## 27. Learning Progress Data Consistency
+
+### Requirements
+
+- Use existing Topic completion data.
+- Use existing Practice Test records.
+- Use existing question attempt data.
+- Respect current Learning Path and Subject.
+- Avoid contradictory totals.
+- Preserve historical progress.
+
+### Important
+
+Learning completion and test performance are different metrics.
+
+Do not combine them arbitrarily.
+
+---
+
+## 28. Achievements Panel
+
+Preserve the existing Achievements component.
+
+### Example Achievements
+
+- First Topic Completed.
+- 5 Practice Tests.
+- 70% Progress.
+
+### Requirements
+
+- Reuse existing Achievement cards.
+- Preserve existing icons.
+- Preserve earned-state styling.
+- Preserve existing achievement rules.
+- Preserve historical achievements.
+
+### Important
+
+Achievements may be user-level or context-specific depending on existing rules.
+
+Do not reset achievements when the user switches Subjects.
+
+---
+
+## 29. Edit Learning Profile Action
+
+### Button
+
+**Edit Learning Profile**
+
+### Expected Behavior
+
+Open the existing Edit Profile tab with the Learning Profile fields available.
+
+### Requirements
+
+- Reuse existing tab navigation.
+- Reuse existing form components.
+- Preserve existing validation.
+- Preserve existing profile editing behavior.
+- Avoid creating a duplicate edit page.
+
+### Important
+
+Do not create a new route for editing Learning Profile.
+
+---
+
+## 30. Edit Profile Tab — Minor Update
+
+Preserve the existing Edit Profile tab.
+
+### Existing Fields
+
+- Full Name.
+- Email.
+- Role/Goal.
+- Experience.
+- Other existing profile fields.
+
+### Add or Reuse
+
+- Category.
+- Subcategory.
+
+### Requirements
+
+- Reuse existing form layout.
+- Reuse existing form components.
+- Reuse existing validation.
+- Reuse existing mock profile state.
+- Preserve existing Save/Cancel behavior.
+
+### Important
+
+Do not remove existing profile fields.
+
+---
+
+## 31. Category Selector — Edit Profile
+
+### Requirements
+
+- Use existing Category Master.
+- Display current saved Category.
+- Allow valid Category selection if profile editing supports it.
+- Update Subcategory options.
+- Preserve existing profile data.
+
+### Important
+
+Do not automatically delete enrollments when Category changes.
+
+---
+
+## 32. Subcategory Selector — Edit Profile
+
+### Requirements
+
+- Use existing Subcategory Master.
+- Filter Subcategories by selected Category.
+- Prevent invalid Category/Subcategory combinations.
+- Preserve existing validation patterns.
+- Handle missing Subcategories.
+
+### Important
+
+If the Category changes, require a valid Subcategory before saving.
+
+Do not silently preserve an invalid Subcategory.
+
+---
+
+## 33. Profile Save Behavior
+
+This is a UI-first implementation.
+
+### Requirements
+
+- Reuse existing mock state.
+- Preserve existing Save behavior.
+- Preserve existing validation.
+- Update the Learning Profile display after saving.
+- Preserve unrelated profile fields.
+- Preserve existing enrollments.
+- Preserve historical learning progress.
+
+### Important
+
+Do not claim permanent server-side persistence unless the existing application actually provides it.
+
+---
+
+## 34. Change Password Tab
+
+### Decision
+
+**Preserve Existing UI.**
+
+### Requirements
+
+- Do not redesign.
+- Do not change form fields.
+- Do not change validation.
+- Do not modify authentication logic.
+- Do not introduce backend changes.
+- Preserve existing functionality.
+
+---
+
+## 35. Preferences Tab
+
+Preserve the existing Preferences tab.
+
+### Existing Preferences
+
+- Study Reminders.
+- Theme.
+- Language.
+- Default Topic.
+- Question Level.
+- Other existing preferences.
+
+### Requirements
+
+- Preserve existing UI.
+- Preserve existing controls.
+- Preserve existing theme behavior.
+- Preserve existing language settings.
+- Preserve existing question-level settings.
+
+### Important
+
+Do not redesign the Preferences tab.
+
+---
+
+## 36. Default Topic Preference
+
+The previous Profile used a fixed JavaScript Default Topic.
+
+The application now supports multiple Learning Paths and Subjects.
+
+### Recommended Behavior
+
+Use existing Learning Path and Subject preferences where supported.
+
+### Requirements
+
+- Inspect existing preference architecture.
+- Avoid hardcoded JavaScript-only options.
+- Use valid Learning Path–Subject mappings.
+- Preserve existing saved preferences.
+- Avoid conflicting defaults.
+
+### Important
+
+A default preference and the currently active Learning Context are not necessarily the same thing.
+
+Do not overwrite active context without user action.
+
+---
+
+## 37. Overview Tab
+
+### Decision
+
+**Preserve Existing Overview UI.**
+
+The Overview tab currently includes:
+
+- Summary Cards.
+- Personal Information.
+- Learning Progress.
+- Achievements.
+- Study Preferences.
+- Recent Activity.
+
+### Requirements
+
+- Preserve existing sections.
+- Preserve existing card layout.
+- Preserve existing navigation.
+- Preserve existing editing behavior.
+- Preserve existing recent activity.
+
+### Important
+
+Do not remove Overview content after adding Learning Profile.
+
+---
+
+## 38. Overview Data Alignment
+
+Where the existing Overview displays context-specific learning metrics:
+
+### Requirements
+
+- Reuse active Learning Context.
+- Reuse existing Progress calculations.
+- Avoid hardcoded JavaScript-only values.
+- Keep learning metrics consistent with Learning Profile.
+- Preserve global user-level data.
+
+### Important
+
+This is a data-binding alignment, not a visual redesign.
+
+---
+
+## 39. Existing Study Preferences
+
+Preserve the existing Study Preferences component.
+
+### Requirements
+
+- Reuse existing Theme preference.
+- Reuse existing Language preference.
+- Reuse existing Study Reminders.
+- Reuse existing Question Level.
+- Preserve current save behavior.
+- Preserve existing component styling.
+
+### Important
+
+Do not create duplicate preference state.
+
+---
+
+## 40. Recent Activity
+
+Preserve the existing Recent Activity section.
+
+### Requirements
+
+- Reuse existing activity records.
+- Preserve existing date formatting.
+- Preserve existing activity indicators.
+- Preserve existing View All action.
+- Preserve historical activity.
+
+### Important
+
+Recent Activity is user-level history.
+
+Do not delete or hide historical records merely because the user switches Learning Paths.
+
+---
+
+## 41. Shared Subject Master
+
+Subjects are reusable master records.
+
+### Example
+
+JavaScript may belong to:
+
+- Frontend Development.
+- Full Stack Development.
+- Web Development.
+
+### Requirements
+
+- Reuse existing Subject IDs.
+- Reuse Learning Path–Subject mappings.
+- Avoid duplicate Subject records.
+- Preserve active Learning Path context.
+- Preserve existing enrollment relationships.
+
+### Important
+
+Do not add a single `learningPathId` directly to the Subject Master if the existing architecture uses many-to-many mappings.
+
+---
+
+## 42. Initial Profile Loading
+
+When `/profile` loads:
+
+### Requirements
+
+- Load existing user profile.
+- Load saved Category/Subcategory.
+- Load enrolled Learning Paths.
+- Load active Learning Context.
+- Load current Subject metrics.
+- Load existing achievements.
+- Preserve existing default tab behavior.
+
+### Important
+
+Do not automatically enroll the user in a Learning Path.
+
+---
+
+## 43. Empty States
+
+Handle:
+
+### No Category
+
+`Your learning category has not been selected yet.`
+
+### No Subcategory
+
+`Choose a subcategory to personalize your learning profile.`
+
+### No Enrolled Learning Paths
+
+`You haven't enrolled in a Learning Path yet.`
+
+### No Active Learning Context
+
+`Select a Learning Path and Subject to begin.`
+
+### No Learning Progress
+
+`Start learning to track your progress.`
+
+### No Achievements
+
+`Your achievements will appear here as you progress.`
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Provide relevant actions.
+- Preserve page layout.
+- Avoid fabricated values.
+
+---
+
+## 44. Mock Data Architecture
+
+This remains a UI-first implementation.
+
+### Reuse Existing Data
+
+- User profile.
+- User onboarding data.
+- Category Master.
+- Subcategory Master.
+- Learning Path Master.
+- User enrollments.
+- Learning Path–Subject mappings.
+- Subject Master.
+- Learning progress.
+- Practice Test records.
+- Practice attempts.
+- Achievement records.
+- Existing preference data.
+- Existing activity data.
+
+### Important
+
+Do not create duplicate master datasets.
+
+Do not introduce backend/database integration.
+
+---
+
+## 45. State Management
+
+Reuse existing state management.
+
+### Required State
+
+- User profile.
+- Saved Category.
+- Saved Subcategory.
+- Enrolled Learning Paths.
+- Active Learning Path.
+- Active Subject.
+- Learning Summary.
+- Learning Progress.
+- Achievements.
+- Active Profile tab.
+- Existing profile edit state.
+
+### Requirements
+
+- Reuse shared context.
+- Use stable IDs.
+- Avoid duplicate global state.
+- Avoid unnecessary derived state.
+- Preserve historical records.
+
+---
+
+## 46. Desktop Layout
+
+Follow the attached screenshot.
+
+### Layout Order
+
+1. Profile Header.
+2. Profile Banner.
+3. Five Profile Tabs.
+4. Learning Profile Header.
+5. Category and Subcategory Cards.
+6. Active Learning Context and My Learning Paths.
+7. Learning Summary.
+8. Learning Progress and Achievements.
+
+### Requirements
+
+- Preserve existing Sidebar.
+- Preserve existing Header.
+- Preserve existing card styling.
+- Preserve existing typography.
+- Preserve existing spacing tokens.
+- Maintain a clean, balanced layout.
+
+---
+
+## 47. Tablet Layout
+
+### Requirements
+
+- Preserve existing tablet navigation.
+- Allow Profile tabs to wrap or scroll using existing patterns.
+- Stack Category/Subcategory cards when needed.
+- Adapt Active Context and Learning Paths.
+- Adapt summary cards.
+- Preserve readable progress components.
+- Avoid horizontal overflow.
+
+### Important
+
+Reuse existing responsive breakpoints.
+
+---
+
+## 48. Mobile Layout
+
+### Requirements
+
+- Preserve existing mobile navigation.
+- Keep Profile tabs accessible.
+- Stack Category/Subcategory cards.
+- Stack Active Context and Learning Paths.
+- Stack summary cards.
+- Preserve readable progress indicators.
+- Keep Edit Learning Profile accessible.
+- Preserve all existing actions.
+- Avoid horizontal scrolling.
+
+### Important
+
+Do not create a separate mobile Profile route.
+
+---
+
+## 49. Light and Dark Theme
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse semantic color tokens.
+- Reuse existing card variants.
+- Reuse existing form styling.
+- Reuse existing progress styling.
+- Preserve theme switching.
+- Maintain accessible contrast.
+
+### Important
+
+No hardcoded light-theme-only styles.
+
+---
+
+## 50. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible tabs.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible form labels.
+- Accessible progress values.
+- Correct button labels.
+- Sufficient contrast.
+- Responsive touch targets.
+
+### Important
+
+Preserve existing accessibility patterns.
+
+---
+
+## 51. Functional Testing Checklist
+
+### Route and Layout
+
+1. `/profile` loads successfully.
+2. Existing Sidebar remains unchanged.
+3. Existing Header remains unchanged.
+4. Profile menu is active.
+5. Profile Banner displays correctly.
+
+### Tabs
+
+6. Overview tab works.
+7. Learning Profile tab works.
+8. Edit Profile tab works.
+9. Change Password tab works.
+10. Preferences tab works.
+11. Existing default tab behavior is preserved.
+
+### Learning Profile
+
+12. Category displays correctly.
+13. Subcategory displays correctly.
+14. Active Learning Path displays correctly.
+15. Active Subject displays correctly.
+16. Active Context stays synchronized.
+17. Enrolled Learning Paths display correctly.
+18. Subject mappings display correctly.
+19. Enrollment badges display correctly.
+20. Learning Path navigation works.
+21. View All works.
+22. Edit Learning Profile works.
+
+### Learning Metrics
+
+23. Topics summary is accurate.
+24. Practice Tests summary is accurate.
+25. Questions Practiced is accurate.
+26. Overall Score is accurate.
+27. Learning Progress is accurate.
+28. Achievements display correctly.
+29. Values remain consistent with `/progress`.
+
+### Edit Profile
+
+30. Existing fields remain available.
+31. Category selector works.
+32. Subcategory selector works.
+33. Category/Subcategory validation works.
+34. Save behavior works.
+35. Cancel behavior works.
+36. Existing enrollments are preserved.
+37. Historical progress is preserved.
+
+### Existing Features
+
+38. Overview remains functional.
+39. Change Password remains functional.
+40. Preferences remain functional.
+41. Study Preferences remain functional.
+42. Recent Activity remains functional.
+43. Existing avatar behavior remains functional.
+
+### Responsive and Theme
+
+44. Desktop layout works.
+45. Tablet layout works.
+46. Mobile layout works.
+47. Light theme works.
+48. Dark theme works.
+49. Keyboard accessibility works.
+50. No horizontal overflow.
+
+### Regression
+
+51. `/dashboard` remains unchanged.
+52. `/learn` remains unchanged.
+53. `/practice` remains unchanged.
+54. `/interview` remains unchanged.
+55. `/revision` remains unchanged.
+56. `/progress` remains unchanged.
+57. `/settings` remains unchanged.
+58. Admin Panel remains unchanged.
+59. No TypeScript errors.
+60. Application builds successfully.
+
+---
+
+## 52. Final Verification
+
+Before completing, confirm:
+
+- Existing `/profile` route updated.
+- No duplicate Profile page created.
+- Attached screenshot followed.
+- Existing design system reused.
+- Existing theme tokens reused.
+- No hardcoded styling introduced.
+- Existing Profile Banner preserved.
+- Existing Overview preserved.
+- New Learning Profile tab added.
+- Existing Edit Profile preserved.
+- Existing Change Password preserved.
+- Existing Preferences preserved.
+- Category/Subcategory displays correctly.
+- Active Learning Context is synchronized.
+- Enrolled Learning Paths display correctly.
+- Learning Summary works.
+- Learning Progress works.
+- Achievements work.
+- Edit Learning Profile works.
+- Existing profile data is preserved.
+- Existing mock data reused.
+- Empty states work.
+- Responsive layout works.
+- Light/Dark theme works.
+- No backend/database integration introduced.
+- No unrelated routes modified.
+
+---
+
+## 53. Final Output Required
+
+After implementation, provide:
+
+1. Summary of `/profile` changes.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. New Learning Profile tab implementation.
+6. Category/Subcategory integration.
+7. Active Learning Context integration.
+8. Enrolled Learning Paths data mapping.
+9. Learning Summary calculation logic.
+10. Learning Progress integration.
+11. Achievement behavior.
+12. Edit Learning Profile behavior.
+13. Edit Profile Category/Subcategory validation.
+14. Existing Overview preservation confirmation.
+15. Existing Change Password preservation confirmation.
+16. Existing Preferences preservation confirmation.
+17. Responsive implementation summary.
+18. Light/Dark theme verification.
+19. Confirmation that existing design tokens were reused.
+20. Confirmation that no manual hardcoded styling was introduced.
+21. Confirmation that unrelated routes remain unchanged.
+22. Any future backend integration requirements.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/profile` page UI to match the attached approved Profile screenshot.**
+
+Add a dedicated **Learning Profile** tab while preserving the existing Overview, Edit Profile, Change Password and Preferences tabs.
+
+The new Learning Profile must display:
+
+- Category.
+- Subcategory.
+- Active Learning Context.
+- Enrolled Learning Paths.
+- Learning Summary.
+- Learning Progress.
+- Achievements.
+
+Reuse the existing shared Learning Context, Category/Subcategory master data, Learning Path enrollments, Subject mappings, progress calculations, theme tokens and reusable components.
+
+Do not redesign other Profile tabs.
+
+Do not modify other User App routes or Admin Panel pages.
+
+Do not create duplicate routes, duplicate components, hardcoded styling, new UI libraries or backend/database integration.

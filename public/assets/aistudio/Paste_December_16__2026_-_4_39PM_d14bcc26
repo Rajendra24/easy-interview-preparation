@@ -1,0 +1,1568 @@
+# Task: Implement Admin Add Interview Question UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing the **Easy Interview Preparation** application using Next.js, TypeScript, and the existing application design system.
+
+The learner-facing application and Admin Panel exist within the same Next.js project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 19 — Add Interview Question**.
+
+**Page Name:** Add Interview Question  
+**Image Reference:** `admin-interviews-add`  
+**Route:** `/admin/interviews/new`
+
+### Reference Materials
+
+1. Attached Add Interview Question UI screenshot — Primary visual design reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available in the project.
+3. `/admin/interviews` — Existing Interview Questions List.
+4. `/admin/questions/new` — Existing Add Practice Question page.
+5. `/admin/lessons/new` — Existing hierarchy selection and form patterns.
+6. Existing Admin Sidebar, Header, theme tokens, and reusable UI components.
+
+### Objective
+
+Build a professional, responsive, fully interactive **Add Interview Question** page.
+
+The page must allow administrators to create interview-preparation content with:
+
+- Valid content hierarchy.
+- Question text.
+- Difficulty level.
+- Publication status.
+- Detailed interview answer.
+- Optional tags and key concepts.
+- Estimated answer time.
+- Interview preparation visibility.
+- Featured question flag.
+- Live question preview.
+
+Use client-side mock data only.
+
+Do not implement backend APIs or database functionality.
+
+---
+
+## 2. Strict Existing Application Protection
+
+The following 18 Admin routes have been designed or implemented in the current workflow:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+15. `/admin/questions`
+16. `/admin/questions/new`
+17. `/admin/questions/[questionId]`
+18. `/admin/interviews`
+
+### Mandatory Rules
+
+- DO NOT rebuild the application.
+- DO NOT redesign completed Admin pages.
+- DO NOT modify learner-facing pages.
+- DO NOT change authentication or authorization.
+- DO NOT modify global CSS, Tailwind configuration, or existing theme architecture.
+- DO NOT replace the Admin Sidebar or Header.
+- DO NOT modify the Practice Questions module.
+- DO NOT change existing Category, Learning Path, or Subject master structures.
+- DO NOT introduce unnecessary dependencies.
+- DO NOT implement backend CRUD.
+- Reuse existing shared components.
+- Keep changes isolated to the Interview Questions module.
+- Preserve Light/Dark theme and responsive behavior.
+
+### Allowed Changes
+
+- Create `/admin/interviews/new`.
+- Add isolated Interview Question form components.
+- Reuse existing hierarchy selectors and rich-text editor.
+- Add or minimally extend Interview Question mock types.
+- Connect the Add Interview Question button from `/admin/interviews`.
+- Implement UI-only save and validation.
+
+---
+
+## 3. Interview Questions vs Practice Questions
+
+These are separate content modules.
+
+### Practice Questions
+
+Used for assessments and practice tests.
+
+Examples:
+
+- MCQ.
+- Multiple Select.
+- True / False.
+- Coding.
+- Output Based.
+
+Practice Questions may have answer options, correct answer selections, and test cases.
+
+### Interview Questions
+
+Used for interview preparation and conceptual understanding.
+
+Examples:
+
+- What is a closure in JavaScript?
+- Explain React Virtual DOM.
+- What is database indexing?
+- Explain dependency injection in Angular.
+- How would you design a URL shortener?
+
+Interview Questions require a descriptive answer rather than MCQ options.
+
+### Important
+
+Do not reuse Practice Question answer-option controls.
+
+Do not introduce MCQ or quiz behavior into Interview Questions.
+
+Interview Questions must remain a separate content model and dataset.
+
+---
+
+## 4. Content Hierarchy Architecture
+
+The application follows:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic**
+
+### Example
+
+Category: Working Professional  
+Subcategory: Software Development  
+Learning Path: Frontend Development  
+Subject: JavaScript  
+Section: JavaScript Basics  
+Topic: Variables & Scope
+
+### Architecture Rules
+
+1. Each Subcategory belongs to a Category.
+2. Each Learning Path belongs to a Subcategory.
+3. Subjects are reusable master records.
+4. A Subject can be assigned to multiple Learning Paths.
+5. Learning Path–Subject mappings must be respected.
+6. Sections belong to the appropriate Learning Path/Subject context.
+7. Topics belong to Sections.
+8. Interview Questions must reference a valid learning context.
+9. Difficulty is stored at the Interview Question level.
+
+### Important
+
+Do not duplicate Subject masters.
+
+Category and Subcategory should be derived through Learning Path when constructing the stored Question record.
+
+---
+
+## 5. Page Layout
+
+Use the existing Admin layout.
+
+### Sidebar
+
+Keep the existing navigation:
+
+- Dashboard
+- Categories
+- Learning Paths
+- Subjects
+- Lessons
+- Practice Questions
+- Interview Questions
+- Import Content
+- Review & Publish
+- Settings
+
+Highlight **Interview Questions**.
+
+### Header
+
+Reuse the existing:
+
+- Breadcrumb.
+- Theme toggle.
+- Notification icon.
+- Admin avatar.
+
+### Breadcrumb
+
+`Interview Questions > Add Interview Question`
+
+Clicking Interview Questions navigates to:
+
+`/admin/interviews`
+
+### Page Heading
+
+**Add Interview Question**
+
+### Subtitle
+
+`Create a new interview question with a detailed answer and explanation.`
+
+### Desktop Layout
+
+Use two columns.
+
+**Left Column:**
+
+1. Select Content Hierarchy.
+2. Question Details.
+3. Answer / Explanation.
+4. Additional Information.
+5. Form Actions.
+
+**Right Column:**
+
+1. Live Preview.
+2. Question Type Info.
+3. Key Guidelines.
+
+Follow the attached screenshot's visual layout.
+
+---
+
+## 6. Visual Design Requirements
+
+Use the existing Admin design system.
+
+### Design Style
+
+- Clean professional interface.
+- White/light-blue background.
+- Rounded cards.
+- Thin blue-gray borders.
+- Subtle shadows.
+- Blue primary buttons.
+- Consistent spacing.
+- Clear typography.
+- Compact form controls.
+- Blue numbered section indicators.
+- Existing Sidebar and Header.
+
+### Important
+
+The screenshot is the primary visual reference.
+
+Do not copy screenshot content as hardcoded application state.
+
+Use real form state and existing mock datasets.
+
+---
+
+## 7. Section 1 — Select Content Hierarchy
+
+Card Title:
+
+**1. Select Content Hierarchy**
+
+Description:
+
+`Choose the category, learning path, subject, section and topic for this question.`
+
+Display six required dropdowns.
+
+### First Row
+
+- Category *
+- Subcategory *
+- Learning Path *
+
+### Second Row
+
+- Subject *
+- Section *
+- Topic *
+
+### Default State
+
+All dropdowns initially show placeholders:
+
+- Select Category.
+- Select Subcategory.
+- Select Learning Path.
+- Select Subject.
+- Select Section.
+- Select Topic.
+
+Do not automatically select a hierarchy unless valid context is passed from another page.
+
+### Requirements
+
+- All six fields required.
+- Use existing master datasets.
+- Use stable record IDs.
+- Disable dependent dropdowns until their parent is selected.
+- Prevent invalid combinations.
+- Display useful empty states.
+- Support keyboard navigation.
+
+---
+
+## 8. Cascading Hierarchy Behavior
+
+### Category Change
+
+Reset:
+
+- Subcategory.
+- Learning Path.
+- Subject.
+- Section.
+- Topic.
+
+### Subcategory Change
+
+Reset:
+
+- Learning Path.
+- Subject.
+- Section.
+- Topic.
+
+### Learning Path Change
+
+Reset:
+
+- Subject.
+- Section.
+- Topic.
+
+### Subject Change
+
+Reset:
+
+- Section.
+- Topic.
+
+### Section Change
+
+Reset:
+
+- Topic.
+
+### Topic Change
+
+Update the selected Question context.
+
+### Validation
+
+Before saving, verify:
+
+- Subcategory belongs to selected Category.
+- Learning Path belongs to selected Subcategory.
+- Subject is mapped to selected Learning Path.
+- Section belongs to selected context.
+- Topic belongs to selected Section.
+
+### Important
+
+Changing hierarchy must not erase Question Text, Answer, Tags, or Additional Information.
+
+---
+
+## 9. Section 2 — Question Details
+
+Card Title:
+
+**2. Question Details**
+
+Fields:
+
+1. Difficulty Level.
+2. Status.
+3. Question Text.
+
+### Layout
+
+First row:
+
+- Difficulty Level.
+- Status.
+
+Second row:
+
+- Full-width Question Text.
+
+---
+
+## 10. Difficulty Level
+
+Label:
+
+**Difficulty Level \***
+
+Options:
+
+- Beginner.
+- Intermediate.
+- Advanced.
+
+Default:
+
+**Beginner**
+
+### Badge Colors
+
+- Beginner: Green.
+- Intermediate: Amber/Orange.
+- Advanced: Red.
+
+### Requirements
+
+- Required.
+- Update Live Preview.
+- Use the same difficulty values as Interview Questions List.
+- Keep difficulty as a Question-level property.
+- Do not modify Subject or Learning Path masters.
+
+---
+
+## 11. Question Status
+
+Label:
+
+**Status \***
+
+Options:
+
+- Draft.
+- In Review.
+- Published.
+- Archived.
+
+Default:
+
+**Draft**
+
+### Requirements
+
+- Required.
+- Update Live Preview.
+- Reuse existing status badges.
+- Do not implement real publishing.
+- Preserve consistent status identifiers.
+
+### Suggested Type
+
+```typescript
+type ContentStatus =
+  | "draft"
+  | "in_review"
+  | "published"
+  | "archived";
+```
+
+---
+
+## 12. Question Text
+
+Label:
+
+**Question Text \***
+
+Placeholder:
+
+`Enter the interview question here...`
+
+### Requirements
+
+- Required.
+- Minimum 10 meaningful characters.
+- Maximum 500 characters.
+- Trim whitespace for validation.
+- Show live character counter.
+- Display inline errors.
+- Update Live Preview as the user types.
+- Preserve line breaks.
+- Support accessible keyboard input.
+
+### Character Counter
+
+Default:
+
+`0 / 500`
+
+### Example
+
+`Explain the difference between let, const and var in JavaScript.`
+
+### Important
+
+The Question Text field is for the interview question itself, not its answer.
+
+---
+
+## 13. Section 3 — Answer / Explanation
+
+Card Title:
+
+**3. Answer / Explanation \***
+
+Description:
+
+`Provide a clear and detailed answer for interview preparation.`
+
+### Editor Placeholder
+
+`Write a clear and detailed answer. You can include concepts, examples, code (if needed), and key points...`
+
+### Requirements
+
+- Rich-text editor.
+- Maximum 5,000 characters.
+- Live character counter.
+- Preserve formatting.
+- Support multiline content.
+- Support conceptual explanations.
+- Support code examples.
+- Support lists and structured answers.
+- Update Live Preview.
+- Display inline validation errors.
+- Reuse the existing rich-text editor wherever possible.
+
+### Toolbar
+
+Use functional controls:
+
+- Paragraph.
+- Bold.
+- Italic.
+- Underline.
+- Inline Code.
+- Bullet List.
+- Numbered List.
+- Text Alignment.
+- Insert Link.
+- Expand Editor.
+
+### Important
+
+Do not display nonfunctional toolbar controls.
+
+Do not install a new rich-text editor dependency unless the project already uses it or there is a strong technical need.
+
+Avoid unsafe unsanitized HTML.
+
+---
+
+## 14. Answer Validation
+
+The Answer field is required for a complete Interview Question.
+
+### Complete Question Validation
+
+For Published or In Review:
+
+- Answer must not be empty.
+- Minimum 30 meaningful characters.
+- Maximum 5,000 characters.
+- Rich-text-only whitespace must not count as meaningful content.
+- HTML tags must not count toward meaningful text length.
+
+### Draft Handling
+
+If the existing Admin architecture allows incomplete Draft records:
+
+- Permit incomplete Answer content for Draft.
+- Still require valid hierarchy and meaningful Question Text.
+- Do not allow incomplete Questions to be Published.
+
+### Error Messages
+
+Empty Answer:
+
+`Please enter an answer or explanation.`
+
+Answer too short:
+
+`The answer must contain at least 30 meaningful characters.`
+
+Answer too long:
+
+`The answer cannot exceed 5,000 characters.`
+
+### Important
+
+Use the same Draft completeness policy across Add and Edit Interview Question pages.
+
+---
+
+## 15. Rich-Text Content Safety
+
+The Answer editor may contain formatted text and code snippets.
+
+### Requirements
+
+- Preserve valid formatting.
+- Escape or sanitize untrusted HTML.
+- Do not render unsafe scripts.
+- Do not execute embedded code.
+- Do not automatically fetch external URLs.
+- Do not embed untrusted iframes.
+- Keep preview rendering safe.
+- Store editor content in a consistent format.
+
+### Preferred Approach
+
+Reuse the project's existing rich-text content representation.
+
+Do not introduce an incompatible editor data format.
+
+---
+
+## 16. Section 4 — Additional Information
+
+Card Title:
+
+**4. Additional Information (Optional)**
+
+Fields:
+
+1. Key Concepts / Tags.
+2. Estimated Answer Time.
+3. Include in Interview Preparation.
+4. Mark as Featured.
+
+### Layout
+
+Desktop:
+
+Two columns.
+
+Left:
+
+Tags input.
+
+Right:
+
+Estimated Answer Time and checkboxes.
+
+Mobile:
+
+Stack fields vertically.
+
+---
+
+## 17. Key Concepts / Tags
+
+Label:
+
+**Key Concepts / Tags**
+
+Placeholder:
+
+`Add tags (e.g. React, Virtual DOM, Performance)...`
+
+Helper:
+
+`Press Enter to add a tag`
+
+### Requirements
+
+- Optional.
+- Maximum 10 tags.
+- Add tag on Enter.
+- Display tags as removable chips.
+- Remove tags using close icons.
+- Trim whitespace.
+- Prevent empty tags.
+- Prevent case-insensitive duplicates.
+- Preserve stable ordering.
+- Allow keyboard removal.
+- Show live tag counter.
+
+### Counter
+
+`0 / 10`
+
+### Example Tags
+
+- JavaScript
+- ES6
+- Scope
+- Variables
+
+### Important
+
+Tags should describe relevant concepts and keywords.
+
+Do not automatically create new Subject records from tags.
+
+---
+
+## 18. Estimated Answer Time
+
+Label:
+
+**Estimated Answer Time**
+
+Default:
+
+**1–2 minutes**
+
+### Suggested Options
+
+- Less than 1 minute.
+- 1–2 minutes.
+- 3–5 minutes.
+- 5–10 minutes.
+- More than 10 minutes.
+
+### Requirements
+
+- Optional.
+- Use a dropdown.
+- Store a stable internal value.
+- Display a human-readable label.
+- Keep consistent with the Interview Question model.
+
+### Suggested Type
+
+```typescript
+type EstimatedAnswerTime =
+  | "under_1_min"
+  | "1_2_min"
+  | "3_5_min"
+  | "5_10_min"
+  | "over_10_min";
+```
+
+---
+
+## 19. Include in Interview Preparation
+
+Label:
+
+**Include in Interview Preparation**
+
+Default:
+
+Checked.
+
+### Requirements
+
+- Functional checkbox.
+- Controlled form state.
+- Determines whether the Question is eligible for the Interview Preparation content module.
+- Does not modify learner-facing pages.
+- Does not trigger backend publishing.
+
+### Important
+
+The checkbox is a metadata flag only during the UI-first phase.
+
+---
+
+## 20. Mark as Featured
+
+Label:
+
+**Mark as Featured**
+
+Default:
+
+Unchecked.
+
+### Requirements
+
+- Functional checkbox.
+- Controlled form state.
+- Store as an optional boolean.
+- Do not automatically promote content in learner-facing pages.
+- Do not implement recommendation algorithms.
+
+### Important
+
+Featured status is separate from publication status.
+
+A Draft Question marked Featured must not be treated as Published.
+
+---
+
+## 21. Right Panel — Live Preview
+
+Card Title:
+
+**Live Preview**
+
+Create a dynamic Interview Question preview matching the screenshot.
+
+### Default State
+
+Badges:
+
+- Interview.
+- Beginner.
+- Draft.
+
+Question placeholder:
+
+`Q. Your interview question will appear here...`
+
+Answer accordion:
+
+**Answer**
+
+Placeholder:
+
+`Your detailed answer will be shown here...`
+
+### Requirements
+
+- Update when Question Text changes.
+- Update when Difficulty changes.
+- Update when Status changes.
+- Update when Answer changes.
+- Use safe rich-text rendering.
+- Preserve formatting.
+- Support an expandable/collapsible Answer section.
+- Display an Interview badge.
+- Keep the preview visually consistent with the screenshot.
+
+### Important
+
+This is an Admin preview only.
+
+Do not implement learner submission or grading.
+
+---
+
+## 22. Live Preview Interaction
+
+### Answer Accordion
+
+The Answer section should:
+
+- Expand when clicked.
+- Collapse when clicked.
+- Show formatted answer content.
+- Preserve line breaks.
+- Display code blocks appropriately.
+- Remain keyboard accessible.
+
+### Preview Behavior
+
+- Preview must update immediately.
+- Empty fields show placeholders.
+- Difficulty and Status badges update dynamically.
+- Do not reveal unrelated content.
+- Do not execute code or external scripts.
+
+### Responsive Behavior
+
+On mobile, the preview should appear below the form or follow the existing Admin mobile layout pattern.
+
+---
+
+## 23. Right Panel — Question Type Info
+
+Card Title:
+
+**Question Type Info**
+
+Display:
+
+**Interview Question**
+
+Description:
+
+`Conceptual or experience-based questions used in real interviews. Provide a clear, detailed and practical answer with examples, best practices and key points.`
+
+### Requirements
+
+- Use the existing icon system.
+- Display a purple or blue informational icon.
+- Match screenshot styling.
+- Informational only.
+- No unnecessary navigation.
+
+### Important
+
+Do not add a Question Type selector to this page.
+
+This page creates Interview Questions only.
+
+---
+
+## 24. Right Panel — Key Guidelines
+
+Card Title:
+
+**Key Guidelines**
+
+Display:
+
+1. Select the correct hierarchy (Category → Topic).
+2. Write a clear and concise interview question (max 500 characters).
+3. Provide a detailed and easy-to-understand answer with examples if possible.
+4. Add relevant tags/keywords (optional).
+5. Choose an appropriate difficulty level.
+6. Set the initial status (Draft, In Review, or Published).
+
+### Requirements
+
+- Green check icons.
+- Compact readable text.
+- Match screenshot card styling.
+- Support Light/Dark theme.
+- No unnecessary interactions.
+
+---
+
+## 25. Form Actions
+
+At the bottom, display three actions.
+
+### Back to Interview Questions
+
+Button:
+
+**Back to Interview Questions**
+
+Navigate to:
+
+`/admin/interviews`
+
+### Cancel
+
+Button:
+
+**Cancel**
+
+Behavior:
+
+- Discard unsaved form state.
+- Navigate to `/admin/interviews`.
+- Do not modify existing Interview Question records.
+
+### Save Interview Question
+
+Primary button:
+
+**Save Interview Question**
+
+### Requirements
+
+- Validate before saving.
+- Show inline errors.
+- Focus the first invalid field where practical.
+- Prevent duplicate submissions.
+- Preserve form values after validation failure.
+- Show accurate UI-only feedback.
+- Navigate only when the save behavior supports it.
+
+---
+
+## 26. Complete Validation Rules
+
+### Hierarchy
+
+All six fields required.
+
+All relationships must be valid.
+
+### Difficulty
+
+Required.
+
+### Status
+
+Required.
+
+### Question Text
+
+- Required.
+- Minimum 10 meaningful characters.
+- Maximum 500 characters.
+
+### Answer
+
+For complete Questions:
+
+- Required.
+- Minimum 30 meaningful characters.
+- Maximum 5,000 characters.
+
+### Tags
+
+- Optional.
+- Maximum 10.
+- No empty tags.
+- No case-insensitive duplicates.
+
+### Estimated Answer Time
+
+Must match a supported option when provided.
+
+### Checkboxes
+
+Must store boolean values.
+
+### Draft Handling
+
+Allow incomplete Answer content only when permitted by the existing Draft policy.
+
+### Published Status
+
+Do not allow an incomplete Question to be Published.
+
+---
+
+## 27. Suggested TypeScript Models
+
+Reuse existing project models wherever available.
+
+### Difficulty
+
+```typescript
+type QuestionDifficulty =
+  | "beginner"
+  | "intermediate"
+  | "advanced";
+```
+
+### Status
+
+```typescript
+type ContentStatus =
+  | "draft"
+  | "in_review"
+  | "published"
+  | "archived";
+```
+
+### Estimated Answer Time
+
+```typescript
+type EstimatedAnswerTime =
+  | "under_1_min"
+  | "1_2_min"
+  | "3_5_min"
+  | "5_10_min"
+  | "over_10_min";
+```
+
+### Add Interview Question Form
+
+```typescript
+interface AddInterviewQuestionForm {
+  categoryId: string;
+  subcategoryId: string;
+  learningPathId: string;
+  subjectId: string;
+  sectionId: string;
+  topicId: string;
+
+  difficulty: QuestionDifficulty;
+  status: ContentStatus;
+
+  questionText: string;
+  answer: string;
+
+  tags: string[];
+  estimatedAnswerTime: EstimatedAnswerTime;
+
+  includeInInterviewPreparation: boolean;
+  isFeatured: boolean;
+}
+```
+
+### Interview Question Record
+
+```typescript
+interface InterviewQuestion {
+  id: string;
+
+  questionText: string;
+  answer: string;
+
+  learningPathId: string;
+  subjectId: string;
+  sectionId: string;
+  topicId: string;
+
+  difficulty: QuestionDifficulty;
+  status: ContentStatus;
+
+  tags: string[];
+  estimatedAnswerTime?: EstimatedAnswerTime;
+
+  includeInInterviewPreparation: boolean;
+  isFeatured: boolean;
+
+  createdAt: string;
+  updatedAt: string;
+}
+```
+
+### Important
+
+The form may maintain Category and Subcategory for cascading selection.
+
+The Interview Question record should derive Category and Subcategory through Learning Path.
+
+Do not duplicate hierarchy data unnecessarily.
+
+Do not modify Practice Question models.
+
+---
+
+## 28. Mock Data Architecture
+
+Inspect existing datasets:
+
+- Categories.
+- Subcategories.
+- Learning Paths.
+- Subjects.
+- Learning Path–Subject mappings.
+- Sections.
+- Topics.
+- Interview Questions.
+
+### Requirements
+
+- Reuse existing IDs.
+- Reuse existing mappings.
+- Keep Interview Questions separate from Practice Questions.
+- Do not duplicate Subjects.
+- Use consistent field names.
+- Use one source of truth where possible.
+- Preserve existing Interview Questions List mock records.
+- Avoid changing completed Admin modules.
+
+---
+
+## 29. Mock Save Behavior
+
+This phase is UI-only.
+
+### If Shared Client-Side Mock State Exists
+
+On valid Save:
+
+1. Generate a unique mock Interview Question ID.
+2. Create the Interview Question record.
+3. Store valid hierarchy references.
+4. Store Difficulty.
+5. Store Status.
+6. Store Question Text.
+7. Store Answer.
+8. Store Tags.
+9. Store Estimated Answer Time.
+10. Store Include in Interview Preparation flag.
+11. Store Featured flag.
+12. Set mock Created At and Updated At timestamps.
+13. Add the record to the mock Interview Question dataset.
+14. Navigate to `/admin/interviews` if consistent with the existing application.
+15. Display accurate UI-only feedback.
+
+### If No Shared Mock State Exists
+
+Validate the form and show:
+
+`Interview question validated successfully (UI demo — not saved permanently).`
+
+Do not claim the Question was permanently saved.
+
+### Important
+
+No backend APIs.
+
+No database operations.
+
+No real publishing.
+
+---
+
+## 30. Integration with Interview Questions List
+
+Existing route:
+
+`/admin/interviews`
+
+### Requirements
+
+- Connect the Add Interview Question button to `/admin/interviews/new`.
+- Preserve existing Interview Questions List design.
+- Preserve search.
+- Preserve filters.
+- Preserve sorting.
+- Preserve pagination.
+- Preserve List/Grid view.
+- Preserve existing mock records.
+- Do not implement Edit Interview Question in this task.
+
+### Future Route
+
+`/admin/interviews/[questionId]`
+
+This will be implemented separately.
+
+---
+
+## 31. Responsive Design
+
+Support:
+
+- Desktop: 1440px and above.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 375px and 430px.
+
+### Desktop
+
+Two-column layout:
+
+Left:
+
+- Form sections.
+
+Right:
+
+- Live Preview.
+- Question Type Info.
+- Key Guidelines.
+
+### Tablet
+
+- Reduce column widths where appropriate.
+- Stack panels when necessary.
+- Maintain readable controls.
+
+### Mobile
+
+Single-column layout.
+
+### Requirements
+
+- Hierarchy dropdowns stack.
+- Difficulty and Status controls stack.
+- Question Text uses full width.
+- Rich-text editor remains usable.
+- Tags input remains accessible.
+- Estimated Answer Time remains readable.
+- Preview stacks below form.
+- Action buttons remain accessible.
+- No page-level horizontal overflow.
+
+---
+
+## 32. Light and Dark Theme
+
+Reuse the existing theme system.
+
+### Requirements
+
+- Use existing theme tokens.
+- Do not create a separate theme architecture.
+- Support Light/Dark mode for all cards, inputs, dropdowns, editors, badges, chips, and buttons.
+- Maintain adequate contrast.
+- Preserve existing theme toggle.
+- Follow the screenshot as the Light Theme reference.
+
+---
+
+## 33. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Associated labels.
+- Required field indicators.
+- Keyboard-operable dropdowns.
+- Accessible checkboxes.
+- Accessible tag removal controls.
+- Visible focus states.
+- Screen-reader-friendly validation errors.
+- Accessible rich-text editor controls.
+- Accessible Answer accordion.
+- Proper button labels.
+- Sufficient color contrast.
+
+Do not rely only on color for Status or Difficulty.
+
+---
+
+## 34. Component Reuse
+
+Prefer existing components such as:
+
+- AdminPageHeader.
+- AdminFormSection.
+- AdminHierarchySelector.
+- AdminFilterSelect.
+- AdminRichTextEditor.
+- DifficultyBadge.
+- StatusBadge.
+- TagInput.
+- InterviewQuestionPreview.
+- EmptyState.
+- AdminFormActions.
+
+These are suggested responsibilities, not mandatory file names.
+
+### Requirements
+
+- Reuse components before creating new ones.
+- Avoid duplicating hierarchy logic.
+- Avoid duplicating validation utilities.
+- Avoid unnecessary dependencies.
+- Keep components maintainable.
+- Use stable React keys.
+- Preserve existing application patterns.
+
+---
+
+## 35. UI-First Scope Restrictions
+
+### Allowed
+
+- Client-side mock data.
+- Form state.
+- Cascading hierarchy.
+- Difficulty and Status selectors.
+- Question Text editor.
+- Rich-text Answer editor.
+- Tags.
+- Estimated Answer Time.
+- Checkboxes.
+- Live Preview.
+- Validation.
+- UI-only Save.
+- Navigation.
+- Responsive design.
+- Light/Dark theme.
+
+### Not Allowed
+
+- Backend APIs.
+- Database CRUD.
+- Authentication changes.
+- Real publishing.
+- AI-generated interview answers.
+- AI answer evaluation.
+- Automatic grading.
+- File uploads.
+- New global state architecture.
+- Unnecessary editor dependencies.
+- Learner-facing modifications.
+- Edit Interview Question page.
+- Import Content pages.
+- Review & Publish pages.
+
+---
+
+## 36. Functional Testing Checklist
+
+### Test 1 — Route
+
+Open `/admin/interviews/new`.
+
+Verify the page loads.
+
+### Test 2 — Sidebar
+
+Verify Interview Questions is highlighted.
+
+### Test 3 — Hierarchy
+
+Select Category → Subcategory → Learning Path → Subject → Section → Topic.
+
+Verify valid cascading behavior.
+
+### Test 4 — Hierarchy Reset
+
+Change Category.
+
+Verify downstream selections reset.
+
+### Test 5 — Difficulty
+
+Change Beginner to Advanced.
+
+Verify Live Preview updates.
+
+### Test 6 — Status
+
+Change Draft to In Review.
+
+Verify Live Preview updates.
+
+### Test 7 — Question Text
+
+Enter a Question.
+
+Verify character counter and preview.
+
+### Test 8 — Answer
+
+Enter a detailed Answer.
+
+Verify editor state and preview.
+
+### Test 9 — Answer Accordion
+
+Expand and collapse Answer in Live Preview.
+
+### Test 10 — Tags
+
+Add multiple tags.
+
+Verify chips and counter.
+
+### Test 11 — Duplicate Tags
+
+Attempt to add the same tag with different capitalization.
+
+Verify duplicate prevention.
+
+### Test 12 — Remove Tag
+
+Remove a tag.
+
+Verify state updates.
+
+### Test 13 — Estimated Answer Time
+
+Change selected duration.
+
+Verify value is retained.
+
+### Test 14 — Interview Preparation Flag
+
+Toggle checkbox.
+
+Verify state updates.
+
+### Test 15 — Featured Flag
+
+Toggle checkbox.
+
+Verify state updates.
+
+### Test 16 — Validation
+
+Attempt to save invalid form data.
+
+Verify inline errors.
+
+### Test 17 — Draft
+
+Verify the existing Draft completeness policy.
+
+### Test 18 — Published
+
+Attempt to publish an incomplete Question.
+
+Verify validation prevents it.
+
+### Test 19 — Save
+
+Save a valid Question.
+
+Verify accurate UI-only feedback.
+
+### Test 20 — Cancel
+
+Verify unsaved data is discarded.
+
+### Test 21 — Back Navigation
+
+Verify Back to Interview Questions works.
+
+### Test 22 — Responsive
+
+Test desktop, tablet, and mobile.
+
+### Test 23 — Theme
+
+Verify Light/Dark mode.
+
+### Test 24 — Existing Pages
+
+Verify all existing Admin pages remain unchanged.
+
+### Test 25 — Learner Application
+
+Verify learner-facing pages remain unchanged.
+
+---
+
+## 37. Final Verification
+
+Before completing, confirm:
+
+- `/admin/interviews/new` works.
+- Correct breadcrumb and page title.
+- Interview Questions sidebar active.
+- Six hierarchy dropdowns work.
+- Cascading hierarchy works.
+- Invalid hierarchy combinations prevented.
+- Difficulty selector works.
+- Status selector works.
+- Question Text validation works.
+- Answer editor works.
+- Rich-text toolbar controls work.
+- Answer validation works.
+- Tags input works.
+- Duplicate tags prevented.
+- Tag counter works.
+- Estimated Answer Time works.
+- Interview Preparation checkbox works.
+- Featured checkbox works.
+- Live Preview updates.
+- Answer accordion works.
+- Question Type Info renders.
+- Key Guidelines render.
+- Save validation works.
+- Mock Save feedback is accurate.
+- Cancel works.
+- Back navigation works.
+- Responsive design works.
+- Light/Dark theme works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- Existing Admin pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output Required
+
+After implementation, provide:
+
+1. Implementation summary.
+2. Created files.
+3. Modified files.
+4. Confirmation of hierarchy validation.
+5. Confirmation of Question Text and Answer editors.
+6. Confirmation of Tags and Additional Information.
+7. Confirmation of Live Preview.
+8. Confirmation of Save validation.
+9. Confirmation of integration with Interview Questions List.
+10. Confirmation that existing Admin pages remain unchanged.
+11. Any limitations or pending functionality.
+
+**Implement ONLY Page 19 — Add Interview Question at `/admin/interviews/new`. Do not implement the Edit Interview Question page yet.**

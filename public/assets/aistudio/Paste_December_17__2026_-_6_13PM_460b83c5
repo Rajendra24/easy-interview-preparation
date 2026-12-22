@@ -1,0 +1,1727 @@
+# Task: Implement Admin Import Content UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing the **Easy Interview Preparation** application using Next.js, TypeScript, and the existing application design system.
+
+The learner-facing application and Admin Panel exist within the same Next.js project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 21 — Import Content**.
+
+**Page Name:** Import Content  
+**Image Reference:** `admin-import-content`  
+**Route:** `/admin/import`
+
+### Reference Materials
+
+1. Attached Import Content UI screenshot — Primary visual reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available.
+3. `/admin/lessons` — Existing Lessons List.
+4. `/admin/questions` — Existing Practice Questions List.
+5. `/admin/interviews` — Existing Interview Questions List.
+6. Existing hierarchy selectors and Admin design components.
+7. Existing Admin Sidebar, Header, theme tokens, and mock data utilities.
+
+### Objective
+
+Build a professional, responsive, fully interactive **Import Content** page for bulk learning-content imports.
+
+The page must support:
+
+- Content Type selection.
+- CSV/XLSX/JSON file selection.
+- Drag-and-drop upload.
+- Downloadable sample templates.
+- Six-level hierarchy mapping.
+- File parsing and validation.
+- Row-wise content preview.
+- Validation errors and warnings.
+- Import Summary statistics.
+- Save Draft.
+- Start Import.
+- Import History navigation.
+
+**Important:** This is a UI-first implementation using local mock/client-side behavior. Do not implement backend imports or database writes.
+
+---
+
+## 2. Strict Existing Application Protection
+
+The following 20 Admin pages are already completed:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+15. `/admin/questions`
+16. `/admin/questions/new`
+17. `/admin/questions/[questionId]`
+18. `/admin/interviews`
+19. `/admin/interviews/new`
+20. `/admin/interviews/[questionId]`
+
+### Mandatory Rules
+
+- DO NOT rebuild the application.
+- DO NOT redesign completed Admin pages.
+- DO NOT modify learner-facing pages.
+- DO NOT change authentication or authorization.
+- DO NOT modify global CSS or Tailwind configuration.
+- DO NOT replace the existing Admin Sidebar or Header.
+- DO NOT modify Category, Learning Path, Subject, Lesson, Practice Question, or Interview Question master structures.
+- DO NOT implement backend APIs.
+- DO NOT implement database imports.
+- DO NOT install unnecessary dependencies.
+- Reuse existing shared components.
+- Keep changes isolated to the Import Content module.
+- Preserve responsive design and Light/Dark theme support.
+
+### Allowed Changes
+
+- Create `/admin/import`.
+- Create isolated Import Content UI components.
+- Add client-side file selection and parsing.
+- Add mock validation logic.
+- Add local draft state.
+- Add sample templates.
+- Add minimal navigation integration.
+
+---
+
+## 3. Import Content Architecture
+
+This module must support three content types:
+
+1. Lessons.
+2. Practice Questions.
+3. Interview Questions.
+
+### Lessons
+
+Used for learning content.
+
+Examples:
+
+- JavaScript Basics.
+- React Hooks.
+- Database Indexing.
+
+### Practice Questions
+
+Used for practice tests and assessments.
+
+Supported types:
+
+- MCQ.
+- Multiple Select.
+- True / False.
+- Coding.
+- Output Based.
+
+### Interview Questions
+
+Used for interview preparation.
+
+Examples:
+
+- Explain JavaScript closures.
+- What is the Virtual DOM?
+- Explain database indexing.
+
+Interview Questions use descriptive answers, not MCQ answer options.
+
+### Important
+
+Each content type must use its own validation schema.
+
+Do not force all content types into one incompatible structure.
+
+---
+
+## 4. Page Layout
+
+Reuse the existing Admin layout.
+
+### Sidebar
+
+Keep existing navigation:
+
+- Dashboard.
+- Categories.
+- Learning Paths.
+- Subjects.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+- Import Content.
+- Review & Publish.
+- Settings.
+
+Highlight:
+
+**Import Content**
+
+### Header
+
+Reuse:
+
+- Breadcrumb.
+- Theme toggle.
+- Notification icon.
+- Admin avatar.
+
+### Breadcrumb
+
+`Import Content`
+
+### Page Heading
+
+**Import Content**
+
+### Subtitle
+
+`Upload and validate learning content in bulk before importing.`
+
+### Header Action
+
+Button:
+
+**View Import History**
+
+Navigate to:
+
+`/admin/import/history`
+
+Do not implement Import History in this task.
+
+---
+
+## 5. Main Desktop Layout
+
+Use a two-column layout.
+
+### Left Column
+
+1. Select Content Type.
+2. Upload File.
+3. Map Content Hierarchy.
+4. Validate & Preview.
+5. Form Actions.
+
+### Right Column
+
+1. Import Checklist.
+2. Supported File Formats.
+3. Import Summary.
+4. How Import Works.
+
+Follow the attached screenshot's visual hierarchy.
+
+### Design
+
+- Clean light-blue/white interface.
+- Rounded cards.
+- Subtle borders.
+- Blue numbered section indicators.
+- Blue primary actions.
+- Compact status badges.
+- Consistent spacing.
+- Existing Admin typography and tokens.
+
+---
+
+## 6. Section 1 — Select Content Type
+
+Card Title:
+
+**1. Select Content Type \***
+
+Description:
+
+`Choose the type of content you want to import.`
+
+### Dropdown Options
+
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+
+### Screenshot Example
+
+Practice Questions.
+
+### Requirements
+
+- Required.
+- Use controlled form state.
+- Support all three content types.
+- Default to Practice Questions only if consistent with the screenshot and existing Admin conventions.
+- Switching content type updates the expected schema.
+- Switching content type updates the sample template.
+- Switching content type updates validation.
+- Switching content type updates preview columns.
+
+### Important
+
+If the user changes Content Type after uploading a file, invalidate previous validation results.
+
+Require revalidation under the new content type.
+
+Do not silently import a file using the wrong schema.
+
+---
+
+## 7. Section 2 — Upload File
+
+Card Title:
+
+**2. Upload File \***
+
+Description:
+
+`Upload a CSV, Excel or JSON file with your content.`
+
+### Supported Formats
+
+- `.csv`
+- `.xlsx`
+- `.json`
+
+### Maximum File Size
+
+**10 MB**
+
+### Upload Area
+
+Display a dashed blue drop zone.
+
+Text:
+
+**Drag & drop your file here or Browse Files**
+
+Helper:
+
+`Supports: .CSV, .XLSX, .JSON | Max file size: 10 MB`
+
+### Requirements
+
+- Drag-and-drop.
+- Browse Files.
+- File type validation.
+- File size validation.
+- Single file selection.
+- Accessible keyboard operation.
+- Display selected file information.
+- Allow removing/replacing the file.
+
+---
+
+## 8. Selected File Display
+
+After selecting a valid file, show a compact file row.
+
+### Screenshot Example
+
+Filename:
+
+`javascript_questions.xlsx`
+
+Size:
+
+`248 KB`
+
+### Display
+
+- File icon.
+- Filename.
+- File size.
+- Remove icon.
+
+### Requirements
+
+- Display actual selected filename.
+- Display actual file size.
+- Show the correct file-type icon.
+- Remove file when clicked.
+- Reset parsed data after removal.
+- Reset validation results after replacement.
+- Clear stale preview and summary state.
+
+### Important
+
+Do not hardcode the screenshot filename.
+
+---
+
+## 9. File Type and Size Validation
+
+### Accepted Extensions
+
+- CSV.
+- XLSX.
+- JSON.
+
+### Maximum Size
+
+10 MB.
+
+### Validation Errors
+
+Unsupported format:
+
+`Unsupported file format. Please upload a CSV, XLSX or JSON file.`
+
+Oversized file:
+
+`File size exceeds the 10 MB limit.`
+
+Empty file:
+
+`The selected file is empty.`
+
+Invalid content:
+
+`Unable to read this file. Please check its format.`
+
+### Requirements
+
+- Validate extension and content where feasible.
+- Do not rely only on filename extension.
+- Reject oversized files before parsing.
+- Show clear error messages.
+- Do not proceed with invalid files.
+- Avoid reading unnecessarily large files into memory.
+
+---
+
+## 10. Download Sample Template
+
+Display:
+
+**Download Sample Template**
+
+### Requirements
+
+- Functional download.
+- Template changes based on Content Type.
+- Provide sample templates for:
+  - Lessons.
+  - Practice Questions.
+  - Interview Questions.
+- Use supported client-side file generation.
+- Prefer CSV as the default downloadable template.
+- Include meaningful column headers.
+- Include 2–3 example rows.
+- Do not include sensitive data.
+- Do not create backend endpoints.
+
+### Example
+
+For Practice Questions, include fields such as:
+
+- questionText
+- questionType
+- difficulty
+- status
+- options
+- correctAnswer
+- explanation
+
+### Important
+
+Template columns must match the actual import parser and validation schema.
+
+Do not provide templates that cannot be parsed by the implemented UI.
+
+---
+
+## 11. Content-Type-Specific Template Requirements
+
+### Lessons Template
+
+Suggested fields:
+
+- title
+- description
+- content
+- status
+- estimatedDuration
+- tags
+
+### Practice Questions Template
+
+Suggested fields:
+
+- questionText
+- questionType
+- difficulty
+- status
+- options
+- correctAnswer
+- explanation
+
+### Interview Questions Template
+
+Suggested fields:
+
+- questionText
+- answer
+- difficulty
+- status
+- tags
+- estimatedAnswerTime
+- includeInInterviewPreparation
+- isFeatured
+
+### Important
+
+Adapt these fields to existing application models.
+
+For Practice Questions, support type-specific fields.
+
+For example:
+
+- MCQ needs answer options and one correct answer.
+- Multiple Select needs multiple correct answers.
+- True / False needs a boolean answer.
+- Coding needs coding-specific content.
+- Output Based needs code and expected output.
+
+Do not pretend one generic row schema validates every Question Type.
+
+---
+
+## 12. Client-Side File Parsing
+
+Implement parsing for the supported file formats.
+
+### CSV
+
+- Read headers.
+- Parse quoted fields correctly.
+- Handle commas inside quoted values.
+- Handle line breaks inside quoted values where supported.
+- Detect missing required columns.
+
+### XLSX
+
+- Parse workbook data.
+- Use the first relevant worksheet or a clear sheet-selection convention.
+- Read header row.
+- Convert rows into normalized records.
+- Handle blank cells.
+
+### JSON
+
+- Accept a documented array-of-records format.
+- Validate root structure.
+- Validate individual records.
+- Reject malformed JSON.
+
+### Important
+
+Use existing parsing utilities or dependencies where available.
+
+If an XLSX parser is not installed, do not silently claim XLSX support.
+
+Do not install new dependencies without necessity.
+
+If a format cannot be parsed in the current project, show an accurate limitation rather than fake validation.
+
+---
+
+## 13. Normalized Import Records
+
+After parsing, normalize records into a consistent internal preview structure.
+
+### Suggested Model
+
+```typescript
+interface ImportPreviewRow {
+  rowNumber: number;
+  rawData: Record<string, unknown>;
+  normalizedData: Record<string, unknown>;
+
+  status: "valid" | "warning" | "error";
+
+  errors: string[];
+  warnings: string[];
+}
+```
+
+### Requirements
+
+- Preserve original row numbers.
+- Preserve source values.
+- Normalize supported fields.
+- Track row-specific issues.
+- Keep original parsed data separate from validated data.
+- Do not mutate source files.
+
+---
+
+## 14. Section 3 — Map Content Hierarchy
+
+Card Title:
+
+**3. Map Content Hierarchy \***
+
+Description:
+
+`Select the hierarchy where the imported content will be added.`
+
+Display six required dropdowns.
+
+### First Row
+
+- Category *
+- Subcategory *
+- Learning Path *
+
+### Second Row
+
+- Subject *
+- Section *
+- Topic *
+
+### Screenshot Example
+
+Category: Working Professional  
+Subcategory: Software Development  
+Learning Path: Frontend Development  
+Subject: JavaScript  
+Section: JavaScript Basics  
+Topic: Variables & Scope
+
+### Important
+
+These values are visual examples.
+
+Populate options from existing master datasets.
+
+---
+
+## 15. Content Hierarchy Architecture
+
+Follow the existing application hierarchy:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic**
+
+### Rules
+
+1. Subcategory belongs to Category.
+2. Learning Path belongs to Subcategory.
+3. Subjects are reusable master records.
+4. One Subject can belong to multiple Learning Paths.
+5. Learning Path–Subject mappings must be respected.
+6. Sections must belong to the valid Learning Path/Subject context.
+7. Topics must belong to Sections.
+
+### Important
+
+Do not create duplicate Subjects.
+
+Do not change existing hierarchy relationships.
+
+Do not store redundant Category/Subcategory references unnecessarily.
+
+---
+
+## 16. Cascading Hierarchy Behavior
+
+### Category Change
+
+Reset:
+
+- Subcategory.
+- Learning Path.
+- Subject.
+- Section.
+- Topic.
+
+### Subcategory Change
+
+Reset:
+
+- Learning Path.
+- Subject.
+- Section.
+- Topic.
+
+### Learning Path Change
+
+Reset:
+
+- Subject.
+- Section.
+- Topic.
+
+### Subject Change
+
+Reset:
+
+- Section.
+- Topic.
+
+### Section Change
+
+Reset:
+
+- Topic.
+
+### Requirements
+
+- Disable dependent dropdowns until their parent is selected.
+- Filter options by valid relationships.
+- Prevent invalid hierarchy combinations.
+- Use stable IDs.
+- Show empty states when no matching options exist.
+
+### Important
+
+Changing hierarchy invalidates previous validation results.
+
+Require revalidation before starting an import.
+
+---
+
+## 17. Hierarchy Mapping Strategy
+
+The selected hierarchy applies to all rows in the uploaded file.
+
+### Example
+
+Selected Topic:
+
+`Variables & Scope`
+
+All imported Questions will be assigned to that Topic.
+
+### Requirements
+
+- Clearly communicate the selected destination.
+- Validate destination relationships.
+- Do not silently create missing Categories, Learning Paths, Subjects, Sections, or Topics.
+- Do not overwrite existing master records.
+
+### Future Enhancement
+
+Per-row hierarchy mapping may be added later.
+
+Do not implement it in this UI-first task.
+
+---
+
+## 18. Section 4 — Validate & Preview
+
+Card Title:
+
+**4. Validate & Preview**
+
+Description:
+
+`Validate your file and preview the content before importing.`
+
+### Main Elements
+
+- Validation status banner.
+- Validate File button.
+- Preview table.
+- Row status indicators.
+
+### Initial State
+
+Show:
+
+`Upload a file and select the content hierarchy to begin validation.`
+
+### After File Selection
+
+Show:
+
+`File ready for validation. Click "Validate File" to check content, format and required fields.`
+
+### Important
+
+Do not show a successful validation status before validation has actually run.
+
+---
+
+## 19. Validate File Button
+
+Button:
+
+**Validate File**
+
+### Requirements
+
+On click:
+
+1. Verify Content Type.
+2. Verify selected file.
+3. Verify file format.
+4. Verify file size.
+5. Verify hierarchy selection.
+6. Parse file if not already parsed.
+7. Validate required columns.
+8. Validate row values.
+9. Validate type-specific fields.
+10. Generate row statuses.
+11. Update Import Summary.
+12. Update Preview Table.
+
+### Validation States
+
+- Not Started.
+- Validating.
+- Completed.
+- Failed.
+
+### Important
+
+Do not display fake validation results.
+
+Use actual parsed client-side data.
+
+---
+
+## 20. Validation Rules — Lessons
+
+Validate fields according to the existing Lesson model.
+
+### Suggested Checks
+
+- Title exists.
+- Title is meaningful.
+- Required content exists.
+- Status is supported.
+- Estimated duration is valid if provided.
+- Tags are correctly formatted.
+- Selected hierarchy is valid.
+
+### Important
+
+Do not modify existing Lesson validation rules.
+
+Reuse existing validators where possible.
+
+---
+
+## 21. Validation Rules — Practice Questions
+
+Validate according to the selected Question Type.
+
+### Common Checks
+
+- Question Text required.
+- Question Type supported.
+- Difficulty supported.
+- Status supported.
+- Explanation format valid if provided.
+- Selected hierarchy valid.
+
+### MCQ
+
+- Minimum two options.
+- Maximum six options.
+- Exactly one correct answer.
+- Correct answer matches an existing option.
+
+### Multiple Select
+
+- Minimum three options.
+- Maximum six options.
+- At least two correct answers.
+- At least one incorrect option.
+
+### True / False
+
+- Valid boolean answer.
+
+### Coding
+
+- Programming language.
+- Coding prompt.
+- Required coding-specific fields.
+- Valid test-case structure when supplied.
+
+### Output Based
+
+- Programming language.
+- Code snippet.
+- Expected output.
+
+### Important
+
+Follow existing Practice Question validation behavior.
+
+Do not introduce incompatible validation rules.
+
+---
+
+## 22. Validation Rules — Interview Questions
+
+### Required Fields
+
+- Question Text.
+- Answer for complete Questions.
+- Difficulty.
+- Status.
+- Valid hierarchy.
+
+### Question Text
+
+- Minimum 10 meaningful characters.
+- Maximum 500 characters.
+
+### Answer
+
+For Published or In Review:
+
+- Minimum 30 meaningful characters.
+- Maximum 5,000 characters.
+
+### Tags
+
+- Maximum 10.
+- No duplicates.
+- No empty values.
+
+### Estimated Answer Time
+
+Must match supported values when supplied.
+
+### Boolean Fields
+
+- Include in Interview Preparation.
+- Mark as Featured.
+
+### Important
+
+Follow the existing Add/Edit Interview Question validation policy.
+
+---
+
+## 23. Validation Status Classification
+
+Each row must have one of three statuses:
+
+### Valid
+
+All required validations passed.
+
+### Warning
+
+The row is structurally valid but contains a nonblocking concern.
+
+Examples:
+
+- Optional field missing.
+- Duplicate-looking Question Text.
+- Unusual formatting.
+- Noncritical metadata issue.
+
+### Error
+
+The row fails required validation.
+
+Examples:
+
+- Missing Question Text.
+- Invalid Question Type.
+- Missing required answer.
+- Invalid correct-answer reference.
+- Invalid difficulty value.
+- Malformed data.
+
+### Important
+
+Warnings must not be confused with errors.
+
+Do not mark invalid records as valid.
+
+---
+
+## 24. Validation Preview Table
+
+Display a compact preview table.
+
+### Screenshot Columns
+
+1. Row.
+2. Question.
+3. Type.
+4. Difficulty.
+5. Status.
+
+### Example Rows
+
+Row 1:
+
+Question: What is a closure in JavaScript?  
+Type: MCQ  
+Difficulty: Beginner  
+Validation Status: Valid
+
+Row 2:
+
+Question: Explain the difference between let, const and var.  
+Type: MCQ  
+Difficulty: Intermediate  
+Validation Status: Warning
+
+Row 3:
+
+Question: What is the event loop in JavaScript?  
+Type: Coding  
+Difficulty: Beginner  
+Validation Status: Valid
+
+### Important
+
+The screenshot data is illustrative.
+
+Display the actual uploaded file's parsed records.
+
+Do not assume the example questions have valid answer configurations unless the uploaded data supplies them.
+
+---
+
+## 25. Dynamic Preview Columns
+
+Adapt the preview to the selected Content Type.
+
+### Lessons
+
+Suggested Columns:
+
+- Row.
+- Title.
+- Status.
+- Validation Status.
+
+### Practice Questions
+
+Suggested Columns:
+
+- Row.
+- Question.
+- Type.
+- Difficulty.
+- Validation Status.
+
+### Interview Questions
+
+Suggested Columns:
+
+- Row.
+- Question.
+- Difficulty.
+- Status.
+- Validation Status.
+
+### Requirements
+
+- Use consistent styling.
+- Truncate long text appropriately.
+- Show full details through accessible row expansion or tooltip where useful.
+- Support a limited preview of larger files.
+- Avoid rendering thousands of rows at once.
+
+---
+
+## 26. Row-Level Validation Details
+
+When a row has warnings or errors:
+
+- Show an appropriate status icon.
+- Allow viewing validation messages.
+- Identify the affected field.
+- Explain the issue clearly.
+- Preserve original row number.
+
+### Example
+
+Row 8 — Error:
+
+`questionText is required.`
+
+Row 12 — Warning:
+
+`Optional explanation is missing.`
+
+### Requirements
+
+- Do not show vague generic errors when specific field errors are available.
+- Keep validation messages readable.
+- Do not silently discard invalid rows.
+
+---
+
+## 27. Right Panel — Import Checklist
+
+Card Title:
+
+**Import Checklist**
+
+Display:
+
+1. Select the correct content type (Lessons, Practice Questions or Interview Questions).
+2. Upload a file in a supported format (CSV, XLSX or JSON).
+3. Map the content to the appropriate hierarchy (Category → Topic).
+4. Validate the file to check format and required fields.
+5. Preview the content and resolve any warnings or errors.
+6. Start the import once the file is valid.
+
+### Requirements
+
+- Green check icons.
+- Match screenshot layout.
+- Informational content.
+- Support Light/Dark theme.
+
+### Important
+
+If showing completion indicators, reflect actual workflow progress rather than displaying every step as completed by default.
+
+---
+
+## 28. Right Panel — Supported File Formats
+
+Card Title:
+
+**Supported File Formats**
+
+Description:
+
+`You can import content using the following file formats:`
+
+Display three format cards:
+
+- CSV.
+- XLSX.
+- JSON.
+
+### Footer
+
+`Max file size: 10 MB | Use the sample template for the correct format.`
+
+### Requirements
+
+- Distinct format icons.
+- Consistent card styling.
+- Responsive layout.
+- Match the attached screenshot.
+
+---
+
+## 29. Right Panel — Import Summary
+
+Card Title:
+
+**Import Summary**
+
+Display four statistics:
+
+1. File Rows.
+2. Valid.
+3. Warnings.
+4. Errors.
+
+### Screenshot Example
+
+File Rows: 120  
+Valid: 116  
+Warnings: 3  
+Errors: 1
+
+### Important
+
+These are example numbers only.
+
+Calculate actual statistics from the parsed and validated file.
+
+### Counting Rule
+
+Each row must have one primary validation status.
+
+For example:
+
+- 116 Valid.
+- 3 Warning.
+- 1 Error.
+
+Total:
+
+120.
+
+### Requirements
+
+- Blue for File Rows.
+- Green for Valid.
+- Amber for Warnings.
+- Red for Errors.
+- Update after validation.
+- Reset after changing file, Content Type or hierarchy.
+
+---
+
+## 30. Right Panel — How Import Works
+
+Card Title:
+
+**How Import Works**
+
+Display four steps.
+
+### Step 1 — Upload File
+
+`Choose and upload your content file (CSV, XLSX or JSON).`
+
+### Step 2 — Map Hierarchy
+
+`Select the category, subcategory, learning path, subject, section and topic.`
+
+### Step 3 — Validate
+
+`Check the file for format, required fields and data issues.`
+
+### Step 4 — Import
+
+`Import the valid content into the application.`
+
+### Important
+
+During the UI-first phase, the final import is simulated.
+
+Do not claim actual database insertion.
+
+---
+
+## 31. Bottom Action Buttons
+
+Display three actions:
+
+1. Cancel.
+2. Save Draft.
+3. Start Import.
+
+### Cancel
+
+- Return to the appropriate Admin page.
+- Reset current import form.
+- Warn before discarding unsaved work when necessary.
+
+### Save Draft
+
+- Save current import form state using an existing client-side draft pattern, if available.
+- Preserve Content Type, hierarchy and relevant metadata.
+- Do not claim server persistence.
+- If only in-memory state is supported, clearly communicate that the draft is temporary.
+
+### Start Import
+
+- Primary blue button.
+- Requires successful validation.
+- Must not run when blocking errors exist.
+
+---
+
+## 32. Start Import Validation
+
+Before enabling Start Import, verify:
+
+- Content Type selected.
+- File selected.
+- Supported format.
+- File size valid.
+- Hierarchy complete.
+- Validation completed.
+- Validation results current.
+- No blocking errors.
+- At least one importable row.
+
+### Warnings
+
+If warnings exist but no blocking errors:
+
+- Display warning count.
+- Show a confirmation dialog.
+- Explain that warnings are nonblocking.
+- Allow proceeding only when the validation policy permits.
+
+### Errors
+
+If blocking errors exist:
+
+- Disable Start Import or block it with a clear message.
+- Do not silently skip invalid rows.
+- Require correction and revalidation.
+
+---
+
+## 33. Mock Import Behavior
+
+This is a UI-first phase.
+
+### On Start Import
+
+1. Verify validation state.
+2. Show a confirmation dialog.
+3. Display selected Content Type.
+4. Display selected hierarchy.
+5. Display total importable rows.
+6. Display warnings.
+7. Require confirmation.
+8. Simulate import progress.
+9. Display a demo completion result.
+10. Clearly state that no database records were created.
+
+### Suggested Feedback
+
+`Import simulation completed successfully. No data was saved to the database.`
+
+### Important
+
+Do not add uploaded content to real Lesson, Practice Question or Interview Question databases.
+
+Do not claim permanent import success.
+
+---
+
+## 34. Import History Integration
+
+Header button:
+
+**View Import History**
+
+Route:
+
+`/admin/import/history`
+
+### Requirements
+
+- Navigate to the correct route.
+- Do not implement the Import History page in this task.
+- Do not invent real import-history records.
+- If a shared mock import-history store already exists, reuse it.
+- Keep future history integration isolated.
+
+---
+
+## 35. Unsaved Changes Detection
+
+Track changes to:
+
+- Content Type.
+- Uploaded file.
+- Selected hierarchy.
+- Parsed preview state.
+- Draft metadata.
+
+### Requirements
+
+- Detect unsaved changes.
+- Warn before Cancel or navigation.
+- Provide Continue Editing and Discard Changes actions.
+- Avoid unnecessary warnings when nothing has changed.
+- Reset dirty state after a successful draft save where supported.
+
+---
+
+## 36. Suggested TypeScript Models
+
+Reuse existing types where possible.
+
+### Content Type
+
+```typescript
+type ImportContentType =
+  | "lessons"
+  | "practice_questions"
+  | "interview_questions";
+```
+
+### Import Status
+
+```typescript
+type ImportValidationStatus =
+  | "valid"
+  | "warning"
+  | "error";
+```
+
+### Validation Result
+
+```typescript
+interface ImportValidationResult {
+  totalRows: number;
+  validRows: number;
+  warningRows: number;
+  errorRows: number;
+  rows: ImportPreviewRow[];
+}
+```
+
+### Import Form State
+
+```typescript
+interface ImportFormState {
+  contentType: ImportContentType;
+
+  categoryId: string;
+  subcategoryId: string;
+  learningPathId: string;
+  subjectId: string;
+  sectionId: string;
+  topicId: string;
+
+  selectedFile: File | null;
+
+  validationCompleted: boolean;
+  validationResult: ImportValidationResult | null;
+}
+```
+
+### Important
+
+Keep browser File objects in client-side state only.
+
+Do not serialize File objects directly into JSON drafts.
+
+---
+
+## 37. Responsive Design
+
+Support:
+
+- Desktop: 1440px+.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 375px and 430px.
+
+### Desktop
+
+Two-column layout.
+
+Left:
+
+- Import workflow.
+
+Right:
+
+- Checklist.
+- Supported Formats.
+- Summary.
+- How Import Works.
+
+### Tablet
+
+- Reduce columns where necessary.
+- Stack right-side cards below workflow if needed.
+- Keep upload zone accessible.
+
+### Mobile
+
+Single-column layout.
+
+### Requirements
+
+- Content Type full width.
+- Upload area full width.
+- Hierarchy dropdowns stack.
+- Preview table scrolls horizontally.
+- Summary cards wrap.
+- Buttons remain usable.
+- No page-level horizontal overflow.
+
+---
+
+## 38. Light and Dark Theme
+
+Reuse the existing theme system.
+
+### Requirements
+
+- Support Light/Dark mode.
+- Use existing theme tokens.
+- Do not create a new global theme system.
+- Maintain readable file rows.
+- Maintain readable validation banners.
+- Maintain readable status badges.
+- Preserve existing theme toggle.
+- Follow screenshot as the Light Theme reference.
+
+---
+
+## 39. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Associated labels.
+- Required indicators.
+- Accessible file input.
+- Keyboard-operable upload zone.
+- Accessible drag-and-drop alternative.
+- Accessible dropdowns.
+- Screen-reader-friendly validation messages.
+- Accessible preview table.
+- Accessible confirmation dialogs.
+- Visible focus indicators.
+- Proper button labels.
+- Sufficient contrast.
+
+---
+
+## 40. Component Reuse
+
+Prefer existing shared components.
+
+Suggested responsibilities:
+
+- AdminPageHeader.
+- AdminFormSection.
+- AdminHierarchySelector.
+- AdminFileUpload.
+- AdminFilterSelect.
+- ImportPreviewTable.
+- ImportSummaryCard.
+- ImportValidationBanner.
+- AdminConfirmationDialog.
+- AdminFormActions.
+
+These are suggested component responsibilities, not mandatory file names.
+
+### Requirements
+
+- Reuse existing components before creating new ones.
+- Avoid duplicate hierarchy logic.
+- Avoid duplicate validation logic.
+- Avoid unnecessary dependencies.
+- Keep components maintainable.
+- Use stable React keys.
+
+---
+
+## 41. Functional Testing Checklist
+
+### Test 1 — Route
+
+Open `/admin/import`.
+
+Verify page loads.
+
+### Test 2 — Sidebar
+
+Verify Import Content is highlighted.
+
+### Test 3 — Content Type
+
+Switch among Lessons, Practice Questions and Interview Questions.
+
+### Test 4 — File Selection
+
+Select a valid CSV file.
+
+### Test 5 — Drag and Drop
+
+Drop a supported file.
+
+### Test 6 — Unsupported File
+
+Upload an unsupported extension.
+
+Verify error.
+
+### Test 7 — Oversized File
+
+Upload a file larger than 10 MB.
+
+Verify error.
+
+### Test 8 — Remove File
+
+Remove selected file.
+
+Verify reset.
+
+### Test 9 — Sample Template
+
+Download a template.
+
+Verify it matches the selected Content Type.
+
+### Test 10 — Hierarchy
+
+Select all six hierarchy levels.
+
+### Test 11 — Hierarchy Reset
+
+Change Category.
+
+Verify downstream selections reset.
+
+### Test 12 — CSV Parsing
+
+Verify CSV rows parse correctly.
+
+### Test 13 — XLSX Parsing
+
+Verify XLSX parsing if supported by installed dependencies.
+
+### Test 14 — JSON Parsing
+
+Verify JSON records parse correctly.
+
+### Test 15 — Validation
+
+Run Validate File.
+
+### Test 16 — Missing Columns
+
+Verify missing required columns are reported.
+
+### Test 17 — Row Errors
+
+Verify row-specific errors appear.
+
+### Test 18 — Warnings
+
+Verify nonblocking warnings appear.
+
+### Test 19 — Preview
+
+Verify actual parsed rows display.
+
+### Test 20 — Summary
+
+Verify totals are consistent.
+
+### Test 21 — File Replacement
+
+Replace file.
+
+Verify previous validation resets.
+
+### Test 22 — Content Type Change
+
+Change Content Type.
+
+Verify previous validation resets.
+
+### Test 23 — Hierarchy Change
+
+Change hierarchy.
+
+Verify revalidation required.
+
+### Test 24 — Save Draft
+
+Verify accurate UI-only draft behavior.
+
+### Test 25 — Start Import
+
+Verify validation requirements.
+
+### Test 26 — Import Simulation
+
+Verify demo confirmation and progress.
+
+### Test 27 — Import History
+
+Verify navigation to `/admin/import/history`.
+
+### Test 28 — Unsaved Changes
+
+Verify navigation warning.
+
+### Test 29 — Responsive
+
+Test desktop, tablet and mobile.
+
+### Test 30 — Theme
+
+Verify Light/Dark mode.
+
+### Test 31 — Existing Admin Pages
+
+Verify all completed Admin pages remain unchanged.
+
+### Test 32 — Learner Application
+
+Verify learner-facing routes remain unchanged.
+
+---
+
+## 42. Final Verification
+
+Before completing, confirm:
+
+- `/admin/import` works.
+- Import Content sidebar is active.
+- Page header matches screenshot.
+- Content Type selector works.
+- CSV selection works.
+- XLSX selection works if parser is available.
+- JSON selection works.
+- Drag-and-drop works.
+- File size validation works.
+- Unsupported file validation works.
+- Remove/replace file works.
+- Sample template download works.
+- Six hierarchy dropdowns work.
+- Cascading hierarchy works.
+- Validation works.
+- Content-type-specific validation works.
+- Preview displays actual parsed records.
+- Row warnings/errors display.
+- Import Summary is accurate.
+- Checklist renders.
+- Supported File Formats renders.
+- How Import Works renders.
+- Save Draft behavior is accurate.
+- Start Import requires successful validation.
+- Import simulation works.
+- Import History navigation works.
+- Unsaved changes detection works.
+- Responsive design works.
+- Light/Dark theme works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- Existing Admin pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output Required
+
+After implementation, provide:
+
+1. Implementation summary.
+2. Created files.
+3. Modified files.
+4. Confirmation of supported file formats.
+5. Confirmation of parsing and validation.
+6. Confirmation of hierarchy mapping.
+7. Confirmation of preview and summary.
+8. Confirmation of Save Draft.
+9. Confirmation of mock Import behavior.
+10. Confirmation of Import History navigation.
+11. Confirmation that existing Admin pages remain unchanged.
+12. Any limitations or pending functionality.
+
+**Implement ONLY Page 21 — Import Content at `/admin/import`. Do not implement Import History, Review Queue, Review Details or Admin Settings in this task.**

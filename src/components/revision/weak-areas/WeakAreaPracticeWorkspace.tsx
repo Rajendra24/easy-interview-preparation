@@ -16,18 +16,21 @@ import {
 } from 'lucide-react';
 import {AlertBanner} from '@/components/ui/AlertBanner';
 import {Button} from '@/components/ui/Button';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import {
-  getAllWeakPracticeQuestions,
-  resolveWeakAreaSlug,
   WEAK_AREA_IMPROVEMENT_PLAN,
   WEAK_AREA_MOCK_BASELINE,
-  WEAK_AREA_TOPICS,
 } from '@/data/revisionWeakAreas';
+import {loadAllInterviewSessions} from '@/lib/interviewSessionStorage';
+import {loadPracticeState} from '@/lib/practiceStorage';
+import {buildWeakAreasForSubject} from '@/lib/revisionContext';
 import {
   getWeakAreaPracticeState,
   recordWeakAreaAnswer,
   saveWeakAreaPracticeState,
 } from '@/lib/revisionStorage';
+import type {InterviewSession} from '@/types/interview';
+import type {StoredTestRecord} from '@/types/practice';
 import type {
   WeakAreaPracticeState,
   WeakPracticeQuestion,
@@ -39,14 +42,38 @@ import {PracticeQuestionCard} from './PracticeQuestionCard';
 import {WeakAreaMetrics} from './WeakAreaMetrics';
 import {WeakTopicList} from './WeakTopicList';
 
-export function WeakAreaPracticeWorkspace() {
+interface WeakAreaPracticeWorkspaceProps {
+  isMockData?: boolean;
+  initialPathId?: string;
+  initialSubjectId?: string;
+}
+
+export function WeakAreaPracticeWorkspace({
+  isMockData = true,
+  initialPathId,
+  initialSubjectId,
+}: WeakAreaPracticeWorkspaceProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const rawTopicParam = searchParams.get('topic');
+  const activePathId = searchParams.get('path') ?? initialPathId ?? '';
+  const activeSubjectId =
+    searchParams.get('subject') ?? initialSubjectId ?? 'subject-002';
 
-  const resolvedParam = resolveWeakAreaSlug(rawTopicParam);
-  const selectedTopicSlug = resolvedParam ?? WEAK_AREA_TOPICS[0].slug;
+  const contextQuery = useMemo(() => {
+    const params = new URLSearchParams();
+    if (activePathId) params.set('path', activePathId);
+    if (activeSubjectId) params.set('subject', activeSubjectId);
+    const qs = params.toString();
+    return qs ? `?${qs}` : '';
+  }, [activePathId, activeSubjectId]);
 
+  const [practiceRecords, setPracticeRecords] = useState<
+    Record<string, StoredTestRecord>
+  >({});
+  const [interviewSessions, setInterviewSessions] = useState<
+    Record<string, InterviewSession>
+  >({});
   const [practiceState, setPracticeState] = useState<WeakAreaPracticeState>(() =>
     getWeakAreaPracticeState(),
   );
@@ -57,10 +84,41 @@ export function WeakAreaPracticeWorkspace() {
   const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
-  // Hydrate persisted practice progress from localStorage
+  // Hydrate persisted practice progress & performance records from localStorage
   useEffect(() => {
     setPracticeState(getWeakAreaPracticeState());
-  }, []);
+    setPracticeRecords(loadPracticeState(isMockData));
+    setInterviewSessions(loadAllInterviewSessions(isMockData));
+  }, [isMockData]);
+
+  const topics = useMemo(
+    () =>
+      isMockData
+        ? buildWeakAreasForSubject({
+            adminSubjectId: activeSubjectId,
+            practiceRecords,
+            weakPracticeState: practiceState,
+            interviewSessions,
+            isMockData,
+          })
+        : [],
+    [isMockData, activeSubjectId, practiceRecords, practiceState, interviewSessions],
+  );
+  const improvementSteps = useMemo(
+    () => (isMockData ? WEAK_AREA_IMPROVEMENT_PLAN : []),
+    [isMockData],
+  );
+
+  const normalizedTopicParam = rawTopicParam?.trim().toLowerCase() ?? '';
+  const resolvedParam =
+    normalizedTopicParam === 'all'
+      ? 'all'
+      : topics.find(
+          (t) =>
+            t.slug.toLowerCase() === normalizedTopicParam ||
+            t.legacyId.toLowerCase() === normalizedTopicParam,
+        )?.slug ?? null;
+  const selectedTopicSlug = resolvedParam ?? topics[0]?.slug ?? '';
 
   // Reset question cursor when active topic filter changes
   useEffect(() => {
@@ -81,19 +139,23 @@ export function WeakAreaPracticeWorkspace() {
 
   const activeTopicDetail = useMemo(
     () =>
-      selectedTopicSlug === 'all'
+      selectedTopicSlug === 'all' || topics.length === 0
         ? null
-        : WEAK_AREA_TOPICS.find((item) => item.slug === selectedTopicSlug) ??
-          WEAK_AREA_TOPICS[0],
-    [selectedTopicSlug],
+        : topics.find((item) => item.slug === selectedTopicSlug) ??
+          topics[0] ??
+          null,
+    [selectedTopicSlug, topics],
   );
 
   const activeQuestions: WeakPracticeQuestion[] = useMemo(() => {
+    if (!isMockData || topics.length === 0) {
+      return [];
+    }
     if (selectedTopicSlug === 'all') {
-      return getAllWeakPracticeQuestions();
+      return topics.flatMap((topic) => topic.questions);
     }
     return activeTopicDetail?.questions ?? [];
-  }, [activeTopicDetail, selectedTopicSlug]);
+  }, [activeTopicDetail, isMockData, selectedTopicSlug, topics]);
 
   const safeIndex = Math.max(
     0,
@@ -102,22 +164,27 @@ export function WeakAreaPracticeWorkspace() {
   const currentQuestion = activeQuestions[safeIndex] ?? null;
 
   const totalAllQuestions = useMemo(
-    () => WEAK_AREA_TOPICS.reduce((sum, topic) => sum + topic.questions.length, 0),
-    [],
+    () => topics.reduce((sum, topic) => sum + topic.questions.length, 0),
+    [topics],
   );
 
   const totalEstimatedMinutes = useMemo(
-    () => WEAK_AREA_TOPICS.reduce((sum, topic) => sum + topic.estimatedMinutes, 0),
-    [],
+    () => topics.reduce((sum, topic) => sum + topic.estimatedMinutes, 0),
+    [topics],
   );
 
   const averageBaselineScore = useMemo(() => {
-    const sum = WEAK_AREA_TOPICS.reduce(
+    if (topics.length === 0) return 0;
+    const sum = topics.reduce(
       (acc, topic) => acc + topic.previousScorePercent,
       0,
     );
-    return Math.round(sum / WEAK_AREA_TOPICS.length);
-  }, []);
+    return Math.round(sum / topics.length);
+  }, [topics]);
+
+  const estimatedPotentialGain = isMockData
+    ? WEAK_AREA_MOCK_BASELINE.estimatedPotentialGainPercent
+    : 0;
 
   const activeAttemptedCount = useMemo(
     () =>
@@ -133,15 +200,17 @@ export function WeakAreaPracticeWorkspace() {
   );
 
   const overallAttemptedCount = useMemo(
-    () => Object.keys(practiceState.answers).length,
-    [practiceState.answers],
+    () => (isMockData ? Object.keys(practiceState.answers).length : 0),
+    [isMockData, practiceState.answers],
   );
 
   const overallCorrectCount = useMemo(
     () =>
-      Object.values(practiceState.answers).filter((item) => item.isCorrect)
-        .length,
-    [practiceState.answers],
+      isMockData
+        ? Object.values(practiceState.answers).filter((item) => item.isCorrect)
+            .length
+        : 0,
+    [isMockData, practiceState.answers],
   );
 
   function handleSelectTopic(slug: string) {
@@ -151,7 +220,11 @@ export function WeakAreaPracticeWorkspace() {
       lastPracticedTopic: slug,
     });
     setPracticeState(updated);
-    router.push(`/revision/weak-areas?topic=${slug}`, {scroll: false});
+    const params = new URLSearchParams();
+    if (activePathId) params.set('path', activePathId);
+    if (activeSubjectId) params.set('subject', activeSubjectId);
+    params.set('topic', slug);
+    router.push(`/revision/weak-areas?${params.toString()}`, {scroll: false});
 
     window.setTimeout(() => {
       document
@@ -224,13 +297,28 @@ export function WeakAreaPracticeWorkspace() {
 
   function handlePracticeAllWeakTopics() {
     setMobilePanelOpen(false);
+    if (topics.length === 0) {
+      setStatusNotice(
+        'No weak areas are currently queued. Complete a practice test to generate targeted revision sets.',
+      );
+      return;
+    }
     setStatusNotice(
-      `Loaded all ${totalAllQuestions} questions across all ${WEAK_AREA_TOPICS.length} weak topics.`,
+      `Loaded all ${totalAllQuestions} questions across all ${topics.length} weak topics.`,
     );
-    router.push('/revision/weak-areas?topic=all', {scroll: false});
+    const params = new URLSearchParams();
+    if (activePathId) params.set('path', activePathId);
+    if (activeSubjectId) params.set('subject', activeSubjectId);
+    params.set('topic', 'all');
+    router.push(`/revision/weak-areas?${params.toString()}`, {scroll: false});
   }
 
   function handleRetakePreviousPractice() {
+    if (activeQuestions.length === 0) {
+      setMobilePanelOpen(false);
+      setStatusNotice('No previous weak area practice session found to retake.');
+      return;
+    }
     const idsToReset = new Set(activeQuestions.map((q) => q.id));
     const remainingAnswers = Object.fromEntries(
       Object.entries(practiceState.answers).filter(
@@ -264,17 +352,20 @@ export function WeakAreaPracticeWorkspace() {
     );
   }
 
-  const reviewConceptSlug =
+  const reviewConceptHref =
     activeTopicDetail?.linkedRevisionTopicSlug ??
-    WEAK_AREA_TOPICS[0].linkedRevisionTopicSlug;
+    topics[0]?.linkedRevisionTopicSlug
+      ? `/revision/${activeTopicDetail?.linkedRevisionTopicSlug ?? topics[0]?.linkedRevisionTopicSlug}${contextQuery}`
+      : `/revision${contextQuery}`;
 
   const sidebarContent = (
     <>
       <PerformanceOverview
-        weakTopicsCount={WEAK_AREA_TOPICS.length}
+        weakTopicsCount={topics.length}
         weakTopicsAvgPercent={averageBaselineScore}
         practiceAttemptedCount={overallAttemptedCount}
         practiceCorrectCount={overallCorrectCount}
+        isMockData={isMockData}
       />
 
       {/* Quick Actions Card */}
@@ -319,7 +410,7 @@ export function WeakAreaPracticeWorkspace() {
           </button>
 
           <Link
-            href={`/revision/${reviewConceptSlug}`}
+            href={reviewConceptHref}
             onClick={() => setMobilePanelOpen(false)}
             className="flex min-h-control items-center justify-between gap-2 rounded-card-compact border border-border bg-canvas/50 px-3.5 py-2 type-small font-semibold text-ink hover:border-brand/40 hover:bg-subtle/60 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
@@ -333,7 +424,7 @@ export function WeakAreaPracticeWorkspace() {
       </section>
 
       <ImprovementPlan
-        steps={WEAK_AREA_IMPROVEMENT_PLAN}
+        steps={improvementSteps}
         completedIds={practiceState.completedPlanIds}
         onToggleStep={handleTogglePlanStep}
       />
@@ -345,7 +436,7 @@ export function WeakAreaPracticeWorkspace() {
       {/* Breadcrumb */}
       <RevisionBreadcrumb
         segments={[
-          {label: 'Revision', href: '/revision'},
+          {label: 'Revision', href: `/revision${contextQuery}`},
           {label: 'Weak Area Practice'},
         ]}
       />
@@ -399,25 +490,33 @@ export function WeakAreaPracticeWorkspace() {
 
       {/* 5 Overview Metric Cards */}
       <WeakAreaMetrics
-        totalWeakTopics={WEAK_AREA_TOPICS.length}
+        totalWeakTopics={topics.length}
         totalQuestions={totalAllQuestions}
         estimatedMinutes={totalEstimatedMinutes}
         averageScorePercent={averageBaselineScore}
-        estimatedPotentialGain={
-          WEAK_AREA_MOCK_BASELINE.estimatedPotentialGainPercent
-        }
+        estimatedPotentialGain={estimatedPotentialGain}
       />
 
       {/* Main Two-Column Layout */}
       <div className="flex flex-col gap-field-gap lg:flex-row lg:items-start">
         {/* Left Primary Column */}
         <div className="flex min-w-0 flex-1 flex-col gap-field-gap">
-          <WeakTopicList
-            topics={WEAK_AREA_TOPICS}
-            selectedTopicSlug={selectedTopicSlug}
-            answers={practiceState.answers}
-            onSelectTopic={handleSelectTopic}
-          />
+          {topics.length === 0 ? (
+            <EmptyStateCard
+              icon={<Target className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+              title="No weak areas identified yet"
+              description="No weak areas identified yet. Complete a Practice Test to discover topics that need more attention."
+              actionLabel="Go to Practice Tests"
+              actionHref={`/practice${contextQuery}`}
+            />
+          ) : (
+            <WeakTopicList
+              topics={topics}
+              selectedTopicSlug={selectedTopicSlug}
+              answers={practiceState.answers}
+              onSelectTopic={handleSelectTopic}
+            />
+          )}
 
           {currentQuestion && (
             <PracticeQuestionCard
@@ -450,7 +549,7 @@ export function WeakAreaPracticeWorkspace() {
 
           <div>
             <Link
-              href="/revision"
+              href={`/revision${contextQuery}`}
               className="inline-flex min-h-control items-center gap-2 rounded-control border border-border bg-surface px-btn-x type-small font-semibold text-ink hover:border-brand/50 hover:bg-subtle transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />

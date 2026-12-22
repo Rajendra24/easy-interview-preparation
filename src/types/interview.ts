@@ -1,5 +1,13 @@
 import type {CodeChallengeConfig} from '@/types/codeRunner';
 import type {
+  LearnCategoryOption,
+  LearnPathOption,
+  LearnSubcategoryOption,
+  LearnSubjectOption,
+  LearnUserContext,
+  LearningLanguage,
+} from '@/types/learn';
+import type {
   AppHeaderUser,
   AppNavItem,
   AppNotification,
@@ -11,7 +19,8 @@ export type InterviewTopicId =
   | 'nodejs'
   | 'mongodb'
   | 'sql'
-  | 'more';
+  | 'more'
+  | (string & {});
 
 export type PreparationAreaId =
   | 'interview-questions'
@@ -38,6 +47,7 @@ export interface PreparationAreaItem {
   id: PreparationAreaId;
   title: string;
   description: string;
+  hinglishDescription?: string;
   available: boolean;
   badgeText?: string;
   tone: 'brand' | 'info' | 'secondary' | 'warning';
@@ -46,20 +56,26 @@ export interface PreparationAreaItem {
 export interface InterviewQuestionPreview {
   id: string;
   areaId: 'interview-questions' | 'coding-practice';
+  adminSubjectId?: string;
+  topicId?: string;
+  sectionName?: string;
   question: string;
   topicTag: string;
   levelLabel: string;
+  difficulty?: InterviewDifficultyId;
   status: 'practiced' | 'in-progress' | 'not-started';
 }
 
 export interface ContinuePreparationItem {
   id: string;
+  sessionId?: string;
   badgeText: string;
   title: string;
   subtitle: string;
   completedCount: number;
   totalCount: number;
   progressPercent: number;
+  status?: 'in-progress' | 'completed';
 }
 
 export interface InterviewProgressSummary {
@@ -89,9 +105,16 @@ export interface InterviewPageData {
   topics: InterviewTopicOption[];
   preparationAreas: PreparationAreaItem[];
   sampleQuestions: InterviewQuestionPreview[];
-  continuePreparation: ContinuePreparationItem;
+  continuePreparation: ContinuePreparationItem | null;
   progress: InterviewProgressSummary;
   quickResources: QuickResourceItem[];
+  /** Shared Learning Context master catalogs (reused directly from /learn & /practice) */
+  categoriesMaster: LearnCategoryOption[];
+  subcategoriesMaster: LearnSubcategoryOption[];
+  learningPaths: LearnPathOption[];
+  subjectCatalog: Record<string, LearnSubjectOption>;
+  userContext: LearnUserContext;
+  defaultLanguage?: LearningLanguage;
 }
 
 export type InterviewDifficultyId = 'beginner' | 'intermediate' | 'advanced';
@@ -111,6 +134,9 @@ export interface InterviewSetupTopicItem {
 
 export interface InterviewSessionSetupConfig {
   sessionId: string;
+  learningPathId?: string;
+  learningPathName?: string;
+  adminSubjectId?: string;
   subjectId: InterviewTopicId;
   subjectName: string;
   subjectCode: string;
@@ -123,10 +149,14 @@ export interface InterviewSessionSetupConfig {
   defaultSelectedTopicIds: string[];
   availableTopics: InterviewSetupTopicItem[];
   benefits: string[];
+  availableQuestionCount?: number;
 }
 
 export interface PreparedInterviewSession {
   sessionId: string;
+  learningPathId?: string;
+  learningPathName?: string;
+  adminSubjectId?: string;
   subjectId: InterviewTopicId;
   subjectName: string;
   subjectCode: string;
@@ -169,12 +199,15 @@ export interface InterviewModelAnswer {
 
 export interface InterviewQuestion {
   id: string;
+  adminSubjectId?: string;
+  sectionName?: string;
   topicId: string;
   topicLabel: string;
   areaId: PreparationAreaId;
   difficulty: InterviewDifficultyId;
   typeLabel: string;
   question: string;
+  tags?: string[];
   modelAnswer: InterviewModelAnswer;
   /** Optional interactive in-browser coding challenge & automated test cases. */
   codeChallenge?: CodeChallengeConfig;
@@ -239,4 +272,3 @@ export interface InterviewResultAnalytics {
   topicPerformance: InterviewTopicPerformance[];
   topicsToRevise: InterviewRevisionTopic[];
 }
-

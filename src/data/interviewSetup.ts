@@ -1,4 +1,14 @@
+import {
+  ADMIN_LEARNING_PATHS_MOCK_DATA,
+  resolveLearningPaths,
+} from '@/data/adminLearningPaths';
+import {ADMIN_SUBJECTS_MOCK_DATA} from '@/data/adminSubjects';
 import {INTERVIEW_TOPICS, PREPARATION_AREAS} from '@/data/interview';
+import {
+  getInterviewTopicsForSubject,
+  getPublishedInterviewQuestionsForSubject,
+  getSubjectShortCode,
+} from '@/lib/interviewQuestionBank';
 import type {
   InterviewDifficultyId,
   InterviewDifficultyOption,
@@ -43,14 +53,28 @@ const SLUG_TO_AREA_MAP: Record<string, PreparationAreaId> = {
   'mock-interview': 'mock-interview',
 };
 
-const SUBJECT_CODE_MAP: Record<InterviewTopicId, string> = {
-  javascript: 'JS',
-  react: 'RE',
-  nodejs: 'NJ',
-  mongodb: 'DB',
-  sql: 'SQL',
-  more: 'DEV',
+const LEGACY_SUBJECT_SLUG_TO_ADMIN_ID: Record<string, string> = {
+  javascript: 'subject-002',
+  react: 'subject-009',
+  nodejs: 'subject-011',
+  mongodb: 'subject-013',
+  sql: 'subject-012',
 };
+
+const ADMIN_ID_TO_SLUG = new Map(
+  ADMIN_SUBJECTS_MOCK_DATA.map((subject) => [subject.id, subject.slug]),
+);
+
+const SUBJECT_BY_SLUG = new Map(
+  ADMIN_SUBJECTS_MOCK_DATA.map((subject) => [subject.slug.toLowerCase(), subject]),
+);
+
+const SUBJECT_BY_ID = new Map(
+  ADMIN_SUBJECTS_MOCK_DATA.map((subject) => [subject.id.toLowerCase(), subject]),
+);
+
+const RESOLVED_PATHS = resolveLearningPaths(ADMIN_LEARNING_PATHS_MOCK_DATA);
+const PATH_BY_ID = new Map(RESOLVED_PATHS.map((p) => [p.id, p]));
 
 const AREA_TOPICS_MAP: Record<PreparationAreaId, InterviewSetupTopicItem[]> = {
   'interview-questions': [
@@ -122,6 +146,7 @@ const AREA_METADATA_MAP: Record<
     setupDescription:
       'Solve hands-on coding problems with structured approaches and solutions.',
     formatLabel: 'Coding Challenges',
+    formatLabelFallback: 'Coding & Approach',
     defaultDifficulty: 'intermediate',
     defaultSelectedTopicIds: ['arrays-strings', 'objects-maps', 'higher-order'],
     benefits: [
@@ -131,6 +156,12 @@ const AREA_METADATA_MAP: Record<
       'Edge-case checklists and complexity notes',
       'Interview tips and best practices',
     ],
+  } as {
+    setupDescription: string;
+    formatLabel: string;
+    defaultDifficulty: InterviewDifficultyId;
+    defaultSelectedTopicIds: string[];
+    benefits: string[];
   },
   'system-design': {
     setupDescription:
@@ -162,51 +193,176 @@ const AREA_METADATA_MAP: Record<
   },
 };
 
+function encodePathSuffix(learningPathId?: string): string {
+  if (!learningPathId || learningPathId === 'path-003') return '1';
+  const match = learningPathId.match(/(\d+)$/);
+  if (!match) return '1';
+  const num = Number(match[1]);
+  if (num === 1) return '101';
+  if (num === 3) return '1';
+  return String(num);
+}
+
+function decodePathIdFromSuffix(suffixNum: string): string {
+  const num = Number(suffixNum);
+  if (num === 1 || Number.isNaN(num)) return 'path-003';
+  if (num === 101) return 'path-001';
+  return `path-${String(num).padStart(3, '0')}`;
+}
+
 export function buildInterviewSessionId(
-  subjectId: InterviewTopicId,
+  subjectIdOrSlug: InterviewTopicId | string,
   areaId: PreparationAreaId,
+  learningPathId?: string,
 ): string {
-  return `${subjectId}-${AREA_SLUG_MAP[areaId]}-1`;
+  const normalized = subjectIdOrSlug.trim().toLowerCase();
+  const slug =
+    ADMIN_ID_TO_SLUG.get(normalized) ??
+    SUBJECT_BY_ID.get(normalized)?.slug ??
+    normalized;
+  const suffix = encodePathSuffix(learningPathId);
+  return `${slug}-${AREA_SLUG_MAP[areaId]}-${suffix}`;
+}
+
+export interface InterviewSetupContextOverrides {
+  learningPathId?: string;
+  adminSubjectId?: string;
+  topicId?: string;
+  difficulty?: InterviewDifficultyId;
 }
 
 export function resolveInterviewSessionConfig(
   rawSessionId: string,
+  overrides?: InterviewSetupContextOverrides,
 ): InterviewSessionSetupConfig | null {
   const normalized = rawSessionId.trim().toLowerCase();
 
-  // Match pattern: <subjectId>-<areaSlug>-<number>
-  const match = normalized.match(/^([a-z0-9]+)-([a-z-]+)-(\d+)$/);
-  if (!match) {
+  // Match pattern: <subjectSlug>-<areaSlug>-<numericSuffix> using known area slugs cleanly
+  const areaSlugs = Object.keys(SLUG_TO_AREA_MAP);
+  let matchedSubjectSlug = '';
+  let matchedAreaSlug = '';
+  let matchedNum = '1';
+
+  for (const areaSlug of areaSlugs) {
+    const marker = `-${areaSlug}-`;
+    const idx = normalized.lastIndexOf(marker);
+    if (idx > 0) {
+      const candidateNum = normalized.slice(idx + marker.length);
+      if (/^\d+$/.test(candidateNum)) {
+        matchedSubjectSlug = normalized.slice(0, idx);
+        matchedAreaSlug = areaSlug;
+        matchedNum = candidateNum;
+        break;
+      }
+    }
+  }
+
+  if (!matchedSubjectSlug || !matchedAreaSlug) {
     return null;
   }
 
-  const [, rawSubject, rawAreaSlug] = match;
-  const subjectOption = INTERVIEW_TOPICS.find(
-    (topic) => topic.id === rawSubject,
-  );
-  const areaId = SLUG_TO_AREA_MAP[rawAreaSlug];
+  const areaId = SLUG_TO_AREA_MAP[matchedAreaSlug];
   const areaOption = PREPARATION_AREAS.find((area) => area.id === areaId);
-
-  if (!subjectOption || !areaId || !areaOption) {
+  if (!areaId || !areaOption) {
     return null;
   }
+
+  const overrideSubject = overrides?.adminSubjectId
+    ? SUBJECT_BY_ID.get(overrides.adminSubjectId.toLowerCase())
+    : undefined;
+  const adminSubject =
+    overrideSubject ??
+    SUBJECT_BY_SLUG.get(matchedSubjectSlug) ??
+    (LEGACY_SUBJECT_SLUG_TO_ADMIN_ID[matchedSubjectSlug]
+      ? SUBJECT_BY_ID.get(LEGACY_SUBJECT_SLUG_TO_ADMIN_ID[matchedSubjectSlug])
+      : undefined);
+
+  const legacySubject = INTERVIEW_TOPICS.find(
+    (topic) => topic.id === matchedSubjectSlug,
+  );
+
+  if (!adminSubject && !legacySubject) {
+    return null;
+  }
+
+  const resolvedAdminSubjectId =
+    adminSubject?.id ??
+    LEGACY_SUBJECT_SLUG_TO_ADMIN_ID[matchedSubjectSlug] ??
+    'subject-002';
+  const subjectName = adminSubject?.name ?? legacySubject?.label ?? 'JavaScript';
+  const subjectSlug = adminSubject?.slug ?? legacySubject?.id ?? 'javascript';
+  const subjectCode = getSubjectShortCode(resolvedAdminSubjectId, subjectName);
+
+  const resolvedLearningPathId =
+    overrides?.learningPathId && PATH_BY_ID.has(overrides.learningPathId)
+      ? overrides.learningPathId
+      : decodePathIdFromSuffix(matchedNum);
+  const resolvedLearningPath = PATH_BY_ID.get(resolvedLearningPathId);
 
   const meta = AREA_METADATA_MAP[areaId];
 
+  // For JavaScript curated interactive sets, keep existing topic IDs; otherwise derive topics from published Subject questions
+  const isJsCuratedArea =
+    resolvedAdminSubjectId === 'subject-002' &&
+    (areaId === 'interview-questions' || areaId === 'coding-practice');
+
+  const derivedTopics = isJsCuratedArea
+    ? AREA_TOPICS_MAP[areaId]
+    : getInterviewTopicsForSubject(resolvedAdminSubjectId, areaId);
+
+  const availableTopics =
+    derivedTopics.length > 0 ? derivedTopics : AREA_TOPICS_MAP[areaId];
+
+  const availablePool = getPublishedInterviewQuestionsForSubject(
+    resolvedAdminSubjectId,
+    areaId,
+  );
+
+  const requestedTopicParam = overrides?.topicId?.toLowerCase();
+  const matchedTopic = requestedTopicParam
+    ? availableTopics.find(
+        (t) => t.id.toLowerCase() === requestedTopicParam,
+      ) ??
+      availableTopics.find(
+        (t) =>
+          requestedTopicParam.includes(t.id.toLowerCase()) ||
+          t.id.toLowerCase().includes(requestedTopicParam),
+      )
+    : undefined;
+  const requestedTopicValid = matchedTopic?.id ?? null;
+
+  const defaultSelectedTopicIds = requestedTopicValid
+    ? [requestedTopicValid]
+    : isJsCuratedArea
+      ? meta.defaultSelectedTopicIds
+      : availableTopics.slice(0, Math.min(3, availableTopics.length)).map((t) => t.id);
+
+  const defaultDifficulty: InterviewDifficultyId =
+    overrides?.difficulty &&
+    (overrides.difficulty === 'beginner' ||
+      overrides.difficulty === 'intermediate' ||
+      overrides.difficulty === 'advanced')
+      ? overrides.difficulty
+      : meta.defaultDifficulty;
+
   return {
     sessionId: normalized,
-    subjectId: subjectOption.id,
-    subjectName: subjectOption.label,
-    subjectCode: SUBJECT_CODE_MAP[subjectOption.id],
+    learningPathId: resolvedLearningPathId,
+    learningPathName: resolvedLearningPath?.name,
+    adminSubjectId: resolvedAdminSubjectId,
+    subjectId: subjectSlug,
+    subjectName,
+    subjectCode,
     areaId,
     preparationType: areaOption.title,
     preparationDescription: meta.setupDescription,
     formatLabel: meta.formatLabel,
     tone: areaOption.tone,
-    defaultDifficulty: meta.defaultDifficulty,
-    defaultSelectedTopicIds: meta.defaultSelectedTopicIds,
-    availableTopics: AREA_TOPICS_MAP[areaId],
+    defaultDifficulty,
+    defaultSelectedTopicIds,
+    availableTopics,
     benefits: meta.benefits,
+    availableQuestionCount: availablePool.length,
   };
 }
 
@@ -214,8 +370,14 @@ export function calculateInterviewSessionMetrics(params: {
   availableTopics: InterviewSetupTopicItem[];
   selectedTopicIds: string[];
   difficulty: InterviewDifficultyId;
+  maxAvailableQuestions?: number;
 }): {totalQuestions: number; estimatedMinutes: number} {
-  const {availableTopics, selectedTopicIds, difficulty} = params;
+  const {
+    availableTopics,
+    selectedTopicIds,
+    difficulty,
+    maxAvailableQuestions,
+  } = params;
   if (selectedTopicIds.length === 0) {
     return {totalQuestions: 0, estimatedMinutes: 0};
   }
@@ -228,7 +390,10 @@ export function calculateInterviewSessionMetrics(params: {
     .filter((topic) => selectedTopicIds.includes(topic.id))
     .reduce((sum, topic) => sum + topic.baseQuestions, 0);
 
-  const totalQuestions = Math.max(2, baseSum + difficultyOption.questionDelta);
+  let totalQuestions = Math.max(2, baseSum + difficultyOption.questionDelta);
+  if (typeof maxAvailableQuestions === 'number' && maxAvailableQuestions > 0) {
+    totalQuestions = Math.min(totalQuestions, maxAvailableQuestions);
+  }
   const estimatedMinutes = totalQuestions * difficultyOption.minutesPerQuestion;
 
   return {totalQuestions, estimatedMinutes};

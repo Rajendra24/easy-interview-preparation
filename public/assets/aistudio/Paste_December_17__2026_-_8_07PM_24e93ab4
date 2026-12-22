@@ -1,0 +1,1674 @@
+# Task: Implement Admin Review Details UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing the **Easy Interview Preparation** application using Next.js, TypeScript and the existing application design system.
+
+The learner-facing application and Admin Panel exist within the same Next.js project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 24 — Review Details**.
+
+**Page Name:** Review Details  
+**Image Reference:** `admin-review-details`  
+**Route:** `/admin/review/[contentId]`
+
+### Reference Materials
+
+1. Attached Review Details UI screenshot — Primary visual reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available.
+3. `/admin/review` — Existing Review Queue page.
+4. `/admin/lessons/[lessonId]` — Existing Edit Lesson page.
+5. `/admin/questions/[questionId]` — Existing Edit Practice Question page.
+6. `/admin/interviews/[questionId]` — Existing Edit Interview Question page.
+7. Existing Admin Sidebar, Header, theme tokens and shared UI components.
+
+### Objective
+
+Build a professional, responsive, fully interactive **Review Details** page.
+
+This page allows administrators to inspect submitted learning content, verify its quality, provide feedback and take review decisions.
+
+The page must support:
+
+- Dynamic Content ID routing.
+- Submitted content identification.
+- Read-only content preview.
+- Content-type-specific preview.
+- Submission information.
+- Review notes.
+- Review history.
+- Review summary.
+- Quality checklist.
+- Reviewer feedback.
+- Request Changes.
+- Reject.
+- Approve.
+- Confirmation dialogs.
+- Review Queue integration.
+
+Use client-side mock data only.
+
+Do not implement backend APIs, database operations or real publishing.
+
+---
+
+## 2. Strict Existing Application Protection
+
+The following 23 Admin pages are already completed:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+15. `/admin/questions`
+16. `/admin/questions/new`
+17. `/admin/questions/[questionId]`
+18. `/admin/interviews`
+19. `/admin/interviews/new`
+20. `/admin/interviews/[questionId]`
+21. `/admin/import`
+22. `/admin/import/history`
+23. `/admin/review`
+
+### Mandatory Rules
+
+- DO NOT rebuild the application.
+- DO NOT redesign completed Admin pages.
+- DO NOT modify learner-facing pages.
+- DO NOT change authentication or authorization.
+- DO NOT modify global CSS or Tailwind configuration.
+- DO NOT replace the existing Admin Sidebar or Header.
+- DO NOT change the existing learning-content hierarchy.
+- DO NOT change existing Lesson, Practice Question or Interview Question master models unnecessarily.
+- DO NOT implement backend APIs.
+- DO NOT implement database operations.
+- DO NOT implement real publishing.
+- DO NOT introduce unnecessary dependencies.
+- Reuse existing shared components.
+- Keep changes isolated to the Review Details module.
+- Preserve responsive design and Light/Dark theme support.
+
+### Allowed Changes
+
+- Create `/admin/review/[contentId]`.
+- Create isolated Review Details components.
+- Reuse Review Queue mock data.
+- Add content-type-specific previews.
+- Add quality checklist interactions.
+- Add review notes.
+- Add mock review decisions.
+- Add confirmation dialogs.
+- Add minimal shared review-state utilities where necessary.
+
+---
+
+## 3. Review Details Architecture
+
+The page supports three content types:
+
+1. Lessons.
+2. Practice Questions.
+3. Interview Questions.
+
+### Review Status Values
+
+- Pending.
+- In Review.
+- Approved.
+- Rejected.
+
+### Review Priority Values
+
+- High.
+- Medium.
+- Low.
+
+### Review Actions
+
+- Request Changes.
+- Reject.
+- Approve.
+
+### Important
+
+Review Status and Publication Status are separate concepts.
+
+For example:
+
+Review Status: Approved  
+Publication Status: Draft
+
+Approval does not automatically publish content.
+
+Do not modify the actual learner-facing publication state.
+
+---
+
+## 4. Dynamic Route Handling
+
+Implement:
+
+`/admin/review/[contentId]`
+
+### Example
+
+`/admin/review/CNT-1089`
+
+### Requirements
+
+1. Read the Content ID from the dynamic route.
+2. Find the matching review record.
+3. Load the corresponding content preview.
+4. Display the correct metadata.
+5. Display the correct review status.
+6. Display the correct priority.
+7. Display the correct submitter.
+8. Display the correct submission timestamp.
+9. Display matching notes and history.
+10. Handle unknown Content IDs gracefully.
+
+### Important
+
+Do not hardcode `CNT-1089` as the only supported record.
+
+Different Content IDs must display different content.
+
+---
+
+## 5. Unknown Content ID Handling
+
+If the Content ID does not exist:
+
+### Heading
+
+**Review Not Found**
+
+### Description
+
+`The requested review record could not be found.`
+
+### Action
+
+**Back to Review Queue**
+
+Navigate to:
+
+`/admin/review`
+
+### Requirements
+
+- Do not crash.
+- Do not display unrelated mock content.
+- Do not silently redirect to a different record.
+- Use the existing Admin empty-state design.
+
+---
+
+## 6. Page Layout
+
+Reuse the existing Admin layout.
+
+### Sidebar
+
+Keep existing navigation:
+
+- Dashboard.
+- Categories.
+- Learning Paths.
+- Subjects.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+- Import Content.
+- Review & Publish.
+- Settings.
+
+Highlight:
+
+**Review & Publish**
+
+### Header
+
+Reuse:
+
+- Breadcrumb.
+- Theme toggle.
+- Notification icon.
+- Admin avatar.
+
+### Breadcrumb
+
+`Review & Publish > Review Queue > Review Details`
+
+### Navigation
+
+Review Queue breadcrumb:
+
+`/admin/review`
+
+### Page Heading
+
+**Review Details**
+
+### Subtitle
+
+`Review the submitted content, check quality and take an action.`
+
+---
+
+## 7. Header Action Buttons
+
+Display four buttons.
+
+1. Back to Review Queue.
+2. Request Changes.
+3. Reject.
+4. Approve.
+
+### Back to Review Queue
+
+Navigate to:
+
+`/admin/review`
+
+### Request Changes
+
+Outlined blue button.
+
+### Reject
+
+Soft red button.
+
+### Approve
+
+Solid green button.
+
+### Requirements
+
+- Match screenshot spacing.
+- Use consistent icons.
+- Disable invalid actions.
+- Provide confirmation dialogs.
+- Do not perform backend updates.
+
+---
+
+## 8. Main Desktop Layout
+
+Use two columns.
+
+### Left Column
+
+Approximately 65–70%.
+
+Contains:
+
+- Content Summary Card.
+- Tabs.
+- Content Preview.
+- Submission Information.
+- Review Notes.
+- Review History.
+
+### Right Column
+
+Approximately 30–35%.
+
+Contains:
+
+- Review Summary.
+- Review Checklist.
+- Add Review Notes.
+
+### Requirements
+
+- Match screenshot layout.
+- Use existing Admin cards.
+- Maintain consistent spacing.
+- Support responsive stacking.
+
+---
+
+## 9. Content Summary Card
+
+Display a prominent content identification card.
+
+### Screenshot Example
+
+Title:
+
+**JavaScript Closures Explained**
+
+Content ID:
+
+`CNT-1089`
+
+Content Type:
+
+`Lesson`
+
+Submitted By:
+
+`Rohit Sharma`
+
+Priority:
+
+`High`
+
+Review Status:
+
+`Pending`
+
+Submitted On:
+
+`Jan 16, 2025, 04:25 PM`
+
+### Visual Requirements
+
+- Content-type icon.
+- Large content title.
+- Metadata row.
+- Priority badge.
+- Review status badge.
+- Submission date aligned to the right.
+
+### Important
+
+Use actual selected mock record data.
+
+Do not hardcode the screenshot record for every route.
+
+---
+
+## 10. Content Type Icons
+
+### Lesson
+
+Book icon.
+
+Purple accent.
+
+### Practice Question
+
+Target or checklist icon.
+
+Blue accent.
+
+### Interview Question
+
+Chat bubble icon.
+
+Violet accent.
+
+### Requirements
+
+- Reuse existing content-type badge components.
+- Keep colors consistent with Review Queue.
+- Display correct icon for selected content type.
+
+---
+
+## 11. Priority Badges
+
+### High
+
+Red.
+
+### Medium
+
+Amber.
+
+### Low
+
+Green.
+
+### Requirements
+
+- Display text and icon.
+- Match Review Queue styling.
+- Use consistent internal priority values.
+
+---
+
+## 12. Review Status Badges
+
+### Pending
+
+Amber.
+
+### In Review
+
+Blue.
+
+### Approved
+
+Green.
+
+### Rejected
+
+Red.
+
+### Requirements
+
+- Match Review Queue colors.
+- Update when mock review state changes.
+- Keep Review Summary synchronized.
+- Keep Content Summary synchronized.
+
+---
+
+## 13. Content Tabs
+
+Display four tabs.
+
+1. Content.
+2. Submission Info.
+3. Review Notes.
+4. History.
+
+### Default
+
+Content.
+
+### Requirements
+
+- Functional tab switching.
+- Active tab highlighted in blue.
+- Preserve selected record identity.
+- Avoid unnecessary page reloads.
+- Accessible keyboard navigation.
+- Use existing Tabs component if available.
+
+### Important
+
+The screenshot shows the Content tab selected.
+
+---
+
+## 14. Content Tab
+
+The Content tab displays the submitted learning content.
+
+### Requirements
+
+- Read-only preview.
+- Content-type-specific rendering.
+- Proper headings.
+- Readable paragraphs.
+- Code formatting where applicable.
+- Preserve line breaks.
+- Preserve submitted content structure.
+- Do not allow editing directly in the review preview.
+
+### Important
+
+Do not render all content types using the Lesson layout.
+
+---
+
+## 15. Lesson Content Preview
+
+For Lesson records, display:
+
+- Lesson Title.
+- Description.
+- Main Content.
+- Section Headings.
+- Paragraphs.
+- Code Examples.
+- Example Outputs.
+- Supporting Notes.
+
+### Screenshot Example
+
+Title:
+
+**JavaScript Closures Explained**
+
+Description:
+
+`A closure is a feature in JavaScript where an inner function has access to the variables of its outer function, even after the outer function has finished executing.`
+
+### Section Heading
+
+**How Closures Work?**
+
+Explanation:
+
+`Closures work by keeping a reference to the lexical environment of the outer function.`
+
+### Code Example
+
+```javascript id="q41a2x"
+function outer() {
+  let count = 0;
+
+  return function inner() {
+    count++;
+    return count;
+  };
+}
+```
+
+### Example Heading
+
+**Example: Counter using Closure**
+
+```javascript id="7zmsu4"
+const counter = outer();
+
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3
+```
+
+### Important
+
+This is sample Lesson content for the screenshot record.
+
+Other Lesson records must display their own content.
+
+---
+
+## 16. Code Block Requirements
+
+For submitted content containing code:
+
+- Use monospace typography.
+- Preserve indentation.
+- Preserve line breaks.
+- Provide Copy button.
+- Support horizontal scrolling.
+- Use readable syntax highlighting if an existing component supports it.
+- Support Light/Dark theme.
+
+### Copy Button
+
+On click:
+
+- Copy the displayed code.
+- Show success feedback.
+- Do not modify the code.
+
+### Important
+
+Do not execute submitted code in the browser.
+
+Treat imported or submitted code as untrusted content.
+
+---
+
+## 17. Practice Question Preview
+
+When Content Type is Practice Question, render the existing question structure.
+
+### Common Fields
+
+- Question Text.
+- Question Type.
+- Difficulty.
+- Status.
+- Explanation.
+- Selected Hierarchy.
+
+### Supported Types
+
+- MCQ.
+- Multiple Select.
+- True / False.
+- Coding.
+- Output Based.
+
+### MCQ
+
+Display:
+
+- Question.
+- Answer options.
+- Correct answer.
+- Explanation.
+
+### Multiple Select
+
+Display:
+
+- Question.
+- Options.
+- Multiple correct answers.
+- Explanation.
+
+### True / False
+
+Display:
+
+- Statement.
+- Correct boolean answer.
+- Explanation.
+
+### Coding
+
+Display:
+
+- Coding prompt.
+- Programming language.
+- Code template, if available.
+- Test cases, if available.
+- Expected solution or evaluation details according to existing model.
+
+### Output Based
+
+Display:
+
+- Code snippet.
+- Expected output.
+- Explanation.
+
+### Important
+
+This is an Admin review interface.
+
+Correct answers should be visible to the reviewer.
+
+Do not reuse a learner-facing test interface that hides correct answers.
+
+---
+
+## 18. Interview Question Preview
+
+When Content Type is Interview Question, display:
+
+- Question Text.
+- Detailed Answer.
+- Difficulty.
+- Tags.
+- Estimated Answer Time.
+- Include in Interview Preparation.
+- Featured Status.
+- Selected Hierarchy.
+
+### Requirements
+
+- Read-only.
+- Preserve answer formatting.
+- Display code examples if included.
+- Display tags consistently.
+- Reuse existing Interview Question model.
+
+### Important
+
+Interview Questions are descriptive.
+
+Do not display MCQ options unless the underlying content model actually contains them.
+
+---
+
+## 19. Content Hierarchy Information
+
+Display the selected learning hierarchy where available.
+
+### Hierarchy
+
+Category → Subcategory → Learning Path → Subject → Section → Topic
+
+### Screenshot Example
+
+Category: Working Professional  
+Subcategory: Software Development  
+Learning Path: Frontend Development  
+Subject: JavaScript  
+Section: JavaScript Basics  
+Topic: Variables & Scope
+
+### Requirements
+
+- Resolve names from existing master data.
+- Use stable IDs.
+- Respect reusable Subject mappings.
+- Do not create duplicate hierarchy records.
+- Do not modify hierarchy relationships.
+
+---
+
+## 20. Submission Info Tab
+
+Display detailed submission metadata.
+
+### Fields
+
+- Content ID.
+- Review Record ID, if separate.
+- Content Type.
+- Content Title.
+- Priority.
+- Review Status.
+- Submitted By.
+- Submitted On.
+- Submission Source.
+- Assigned Reviewer, if available.
+- Last Updated.
+- Learning Hierarchy.
+- Publication Status, if available.
+
+### Submission Source
+
+Examples:
+
+- Manual Entry.
+- Bulk Import.
+
+### Requirements
+
+- Read-only metadata.
+- Proper labels.
+- Consistent formatting.
+- Use selected record data.
+- Show `Not Assigned` where appropriate.
+
+---
+
+## 21. Review Notes Tab
+
+Display previously recorded review notes.
+
+### Each Note Should Include
+
+- Note ID.
+- Reviewer Name.
+- Note Text.
+- Created Date.
+- Related Action, if available.
+
+### Example
+
+Reviewer: Admin  
+Date: Jan 16, 2025  
+Note: `Please verify the explanation of lexical scope.`
+
+### Requirements
+
+- Chronological ordering.
+- Readable note cards.
+- Empty state when no notes exist.
+- Note count in tab label.
+- Update count after adding a mock note.
+
+### Empty State
+
+**No Review Notes Yet**
+
+`Review comments and feedback will appear here.`
+
+---
+
+## 22. History Tab
+
+Display a review activity timeline.
+
+### Possible Events
+
+- Content Submitted.
+- Review Started.
+- Review Note Added.
+- Changes Requested.
+- Review Approved.
+- Review Rejected.
+
+### Each Event
+
+- Event Type.
+- Actor.
+- Timestamp.
+- Optional Description.
+
+### Requirements
+
+- Chronological timeline.
+- Use selected record history.
+- Match existing Admin styling.
+- No fabricated real audit records.
+
+### Important
+
+In the UI-first phase, history is mock/client-side only.
+
+Do not claim permanent audit logging.
+
+---
+
+## 23. Right Panel — Review Summary
+
+Card Title:
+
+**Review Summary**
+
+Display:
+
+- Content ID.
+- Content Type.
+- Priority.
+- Review Status.
+- Submitted By.
+- Submitted On.
+
+### Screenshot Example
+
+Content ID: CNT-1089  
+Content Type: Lesson  
+Priority: High  
+Review Status: Pending  
+Submitted By: Rohit Sharma  
+Submitted On: Jan 16, 2025, 04:25 PM
+
+### Requirements
+
+- Use selected record data.
+- Reuse status badges.
+- Reuse priority badges.
+- Display submitter avatar/initials.
+- Update status after mock actions.
+- Keep synchronized with Content Summary.
+
+---
+
+## 24. Right Panel — Review Checklist
+
+Card Title:
+
+**Review Checklist**
+
+Display six checkboxes.
+
+1. Content is technically accurate.
+2. Explanation is clear and easy to understand.
+3. Examples and code (if any) are correct.
+4. Content is complete and well-structured.
+5. No duplicate or similar content exists.
+6. Follows content and formatting guidelines.
+
+### Requirements
+
+- Functional checkboxes.
+- Maintain checklist state.
+- Support checked and unchecked states.
+- Use accessible labels.
+- Display clear visual feedback.
+- Match screenshot layout.
+
+### Important
+
+Do not precheck all items by default.
+
+The screenshot shows one checked item as a visual example.
+
+---
+
+## 25. Checklist Completion Logic
+
+### Approval Requirement
+
+All applicable checklist items must be completed before approval.
+
+### Requirements
+
+- Track completion count.
+- Disable Approve when required checks are incomplete.
+- Show helpful validation feedback.
+- Preserve checklist state while switching tabs.
+- Reset appropriately when changing Content ID.
+
+### Important
+
+A checkbox confirms the reviewer's assessment.
+
+Do not automatically mark content technically accurate without human review.
+
+---
+
+## 26. Right Panel — Add Review Notes
+
+Card Title:
+
+**Add Review Notes**
+
+### Textarea Placeholder
+
+`Add your review comments, feedback or reasons for changes...`
+
+### Character Limit
+
+500 characters.
+
+### Requirements
+
+- Controlled textarea.
+- Character counter.
+- Prevent exceeding limit.
+- Preserve text while switching tabs.
+- Support Light/Dark theme.
+- Show validation feedback.
+
+### Screenshot Example
+
+`0 / 500`
+
+### Important
+
+Notes should not be permanently saved to a backend.
+
+---
+
+## 27. Saving Review Notes
+
+The screenshot contains a review-notes textarea without a separate Save button.
+
+Implement one clear behavior.
+
+### Preferred Approach
+
+Add a small **Save Note** button inside the notes card if consistent with the existing Admin design.
+
+### On Save
+
+1. Validate nonempty text.
+2. Add a mock review note.
+3. Update Review Notes tab count.
+4. Add a mock history event.
+5. Clear the input after successful local save.
+6. Show a clear client-side success message.
+
+### Important
+
+Do not claim permanent persistence.
+
+If the project already has a shared mock review store, reuse it.
+
+---
+
+## 28. Request Changes Action
+
+Header Button:
+
+**Request Changes**
+
+### Behavior
+
+1. Check that the record is eligible for review action.
+2. Require meaningful feedback.
+3. Open a confirmation dialog.
+4. Display the selected Content ID and title.
+5. Display the feedback summary.
+6. Require confirmation.
+7. Apply the supported mock review workflow.
+8. Update notes/history where appropriate.
+9. Show UI-only confirmation.
+
+### Important
+
+The existing review statuses are:
+
+- Pending.
+- In Review.
+- Approved.
+- Rejected.
+
+Do not introduce `changes_requested` as a new persisted status without updating the shared review model.
+
+### UI-First Approach
+
+Represent Request Changes as a review action/event and feedback entry.
+
+Keep the review status consistent with the existing workflow.
+
+---
+
+## 29. Reject Action
+
+Header Button:
+
+**Reject**
+
+### Requirements
+
+- Red button.
+- Require a rejection reason.
+- Open confirmation dialog.
+- Display selected Content ID.
+- Display selected Content Title.
+- Explain the action.
+- Prevent accidental rejection.
+
+### On Confirm
+
+- Update mock review status to Rejected.
+- Add rejection reason to mock notes.
+- Add a mock history event.
+- Update Review Summary.
+- Update Content Summary.
+- Synchronize Review Queue if shared state supports it.
+
+### Important
+
+Do not permanently reject real content.
+
+---
+
+## 30. Approve Action
+
+Header Button:
+
+**Approve**
+
+### Requirements
+
+- Green button.
+- Require completion of applicable quality checklist items.
+- Confirm the selected record is eligible for approval.
+- Open confirmation dialog.
+- Display Content ID and title.
+- Explain the action.
+
+### On Confirm
+
+- Update mock review status to Approved.
+- Add a mock history event.
+- Update Review Summary.
+- Update Content Summary.
+- Synchronize Review Queue if shared state supports it.
+
+### Important
+
+Approval must not automatically publish content.
+
+Do not modify real learner-facing content visibility.
+
+---
+
+## 31. Valid Review State Transitions
+
+### Pending
+
+Allowed next state:
+
+- In Review.
+
+### In Review
+
+Allowed next states:
+
+- Approved.
+- Rejected.
+
+### Approved
+
+Terminal review state unless a supported reopen workflow exists.
+
+### Rejected
+
+Terminal review state unless a supported resubmission workflow exists.
+
+### Request Changes
+
+Treat as a feedback action under the existing review workflow unless the application already supports a dedicated status.
+
+### Requirements
+
+- Do not allow arbitrary transitions.
+- Disable inappropriate actions.
+- Show clear feedback when an action is unavailable.
+- Keep state transitions consistent with Review Queue.
+
+### Important
+
+If a Pending record must be moved to In Review before approval or rejection, provide a clear **Start Review** action or follow the existing Review Queue transition behavior.
+
+Do not silently bypass the workflow.
+
+---
+
+## 32. Confirmation Dialogs
+
+Use reusable Admin confirmation dialogs.
+
+### Request Changes Dialog
+
+- Content Title.
+- Feedback.
+- Cancel.
+- Confirm Request.
+
+### Reject Dialog
+
+- Content Title.
+- Rejection Reason.
+- Cancel.
+- Confirm Rejection.
+
+### Approve Dialog
+
+- Content Title.
+- Checklist Confirmation.
+- Cancel.
+- Confirm Approval.
+
+### Requirements
+
+- Accessible.
+- Keyboard operable.
+- Escape-key support.
+- Focus management.
+- Clear button labels.
+- Prevent duplicate submissions.
+- No backend calls.
+
+---
+
+## 33. Unsaved Changes Detection
+
+Track unsaved changes in:
+
+- Review checklist.
+- Review notes.
+- Pending confirmation actions.
+
+### Requirements
+
+- Warn before navigating away when unsaved review work exists.
+- Provide Continue Reviewing and Discard Changes options.
+- Avoid warnings when no changes exist.
+- Reset dirty state after a supported mock save.
+
+---
+
+## 34. Integration with Review Queue
+
+Existing route:
+
+`/admin/review`
+
+### Requirements
+
+- Back button returns to Review Queue.
+- Breadcrumb returns to Review Queue.
+- View Details from Review Queue opens the correct Content ID.
+- Different Content IDs display different records.
+- Use shared mock review data where available.
+- Preserve Review Queue filters when returning if existing navigation/state patterns support it.
+
+### Important
+
+Do not rebuild Review Queue.
+
+Only add minimal integration if necessary.
+
+---
+
+## 35. Integration with Existing Content Models
+
+The selected review record may reference:
+
+- Lesson.
+- Practice Question.
+- Interview Question.
+
+### Requirements
+
+- Preserve original content IDs.
+- Resolve correct content type.
+- Reuse existing mock content data.
+- Do not duplicate master content unnecessarily.
+- Keep review metadata separate from content data.
+- Do not modify published content through the review preview.
+
+---
+
+## 36. Suggested TypeScript Models
+
+Reuse existing project types where possible.
+
+### Review Status
+
+```typescript
+type ReviewStatus =
+  | "pending"
+  | "in_review"
+  | "approved"
+  | "rejected";
+```
+
+### Review Action
+
+```typescript
+type ReviewAction =
+  | "start_review"
+  | "request_changes"
+  | "approve"
+  | "reject";
+```
+
+### Review Note
+
+```typescript
+interface ReviewNote {
+  id: string;
+  reviewId: string;
+  reviewerName: string;
+  text: string;
+  createdAt: string;
+  action?: ReviewAction;
+}
+```
+
+### Review History Event
+
+```typescript
+interface ReviewHistoryEvent {
+  id: string;
+  reviewId: string;
+  action: ReviewAction | "submitted" | "note_added";
+  actorName: string;
+  createdAt: string;
+  description?: string;
+}
+```
+
+### Review Checklist
+
+```typescript
+interface ReviewChecklist {
+  technicalAccuracy: boolean;
+  explanationClarity: boolean;
+  examplesCorrect: boolean;
+  contentComplete: boolean;
+  noDuplicates: boolean;
+  formattingGuidelines: boolean;
+}
+```
+
+### Important
+
+Reuse existing shared types when available.
+
+Do not create conflicting definitions.
+
+---
+
+## 37. State Management
+
+Use the existing Admin state-management approach.
+
+### Suggested State
+
+- Selected Content ID.
+- Selected Review Record.
+- Active Tab.
+- Review Checklist.
+- Review Notes Input.
+- Saved Mock Notes.
+- Review History.
+- Confirmation Dialog State.
+- Pending Review Action.
+- Dirty State.
+
+### Requirements
+
+- Avoid duplicate derived state.
+- Keep selected record identity stable.
+- Reset local state when Content ID changes.
+- Keep status badges synchronized.
+- Avoid unnecessary global state changes.
+
+---
+
+## 38. Responsive Design
+
+Support:
+
+- Desktop: 1440px+.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 375px and 430px.
+
+### Desktop
+
+- Two-column layout.
+- Header actions aligned right.
+- Content preview left.
+- Review panels right.
+
+### Tablet
+
+- Stack panels where needed.
+- Wrap header actions.
+- Keep tabs accessible.
+- Maintain readable code blocks.
+
+### Mobile
+
+- Existing mobile Admin Sidebar behavior.
+- Single-column layout.
+- Header actions stack or wrap.
+- Tabs scroll horizontally if necessary.
+- Code blocks scroll horizontally.
+- Checklist remains usable.
+- Notes textarea full width.
+- Confirmation dialogs fit viewport.
+
+### Important
+
+Avoid page-level horizontal overflow.
+
+Do not shrink text excessively.
+
+---
+
+## 39. Light and Dark Theme
+
+Reuse existing theme tokens.
+
+### Requirements
+
+- Support Light/Dark mode.
+- Use existing theme variables.
+- Do not create a separate theme system.
+- Maintain readable content preview.
+- Maintain code block contrast.
+- Maintain status badge contrast.
+- Preserve existing theme toggle.
+- Use screenshot as Light Theme reference.
+
+---
+
+## 40. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible tabs.
+- Keyboard-operable tab navigation.
+- Accessible checklist labels.
+- Accessible textarea label.
+- Accessible confirmation dialogs.
+- Proper focus management.
+- Escape-key dialog closing.
+- Visible focus indicators.
+- Sufficient color contrast.
+- Text labels alongside status colors.
+- Accessible Copy Code buttons.
+
+---
+
+## 41. Component Reuse
+
+Prefer existing shared components.
+
+Suggested responsibilities:
+
+- AdminPageHeader.
+- AdminContentSummaryCard.
+- AdminTabs.
+- ReviewContentPreview.
+- LessonReviewPreview.
+- PracticeQuestionReviewPreview.
+- InterviewQuestionReviewPreview.
+- ReviewSummaryCard.
+- ReviewChecklist.
+- ReviewNotesEditor.
+- ReviewNotesList.
+- ReviewHistoryTimeline.
+- AdminConfirmationDialog.
+- AdminStatusBadge.
+- AdminPriorityBadge.
+- EmptyState.
+
+These are suggested responsibilities, not mandatory file names.
+
+### Requirements
+
+- Reuse existing components before creating new ones.
+- Avoid duplicate content-rendering logic.
+- Avoid duplicate review-state logic.
+- Avoid unnecessary dependencies.
+- Use stable React keys.
+- Keep components maintainable.
+
+---
+
+## 42. UI-First Scope Restrictions
+
+### Allowed
+
+- Dynamic route.
+- Mock review records.
+- Content preview.
+- Submission information.
+- Review notes.
+- Review history.
+- Quality checklist.
+- Mock Request Changes.
+- Mock Reject.
+- Mock Approve.
+- Confirmation dialogs.
+- Review Queue navigation.
+- Responsive design.
+- Light/Dark theme.
+
+### Not Allowed
+
+- Backend APIs.
+- Database queries.
+- Real approval.
+- Real rejection.
+- Real publishing.
+- Permanent review-state changes.
+- Authentication changes.
+- Learner-facing modifications.
+- Admin Settings implementation.
+
+---
+
+## 43. Functional Testing Checklist
+
+### Test 1 — Dynamic Route
+
+Open `/admin/review/CNT-1089`.
+
+Verify correct record.
+
+### Test 2 — Different Content ID
+
+Open another valid Content ID.
+
+Verify different content.
+
+### Test 3 — Unknown Content ID
+
+Open an invalid Content ID.
+
+Verify Not Found state.
+
+### Test 4 — Sidebar
+
+Verify Review & Publish is highlighted.
+
+### Test 5 — Breadcrumb
+
+Verify Review Queue navigation.
+
+### Test 6 — Back Button
+
+Verify return to `/admin/review`.
+
+### Test 7 — Content Summary
+
+Verify title, ID, type, priority, status and submitter.
+
+### Test 8 — Tabs
+
+Switch all four tabs.
+
+### Test 9 — Lesson Preview
+
+Verify Lesson content renders.
+
+### Test 10 — Practice Question Preview
+
+Verify Question content renders.
+
+### Test 11 — Interview Question Preview
+
+Verify Interview content renders.
+
+### Test 12 — Code Copy
+
+Verify Copy button works.
+
+### Test 13 — Submission Info
+
+Verify correct metadata.
+
+### Test 14 — Review Notes
+
+Verify notes list and count.
+
+### Test 15 — History
+
+Verify timeline.
+
+### Test 16 — Review Summary
+
+Verify metadata.
+
+### Test 17 — Checklist
+
+Toggle all six checkboxes.
+
+### Test 18 — Checklist Validation
+
+Verify approval requirements.
+
+### Test 19 — Add Note
+
+Save a mock note.
+
+Verify list and count update.
+
+### Test 20 — Request Changes
+
+Verify feedback validation and confirmation.
+
+### Test 21 — Reject
+
+Verify rejection reason and confirmation.
+
+### Test 22 — Approve
+
+Verify checklist and confirmation.
+
+### Test 23 — State Transitions
+
+Verify invalid transitions are blocked.
+
+### Test 24 — Status Synchronization
+
+Verify badges update consistently.
+
+### Test 25 — Unsaved Changes
+
+Verify navigation warning.
+
+### Test 26 — Responsive
+
+Test desktop, tablet and mobile.
+
+### Test 27 — Theme
+
+Verify Light/Dark mode.
+
+### Test 28 — Review Queue Integration
+
+Verify correct Content ID navigation.
+
+### Test 29 — Existing Admin Pages
+
+Verify all completed Admin pages remain unchanged.
+
+### Test 30 — Learner Application
+
+Verify learner-facing routes remain unchanged.
+
+---
+
+## 44. Final Verification
+
+Before completing, confirm:
+
+- `/admin/review/[contentId]` works.
+- Dynamic Content ID works.
+- Unknown Content ID is handled.
+- Review & Publish sidebar is highlighted.
+- Breadcrumb works.
+- Back button works.
+- Content Summary matches selected record.
+- Priority and status badges render correctly.
+- All four tabs work.
+- Lesson preview works.
+- Practice Question preview works.
+- Interview Question preview works.
+- Code Copy works.
+- Submission Info works.
+- Review Notes works.
+- Review History works.
+- Review Summary works.
+- Checklist works.
+- Notes textarea works.
+- Save Note works.
+- Request Changes works in mock mode.
+- Reject works in mock mode.
+- Approve works in mock mode.
+- Confirmation dialogs work.
+- Invalid review transitions are blocked.
+- Status synchronization works.
+- Unsaved changes detection works.
+- Responsive design works.
+- Light/Dark theme works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- Existing Admin pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output Required
+
+After implementation, provide:
+
+1. Implementation summary.
+2. Created files.
+3. Modified files.
+4. Confirmation of dynamic routing.
+5. Confirmation of all content-type previews.
+6. Confirmation of tabs.
+7. Confirmation of checklist.
+8. Confirmation of review notes.
+9. Confirmation of review history.
+10. Confirmation of Request Changes.
+11. Confirmation of Reject.
+12. Confirmation of Approve.
+13. Confirmation of Review Queue integration.
+14. Confirmation that existing Admin pages remain unchanged.
+15. Any limitations or pending functionality.
+
+**Implement ONLY Page 24 — Review Details at `/admin/review/[contentId]`. Do not implement Admin Settings in this task.**

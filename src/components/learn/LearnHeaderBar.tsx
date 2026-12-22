@@ -15,8 +15,8 @@ export function LearnHeaderBar({
 }: LearnHeaderBarProps) {
   const subtitle =
     language === 'hinglish'
-      ? 'Structured learning ke sath apni interview skills step by step build karein.'
-      : 'Build your skills step by step with structured learning.';
+      ? 'Structured learning, examples aur interview insights ke sath apni skills step by step build karein.'
+      : 'Build your skills step by step with structured learning, examples and interview insights.';
 
   return (
     <div className="flex flex-col gap-3">

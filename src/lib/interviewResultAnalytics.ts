@@ -1,4 +1,4 @@
-import {getInterviewQuestionById} from '@/data/interviewQuestionsBank';
+import {getInterviewQuestionByIdUniversal} from '@/lib/interviewQuestionBank';
 import type {
   InterviewPerformanceTone,
   InterviewQuestion,
@@ -47,7 +47,7 @@ export function buildInterviewResultAnalytics(
   session: InterviewSession,
 ): InterviewResultAnalytics {
   const resolvedQuestions: InterviewQuestion[] = session.questionIds
-    .map((id) => getInterviewQuestionById(id))
+    .map((id) => getInterviewQuestionByIdUniversal(id))
     .filter((item): item is InterviewQuestion => Boolean(item));
 
   const questionItems: InterviewQuestionReviewItem[] = resolvedQuestions.map(

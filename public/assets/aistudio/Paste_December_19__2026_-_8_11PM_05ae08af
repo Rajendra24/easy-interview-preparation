@@ -1,0 +1,1665 @@
+# Task: Update Existing Learn Page UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript learning and interview preparation application.
+
+The learner-facing application already exists, including its Learn page and nested learning routes.
+
+The Admin Panel UI has also been completed with a structured content-management hierarchy.
+
+### Current Task
+
+**UPDATE the existing Learn page. Do not create a new page.**
+
+**Existing Route:** `/learn`
+
+**Task Type:** Existing UI Modification / Enhancement
+
+**Reference Image:** Attach the latest approved Learn UI screenshot.
+
+### Primary Objective
+
+Update the existing `/learn` page to match the attached new UI design while preserving the existing application's architecture, shared components, theme system, responsive behavior and learning functionality.
+
+The main change is to introduce a personalized learning context based on:
+
+**Category → Subcategory → Learning Path → Subject → Learning Level → Section → Topic → Lesson**
+
+The existing Learn page must remain recognizable.
+
+This is an incremental UI update, not a complete redesign.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Implementation
+
+Before writing or modifying code, inspect:
+
+1. Existing `/learn` page implementation.
+2. Existing Learn-related components.
+3. Existing shared application layout.
+4. Existing Sidebar.
+5. Existing Header.
+6. Existing theme configuration.
+7. Existing design tokens.
+8. Existing typography tokens.
+9. Existing spacing tokens.
+10. Existing color tokens.
+11. Existing responsive breakpoints.
+12. Existing reusable UI components.
+13. Existing mock data.
+14. Existing learning routes.
+15. Existing navigation behavior.
+16. Existing language selection.
+17. Existing progress components.
+18. Existing learning-level selection.
+19. Existing curriculum cards.
+20. Existing Ask AI components.
+
+### Important
+
+Understand the current architecture before implementing anything.
+
+Do not create replacement components when equivalent components already exist.
+
+Do not assume a specific folder structure without inspecting the project.
+
+---
+
+## 3. Strict Existing Route Protection
+
+### Existing Route
+
+`/learn`
+
+### Mandatory Rules
+
+- Update the existing route in place.
+- Do not create `/learn-new`.
+- Do not create `/learn-v2`.
+- Do not create a duplicate Learn page.
+- Do not remove the existing route.
+- Do not change the existing authentication flow.
+- Do not modify unrelated pages.
+- Do not redesign the Sidebar.
+- Do not redesign the Header.
+- Do not change the global theme.
+- Do not change the application's existing typography.
+- Do not change global spacing definitions.
+- Do not introduce a new component library.
+- Do not install unnecessary packages.
+- Do not rewrite existing learning functionality unnecessarily.
+
+### Preserve Existing Nested Routes
+
+The application already includes routes such as:
+
+- `/learn/javascript`
+- `/learn/javascript/beginner`
+- `/learn/javascript/beginner/javascript-basics`
+
+These routes must continue working.
+
+If new learning-context parameters are required, integrate them without breaking existing URLs.
+
+Do not rename or replace existing nested routes during this task.
+
+---
+
+## 4. Strict Design System Rules
+
+The project already has an established design system.
+
+All UI changes must follow that existing system.
+
+### Mandatory Requirements
+
+Use existing:
+
+- Theme variables.
+- Color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Layout tokens.
+- Responsive breakpoints.
+- Button variants.
+- Input components.
+- Select components.
+- Card components.
+- Badge components.
+- Progress components.
+- Icons.
+- Light/Dark theme configuration.
+
+### Absolutely Avoid
+
+- Hardcoded hex colors.
+- Hardcoded RGB/HSL colors.
+- New arbitrary font families.
+- Manually assigned font sizes outside the design system.
+- Arbitrary spacing values.
+- Inline CSS styling.
+- Unnecessary CSS overrides.
+- Duplicate theme variables.
+- New global CSS rules for page-specific styling.
+- New visual dependencies.
+- Unnecessary one-off UI components.
+
+### Styling Priority
+
+1. Existing reusable components.
+2. Existing component variants.
+3. Existing theme tokens.
+4. Existing utility classes and design-system conventions.
+5. Minimal scoped component styling only if absolutely necessary.
+
+### Important
+
+The attached screenshot is a visual reference.
+
+Use existing project tokens to reproduce the design.
+
+Do not copy screenshot colors or spacing as hardcoded values.
+
+If the screenshot differs slightly from existing design tokens, prefer the established design system.
+
+---
+
+## 5. Existing UI Elements That Must Remain
+
+The current Learn page already includes:
+
+1. Breadcrumb.
+2. Learn heading.
+3. Learn description.
+4. English/Hinglish switch.
+5. JavaScript learning banner.
+6. Learning level selection.
+7. Beginner/Intermediate/Advanced options.
+8. Progress tracking.
+9. Continue Learning button.
+10. Curriculum section.
+11. Curriculum progress cards.
+12. Learning Journey panel.
+13. Ask AI panel.
+14. Suggested AI questions.
+15. Responsive layout.
+16. Light/Dark theme support.
+
+### Requirement
+
+Preserve these existing components and their functionality.
+
+Only update their layout or data bindings where necessary to support the new learning structure.
+
+---
+
+## 6. New Learn Page Structure
+
+The updated page must contain the following sections in order.
+
+### Section 1
+
+Existing Breadcrumb and Page Header.
+
+### Section 2
+
+New Learning Context Selector.
+
+### Section 3
+
+Existing Subject Learning Banner.
+
+### Section 4
+
+Existing Learning Level Selection.
+
+### Section 5
+
+Existing Curriculum Section.
+
+### Section 6
+
+Existing Learning Journey.
+
+### Section 7
+
+Existing Ask AI Panel.
+
+### Important
+
+Do not introduce additional unnecessary sections.
+
+Do not add redundant navigation tabs.
+
+---
+
+## 7. Page Header
+
+Preserve the existing header.
+
+### Breadcrumb
+
+`Dashboard / Learn`
+
+### Title
+
+**Learn**
+
+### Description
+
+`Build your skills step by step with structured learning, examples and interview insights.`
+
+### Language Selector
+
+- English.
+- Hinglish.
+
+### Requirements
+
+- Reuse the existing breadcrumb component.
+- Reuse the existing page heading styles.
+- Reuse the existing language selector.
+- Preserve existing language-selection behavior.
+- Maintain responsive alignment.
+
+---
+
+## 8. New Learning Context Section
+
+This is the main new feature.
+
+Add a horizontal Learning Context card directly below the Learn page heading.
+
+### Desktop Layout
+
+Display four areas:
+
+1. Your Learning Context.
+2. Learning Path.
+3. Subject.
+4. Explore Paths action.
+
+Use the attached screenshot for the layout.
+
+### Important
+
+This section must integrate with the new Admin learning hierarchy.
+
+Do not implement it as an unrelated static form.
+
+---
+
+## 9. Your Learning Context
+
+Display the user's selected Category and Subcategory.
+
+### Example
+
+**Category:** Working Professional
+
+**Subcategory:** Software Development
+
+### Display
+
+Label:
+
+`Your Learning Context`
+
+Selected values:
+
+`Working Professional`
+
+`Software Development`
+
+### Requirements
+
+- Read values from the existing mock user profile or onboarding state, if available.
+- Use the Admin-configured Category/Subcategory relationship.
+- Do not invent a separate category system.
+- Display the selected values clearly.
+- Use existing Select or Dropdown components if a selector is required.
+- Preserve the existing application design.
+
+### Important Behavior
+
+The user has already selected a Category/Subcategory during signup or onboarding.
+
+Therefore, the Learn page should not force the user to select them again.
+
+The current Category/Subcategory should be displayed automatically.
+
+### Changing Category
+
+If the user wants to explore another category, provide that functionality through the Learning Path exploration flow.
+
+Do not restrict the user to the signup category.
+
+---
+
+## 10. Category and Subcategory Rules
+
+The Admin hierarchy is:
+
+**Category → Subcategory → Learning Path**
+
+### Examples
+
+Category:
+
+Working Professional.
+
+Subcategory:
+
+Software Development.
+
+Learning Path:
+
+Frontend Development.
+
+### Requirements
+
+- A Subcategory belongs to a Category.
+- A Learning Path belongs to a Subcategory.
+- A Category may contain multiple Subcategories.
+- A Subcategory may contain multiple Learning Paths.
+- Use existing Admin mock data where available.
+- Avoid duplicated or conflicting hierarchy definitions.
+
+### Important
+
+Signup Category is a personalization preference, not an access restriction.
+
+Users must be able to explore Learning Paths from other categories.
+
+---
+
+## 11. Learning Path Selector
+
+Add a Learning Path selector.
+
+### Label
+
+**Learning Path**
+
+### Example Value
+
+`Frontend Development`
+
+### Requirements
+
+- Display the user's current active Learning Path.
+- Show enrolled Learning Paths in the selector.
+- Allow switching between enrolled paths.
+- Preserve progress for previously selected paths.
+- Update available Subjects when the path changes.
+- Update the active Subject when necessary.
+- Update the displayed learning content.
+- Use existing Select/Dropdown components.
+
+### Important
+
+Do not delete user progress when switching Learning Paths.
+
+Do not show unrelated Learning Paths as enrolled unless the mock user is actually enrolled in them.
+
+---
+
+## 12. Multiple Learning Paths Support
+
+The application should support multiple enrolled Learning Paths.
+
+### Example
+
+A user may enroll in:
+
+- Frontend Development.
+- Backend Development.
+- AWS Fundamentals.
+
+### Behavior
+
+The user can select one active Learning Path at a time.
+
+The active path controls the default learning context displayed on the Learn page.
+
+### Requirements
+
+- Preserve existing enrollments.
+- Preserve path-specific progress.
+- Allow switching active paths.
+- Avoid duplicate enrollment records.
+- Do not restrict enrollment based on signup Category.
+
+### Important
+
+Implement mock state only during the UI-first phase.
+
+---
+
+## 13. Subject Selector
+
+Add a Subject selector inside the Learning Context card.
+
+### Label
+
+**Subject**
+
+### Example Value
+
+`JavaScript`
+
+### Example Subjects for Frontend Development
+
+- HTML.
+- CSS.
+- JavaScript.
+- React.
+
+These are illustrative examples; use the project's existing Admin-configured mappings where available.
+
+### Requirements
+
+- Show only Subjects mapped to the selected Learning Path.
+- Allow switching between mapped Subjects.
+- Update Subject banner.
+- Update Learning Level.
+- Update Curriculum.
+- Update Progress.
+- Update Continue Learning destination.
+- Update Ask AI context.
+- Preserve each Subject's learning progress.
+
+### Important
+
+Do not hardcode JavaScript as the only available Subject.
+
+---
+
+## 14. Reusable Subject Architecture
+
+The Admin Panel uses a reusable Subject Master.
+
+A Subject can belong to multiple Learning Paths.
+
+### Example
+
+JavaScript may be included in:
+
+- Frontend Development.
+- Full Stack Development.
+- Web Development.
+
+### Requirements
+
+- Reuse the existing Subject Master.
+- Use existing Learning Path–Subject mappings.
+- Do not duplicate Subjects for each Learning Path.
+- Do not add categoryId/subcategoryId directly to Subject records.
+- Derive Category context through Learning Path.
+- Preserve consistent Subject IDs.
+
+### Progress Consideration
+
+Shared lessons should not unnecessarily require duplicate completion.
+
+However, Learning Path progress must remain separately calculable.
+
+---
+
+## 15. Explore Paths Button
+
+Add a button on the right side of the Learning Context section.
+
+### Button Label
+
+**Explore Paths**
+
+### Purpose
+
+Allow users to discover Learning Paths beyond their current category.
+
+### Requirements
+
+- Reuse existing Button component.
+- Use existing icon components.
+- Match the screenshot.
+- Maintain responsive behavior.
+
+### Navigation
+
+If an existing Learning Path discovery screen already exists, navigate to it.
+
+If no discovery route exists, do not invent a new route silently.
+
+For this UI update, use an existing suitable route or a clearly labeled mock exploration interface.
+
+### Important
+
+Do not create a new Explore Paths page as part of this task unless it already exists.
+
+---
+
+## 16. Learning Context Data Flow
+
+The expected hierarchy is:
+
+Category
+→ Subcategory
+→ Learning Path
+→ Subject
+→ Learning Level
+→ Section
+→ Topic
+→ Lesson
+
+### Example
+
+Working Professional
+→ Software Development
+→ Frontend Development
+→ JavaScript
+→ Beginner
+→ JavaScript Basics
+→ Variables
+→ Learning Content
+
+### Requirements
+
+Each selection must update its dependent data.
+
+Use stable IDs internally.
+
+Avoid relying on display labels as identifiers.
+
+---
+
+## 17. Existing Subject Banner
+
+Preserve the current Subject banner.
+
+### Screenshot Example
+
+Subject:
+
+**JavaScript**
+
+Track:
+
+**Beginner Track**
+
+Description:
+
+`Complete JavaScript from basics to interview level with concepts, examples and practice.`
+
+### Banner Contents
+
+- Subject icon.
+- Subject name.
+- Active Learning Level.
+- Subject description.
+- Progress bar.
+- Progress percentage.
+- Completed Sections count.
+- Continue Learning button.
+
+### Important
+
+The banner must now be dynamic based on the selected Subject.
+
+Do not create a separate banner component if one already exists.
+
+---
+
+## 18. Dynamic Subject Banner
+
+### Example
+
+If the user selects JavaScript:
+
+Display JavaScript banner.
+
+If the user selects React:
+
+Display React banner.
+
+If the user selects HTML:
+
+Display HTML banner.
+
+### Requirements
+
+- Dynamic Subject name.
+- Dynamic Subject icon.
+- Dynamic Subject description.
+- Dynamic Learning Level.
+- Dynamic progress.
+- Dynamic completion count.
+- Dynamic Continue Learning destination.
+
+### Important
+
+Use existing mock Subject data and mappings.
+
+Do not hardcode JavaScript-specific text into reusable components.
+
+---
+
+## 19. Learning Progress
+
+The banner displays progress for the current Subject and Learning Level.
+
+### Screenshot Example
+
+Progress:
+
+35%.
+
+Completed:
+
+3 of 10 Sections.
+
+### Requirements
+
+- Calculate progress from the existing mock learning-progress model.
+- Use the existing Progress component.
+- Avoid independently hardcoding the progress bar and percentage.
+- Update progress when Subject changes.
+- Update progress when Learning Level changes.
+- Preserve progress across Learning Path switching.
+
+### Important
+
+Use one consistent progress-calculation approach.
+
+Do not create conflicting progress values.
+
+---
+
+## 20. Continue Learning Button
+
+Preserve the existing orange primary CTA.
+
+### Label
+
+**Continue Learning**
+
+### Requirements
+
+- Reuse the existing Button component and variant.
+- Preserve existing navigation behavior.
+- Navigate to the next incomplete or last active learning item.
+- Use the current Subject.
+- Use the current Learning Level.
+- Preserve existing nested route compatibility.
+
+### Important
+
+Do not create new navigation routes unnecessarily.
+
+---
+
+## 21. Learning Level Selection
+
+Preserve the existing section.
+
+### Heading
+
+**Choose your level**
+
+### Description
+
+`Select any level to learn. (No restriction)`
+
+### Options
+
+1. Beginner.
+2. Intermediate.
+3. Advanced.
+
+### Requirements
+
+- Reuse existing selection cards.
+- Reuse existing icons.
+- Reuse existing selected-state styling.
+- Preserve keyboard accessibility.
+- Update the curriculum when a level changes.
+
+---
+
+## 22. Learning Level Availability
+
+The existing UI shows:
+
+### Beginner
+
+Available.
+
+### Intermediate
+
+Coming Soon.
+
+### Advanced
+
+Coming Soon.
+
+### Requirements
+
+- Preserve the existing availability behavior.
+- Do not make unavailable levels functional without existing content.
+- Show Coming Soon consistently.
+- Use existing Badge component.
+- Do not change the design.
+
+### Future Requirement
+
+The data model should allow levels to become available based on Admin-configured content.
+
+Do not hardcode permanent unavailability into the reusable learning architecture.
+
+---
+
+## 23. Curriculum Section
+
+Preserve the existing curriculum design.
+
+### Screenshot Example
+
+**JavaScript Beginner Curriculum**
+
+Badge:
+
+`10 Sections`
+
+### Requirements
+
+- Dynamic Subject name.
+- Dynamic Level name.
+- Dynamic Section count.
+- Reuse existing curriculum cards.
+- Reuse existing progress indicators.
+- Preserve existing two-column desktop layout.
+
+### Important
+
+The Curriculum section must remain the primary learning-content area.
+
+---
+
+## 24. Remove Redundant Tabs
+
+Do not add these tabs:
+
+- Topics.
+- Practice.
+- Interview Q&A.
+- Resources.
+
+### Reason
+
+The application already has separate main menu pages for Practice Tests and Interview Preparation.
+
+Topics are already organized inside Curriculum Sections.
+
+Resources are not part of the currently approved Learn page.
+
+### Final Decision
+
+The Learn page should directly display its Curriculum.
+
+Do not introduce a separate Curriculum tab unless required by the existing architecture.
+
+### Important
+
+Keep the interface simple and avoid duplicated navigation.
+
+---
+
+## 25. Curriculum Data Hierarchy
+
+The Curriculum should follow:
+
+**Subject → Learning Level → Section → Topic → Lesson**
+
+### Example
+
+Subject:
+
+JavaScript.
+
+Level:
+
+Beginner.
+
+Section:
+
+JavaScript Basics.
+
+Topic:
+
+Variables.
+
+Lesson:
+
+Variables in JavaScript.
+
+### Requirements
+
+- Display Sections on the Learn page.
+- Open the existing Section/Topic flow when a Section is selected.
+- Display Topics within the relevant Section.
+- Open existing Lesson content from the selected Topic.
+- Preserve existing learning routes.
+- Use Admin-configured hierarchy data.
+
+### Important
+
+Do not flatten the entire hierarchy into one list.
+
+---
+
+## 26. Existing JavaScript Curriculum
+
+Preserve the existing JavaScript Beginner curriculum example.
+
+### Sections
+
+1. JavaScript Basics.
+2. Variables & Data Types.
+3. Operators & Conditions.
+4. Functions & Scope.
+5. Arrays & Objects.
+6. Async JavaScript.
+7. DOM & Events.
+8. ES6+ Features.
+9. Error Handling.
+10. Revision & Practice.
+
+### Requirements
+
+- Preserve existing section names where already defined.
+- Preserve descriptions.
+- Preserve progress.
+- Preserve statuses.
+- Preserve navigation.
+- Reuse existing mock data.
+
+### Important
+
+Do not overwrite existing curriculum data just to match the screenshot.
+
+The screenshot is a visual reference, not a new source of truth for the curriculum.
+
+---
+
+## 27. Curriculum Card Design
+
+Each Section card should display:
+
+- Section number.
+- Section title.
+- Short description.
+- Progress indicator.
+- Progress percentage.
+- Completion status.
+- Start/Continue action where applicable.
+
+### Statuses
+
+- Not Started.
+- In Progress.
+- Completed.
+
+### Requirements
+
+- Reuse existing Card component.
+- Reuse existing Progress component.
+- Reuse existing Badge/Status component.
+- Preserve current card sizing and layout conventions.
+- Use existing theme tokens.
+- Maintain responsive behavior.
+
+---
+
+## 28. Curriculum Card Navigation
+
+### Completed Section
+
+Allow users to revisit the Section.
+
+### In Progress Section
+
+Display Continue action.
+
+### Not Started Section
+
+Display Start action.
+
+### Requirements
+
+- Use existing navigation patterns.
+- Preserve progress.
+- Preserve route compatibility.
+- Do not introduce unnecessary intermediate pages.
+- Do not change existing Lesson behavior.
+
+---
+
+## 29. Continue Where You Left Off
+
+Preserve the existing action.
+
+### Label
+
+**Continue where you left off**
+
+### Requirements
+
+- Use the selected Learning Path.
+- Use the selected Subject.
+- Use the selected Learning Level.
+- Navigate to the last active or next incomplete learning item.
+- Preserve existing resume-learning behavior.
+
+### Important
+
+The resume destination must update when the active learning context changes.
+
+---
+
+## 30. Your Learning Journey Panel
+
+Preserve the existing right-side panel.
+
+### Heading
+
+**Your Learning Journey**
+
+### Steps
+
+1. Learn.
+2. Ask AI.
+3. Practice Test.
+4. Review Weak Areas.
+
+### Requirements
+
+- Reuse the existing panel.
+- Reuse existing icons.
+- Preserve existing visual styling.
+- Maintain the vertical journey design.
+- Keep current step highlighting.
+- Preserve responsive behavior.
+
+### Important
+
+Do not redesign the panel.
+
+---
+
+## 31. Learning Journey Navigation
+
+### Learn
+
+Current learning content.
+
+### Ask AI
+
+Help with the current Subject or Topic.
+
+### Practice Test
+
+Navigate to the existing Practice Tests functionality.
+
+### Review Weak Areas
+
+Navigate to the existing Quick Revision & Weak Areas functionality.
+
+### Requirements
+
+- Reuse existing routes.
+- Preserve current user context where supported.
+- Avoid creating duplicate practice or revision pages.
+
+---
+
+## 32. Ask AI Panel
+
+Preserve the existing Ask AI component.
+
+### Heading
+
+**Ask AI about this section**
+
+### Description
+
+`Have a doubt in JavaScript? Ask here and get a quick, simple explanation.`
+
+### Existing Features
+
+- Question input.
+- Send button.
+- Suggested question chips.
+- Contextual learning help.
+
+### Requirements
+
+- Reuse the existing Ask AI component.
+- Preserve existing behavior.
+- Preserve existing styling.
+- Maintain responsive layout.
+
+---
+
+## 33. Dynamic Ask AI Context
+
+The Ask AI panel should use the currently selected learning context.
+
+### Example
+
+If JavaScript is selected:
+
+`Have a doubt in JavaScript?`
+
+If React is selected:
+
+`Have a doubt in React?`
+
+### Requirements
+
+- Dynamic Subject name.
+- Current Section context when available.
+- Existing language preference.
+- Existing AI interaction behavior.
+
+### Important
+
+Do not implement a new AI service or API as part of this task.
+
+If the current Ask AI feature uses mock responses, preserve that behavior.
+
+---
+
+## 34. Suggested AI Questions
+
+Preserve the existing suggested question chips.
+
+### JavaScript Examples
+
+- What is hoisting?
+- var vs let vs const.
+- Explain with example.
+
+### Requirements
+
+- Reuse existing chip components.
+- Keep existing interaction behavior.
+- Use Subject-specific suggestions where data is available.
+- Avoid showing JavaScript-specific suggestions for unrelated Subjects.
+
+---
+
+## 35. Learning Path Switching Behavior
+
+When a user changes the active Learning Path:
+
+1. Update active Learning Path.
+2. Load mapped Subjects.
+3. Preserve the current Subject if it is mapped to the new path.
+4. Otherwise select the saved Subject preference for that path, if available.
+5. Otherwise select the first available Subject.
+6. Load the selected Subject's curriculum.
+7. Load its progress.
+8. Update Continue Learning destination.
+9. Update Ask AI context.
+10. Preserve previous path progress.
+
+### Important
+
+Do not reset existing learning progress.
+
+---
+
+## 36. Subject Switching Behavior
+
+When the user changes Subject:
+
+1. Update selected Subject.
+2. Load Subject metadata.
+3. Load available levels.
+4. Select the previously active level for that Subject, if available.
+5. Otherwise select the first available level.
+6. Load curriculum Sections.
+7. Load progress.
+8. Update banner.
+9. Update Continue Learning.
+10. Update Ask AI context.
+
+### Important
+
+Do not show stale data from the previously selected Subject.
+
+---
+
+## 37. Initial Page Loading Behavior
+
+When `/learn` loads:
+
+### Priority 1
+
+Use the user's saved active Learning Path.
+
+### Priority 2
+
+Use an existing enrolled Learning Path.
+
+### Priority 3
+
+Use a recommended Learning Path based on signup Category/Subcategory.
+
+### Priority 4
+
+If no path is available, display an appropriate empty state.
+
+### Requirements
+
+- Avoid undefined values.
+- Avoid broken dropdowns.
+- Avoid showing unrelated Subjects.
+- Avoid automatically enrolling the user without confirmation.
+- Use existing mock profile data where available.
+
+### Important
+
+Recommendations are not equivalent to enrollments.
+
+---
+
+## 38. New User Empty State
+
+If the user has not enrolled in any Learning Path:
+
+Display:
+
+**Start Your Learning Journey**
+
+Description:
+
+`Explore learning paths recommended for you, or discover something new.`
+
+Primary Action:
+
+**Explore Learning Paths**
+
+### Requirements
+
+- Use existing empty-state components.
+- Use existing Button component.
+- Use existing theme tokens.
+- Do not display a fake active curriculum.
+- Do not automatically enroll the user.
+
+---
+
+## 39. Missing Content States
+
+Handle these scenarios:
+
+### No Learning Paths
+
+Show an empty state.
+
+### No Subjects Mapped
+
+Show a message explaining that Subjects are not available.
+
+### No Learning Levels
+
+Show an appropriate empty state.
+
+### No Curriculum Sections
+
+Show a content-unavailable state.
+
+### No Progress
+
+Display 0% appropriately.
+
+### Requirements
+
+- No runtime errors.
+- No invalid navigation.
+- No misleading progress.
+- No fake completion data.
+
+---
+
+## 40. Mock Data Requirements
+
+This is a UI-first update.
+
+### Use Existing Mock Data
+
+Reuse:
+
+- Categories.
+- Subcategories.
+- Learning Paths.
+- Subject Master.
+- Learning Path–Subject mappings.
+- Learning Levels.
+- Sections.
+- Topics.
+- Lessons.
+- User enrollment.
+- User progress.
+
+### Important
+
+Do not create duplicate master datasets when shared mock data already exists.
+
+If required data is missing, extend the existing mock-data architecture minimally.
+
+---
+
+## 41. Data Consistency Rules
+
+Use the same hierarchy across the application.
+
+### Admin Hierarchy
+
+Category
+→ Subcategory
+→ Learning Path
+→ Subject
+→ Section
+→ Topic
+→ Lessons / Questions
+
+### Learner UI
+
+Category
+→ Subcategory
+→ Learning Path
+→ Subject
+→ Level
+→ Section
+→ Topic
+→ Lesson
+
+### Important
+
+Learning Level is a learner-facing curriculum organization/filter, not a replacement for the Admin hierarchy.
+
+Preserve existing Beginner/Intermediate/Advanced behavior.
+
+Do not add a new permanent relationship that conflicts with the existing Admin content model.
+
+---
+
+## 42. State Management
+
+Use the existing application state-management approach.
+
+Suggested state responsibilities:
+
+- Current Category.
+- Current Subcategory.
+- Active Learning Path.
+- Enrolled Learning Paths.
+- Selected Subject.
+- Selected Learning Level.
+- Curriculum Sections.
+- Subject Progress.
+- Continue Learning destination.
+- Existing language preference.
+
+### Requirements
+
+- Avoid duplicated derived state.
+- Use stable IDs.
+- Preserve existing state patterns.
+- Avoid unnecessary global state.
+- Avoid excessive component rerenders.
+- Keep mock data centralized.
+
+---
+
+## 43. Suggested Component Responsibilities
+
+Reuse existing components wherever possible.
+
+Potential responsibilities:
+
+- LearnPageHeader.
+- LearningContextSelector.
+- LearningPathSelector.
+- SubjectSelector.
+- SubjectLearningBanner.
+- LearningLevelSelector.
+- CurriculumSectionList.
+- CurriculumSectionCard.
+- LearningJourneyPanel.
+- AskAISection.
+- LearningEmptyState.
+
+### Important
+
+These are conceptual component names.
+
+Do not create duplicate components if equivalents already exist.
+
+Follow the existing project's naming conventions and folder structure.
+
+---
+
+## 44. Desktop Layout
+
+Use the attached screenshot as the visual reference.
+
+### Main Structure
+
+- Existing Sidebar.
+- Existing Header.
+- Page Header.
+- Learning Context.
+- Subject Banner.
+- Level Selection.
+- Curriculum.
+- Learning Journey.
+- Ask AI.
+
+### Curriculum Layout
+
+Two-column Section cards.
+
+### Right Sidebar
+
+Learning Journey and Ask AI.
+
+### Important
+
+Keep existing content width, spacing and component alignment.
+
+---
+
+## 45. Tablet Layout
+
+Requirements:
+
+- Preserve existing tablet navigation.
+- Learning Context fields wrap appropriately.
+- Avoid horizontal overflow.
+- Subject banner adapts to available width.
+- Level cards wrap if necessary.
+- Curriculum remains readable.
+- Right panels move below the main content when needed.
+
+### Important
+
+Reuse existing responsive breakpoints.
+
+---
+
+## 46. Mobile Layout
+
+Requirements:
+
+- Preserve existing mobile navigation.
+- Preserve existing Header behavior.
+- Learning Context becomes vertically stacked.
+- Learning Path selector uses full available width.
+- Subject selector uses full available width.
+- Explore Paths remains accessible.
+- Subject banner stacks.
+- Continue Learning button remains prominent.
+- Level cards become scrollable or stacked using existing responsive patterns.
+- Curriculum becomes single-column.
+- Learning Journey moves below Curriculum.
+- Ask AI moves below Learning Journey.
+- No horizontal page overflow.
+
+### Important
+
+Do not create a separate mobile page.
+
+---
+
+## 47. Light and Dark Theme
+
+Both themes must work.
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse existing theme tokens.
+- Reuse existing card variants.
+- Reuse existing border colors.
+- Reuse existing typography colors.
+- Reuse existing progress colors.
+- Reuse existing button variants.
+- Preserve theme-switching behavior.
+
+### Important
+
+No hardcoded light-only styles.
+
+No duplicate dark-theme overrides.
+
+---
+
+## 48. Accessibility Requirements
+
+Implement:
+
+- Semantic headings.
+- Accessible dropdown labels.
+- Keyboard navigation.
+- Visible focus states.
+- Proper button labels.
+- Screen-reader-friendly progress indicators.
+- Accessible learning-level selection.
+- Accessible empty states.
+- Correct disabled states.
+- Sufficient color contrast.
+- Responsive touch targets.
+
+---
+
+## 49. Performance Requirements
+
+- Avoid unnecessary rerenders.
+- Reuse existing components.
+- Avoid duplicated mock-data arrays.
+- Avoid loading unrelated Subject content.
+- Use memoization only where justified.
+- Preserve existing route performance.
+- Do not introduce unnecessary dependencies.
+
+---
+
+## 50. Functional Testing Checklist
+
+### Test 1 — Existing Route
+
+Open `/learn`.
+
+Verify the existing route loads.
+
+### Test 2 — Existing Layout
+
+Verify Sidebar and Header remain unchanged.
+
+### Test 3 — Page Header
+
+Verify breadcrumb, title and language switch.
+
+### Test 4 — Learning Context
+
+Verify Category and Subcategory display.
+
+### Test 5 — Signup Personalization
+
+Verify the saved user category is reflected where available.
+
+### Test 6 — Learning Path Selector
+
+Switch between enrolled Learning Paths.
+
+### Test 7 — Cross-Category Freedom
+
+Verify users are not restricted to their signup Category.
+
+### Test 8 — Subject Mapping
+
+Verify Subjects belong to the selected Learning Path.
+
+### Test 9 — Subject Switching
+
+Switch JavaScript to another mapped Subject.
+
+### Test 10 — Dynamic Banner
+
+Verify Subject name, icon and description update.
+
+### Test 11 — Progress
+
+Verify progress updates correctly.
+
+### Test 12 — Continue Learning
+
+Verify correct navigation.
+
+### Test 13 — Learning Levels
+
+Verify Beginner/Intermediate/Advanced behavior.
+
+### Test 14 — Curriculum
+
+Verify Sections match the selected Subject and Level.
+
+### Test 15 — Curriculum Navigation
+
+Verify Start/Continue actions.
+
+### Test 16 — Learning Journey
+
+Verify existing panel remains functional.
+
+### Test 17 — Ask AI
+
+Verify existing Ask AI functionality.
+
+### Test 18 — AI Context
+
+Verify selected Subject is reflected.
+
+### Test 19 — Empty States
+
+Verify no-enrollment and no-content states.
+
+### Test 20 — Existing Nested Routes
+
+Verify previously implemented Learn routes continue working.
+
+### Test 21 — Language
+
+Verify English/Hinglish switching remains functional.
+
+### Test 22 — Responsive
+
+Test desktop, tablet and mobile.
+
+### Test 23 — Theme
+
+Verify Light and Dark themes.
+
+### Test 24 — Other User Pages
+
+Verify Practice Tests, Interview Preparation, Revision, Progress, Profile and Settings remain unchanged.
+
+### Test 25 — Admin Panel
+
+Verify existing Admin pages remain unchanged.
+
+### Test 26 — TypeScript
+
+Verify no TypeScript errors.
+
+### Test 27 — Build
+
+Verify the application builds successfully.
+
+---
+
+## 51. Final Verification
+
+Before completing, confirm:
+
+- Existing `/learn` route was updated.
+- No duplicate Learn route was created.
+- Existing Learn components were reused.
+- Existing theme system was reused.
+- No hardcoded colors were introduced.
+- No arbitrary font values were introduced.
+- No arbitrary spacing values were introduced.
+- No unnecessary dependencies were installed.
+- Learning Context was added.
+- Category/Subcategory personalization works.
+- Learning Path selection works.
+- Multiple enrolled paths are supported.
+- Subject selection works.
+- Subject Master reuse is preserved.
+- Existing Subject banner works.
+- Existing Level selection works.
+- Existing Curriculum works.
+- Existing Progress works.
+- Existing Continue Learning works.
+- Existing Learning Journey works.
+- Existing Ask AI works.
+- Redundant tabs were not introduced.
+- Empty states work.
+- Nested routes remain functional.
+- Responsive layout works.
+- Light/Dark theme works.
+- Existing learner pages remain unchanged.
+- Existing Admin pages remain unchanged.
+- No backend or database changes were introduced.
+
+---
+
+## 52. Final Output Required
+
+After completing the update, provide:
+
+1. Summary of the existing Learn page changes.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Learning Context implementation details.
+6. Learning Path selector behavior.
+7. Subject selector behavior.
+8. Dynamic curriculum behavior.
+9. Progress preservation behavior.
+10. Existing nested route compatibility.
+11. Responsive implementation summary.
+12. Light/Dark theme verification.
+13. Confirmation that existing theme tokens were reused.
+14. Confirmation that no unnecessary manual styling was added.
+15. Confirmation that other pages remain unchanged.
+16. Any missing mock data or pending integration work.
+
+### Final Instruction
+
+**UPDATE ONLY the existing `/learn` page to match the attached approved Learn UI.**
+
+This is an incremental enhancement of an already implemented page.
+
+Preserve the existing architecture, design system, theme tokens, reusable components, curriculum, progress, learning journey, Ask AI and nested routes.
+
+Introduce personalized Learning Context, Learning Path switching and Subject selection without restricting users to their signup Category.
+
+Do not rebuild the page, create duplicate routes, introduce manual styling or modify unrelated application functionality.

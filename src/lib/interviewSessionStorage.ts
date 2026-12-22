@@ -1,4 +1,4 @@
-import {selectQuestionsForSession} from '@/data/interviewQuestionsBank';
+import {selectQuestionsForSessionUniversal} from '@/lib/interviewQuestionBank';
 import type {
   InterviewSession,
   SessionConfiguration,
@@ -31,6 +31,15 @@ function writeAllSessions(map: StoredSessionsMap): void {
   }
 }
 
+export function loadAllInterviewSessions(
+  isMockData: boolean = true,
+): StoredSessionsMap {
+  if (!isMockData) {
+    return {};
+  }
+  return readAllSessions();
+}
+
 export function getStoredInterviewSession(
   sessionId: string,
 ): InterviewSession | null {
@@ -44,7 +53,7 @@ export function getStoredInterviewSession(
 export function createInterviewSessionFromSetup(
   config: SessionConfiguration,
 ): InterviewSession {
-  const questions = selectQuestionsForSession(config);
+  const questions = selectQuestionsForSessionUniversal(config);
   const questionIds = questions.map((q) => q.id);
   const now = new Date().toISOString();
 
@@ -107,3 +116,112 @@ export function completeInterviewSession(
 
   return completed;
 }
+
+/**
+ * Hydrates a real 10-question intermediate JavaScript session at 40% (4 of 10 completed)
+ * when the user clicks Resume/Continue on the initial default Continue Preparation card
+ * before having started any custom JS session in localStorage.
+ */
+export function ensureSeededJsInterviewSession(
+  sessionId: string = 'javascript-questions-1',
+  focusQuestionId?: string,
+): InterviewSession {
+  const existing = getStoredInterviewSession(sessionId);
+  if (existing) {
+    if (focusQuestionId && existing.status === 'in-progress') {
+      const idx = existing.questionIds.indexOf(focusQuestionId);
+      if (idx >= 0 && idx !== existing.currentQuestionIndex) {
+        return saveInterviewSession({
+          ...existing,
+          currentQuestionIndex: idx,
+          visitedQuestionIds: existing.visitedQuestionIds.includes(
+            focusQuestionId,
+          )
+            ? existing.visitedQuestionIds
+            : [...existing.visitedQuestionIds, focusQuestionId],
+        });
+      }
+    }
+    return existing;
+  }
+
+  const seededConfig: SessionConfiguration = {
+    sessionId,
+    learningPathId: 'path-003',
+    learningPathName: 'Frontend Development',
+    adminSubjectId: 'subject-002',
+    subjectId: 'javascript',
+    subjectName: 'JavaScript',
+    subjectCode: 'JS',
+    areaId: 'interview-questions',
+    preparationType: 'Interview Questions',
+    difficulty: 'intermediate',
+    difficultyLabel: 'Intermediate',
+    selectedTopicIds: ['functions', 'closures', 'promises', 'hoisting'],
+    selectedTopicLabels: ['Functions', 'Closures', 'Promises', 'Hoisting'],
+    totalQuestions: 10,
+    estimatedMinutes: 20,
+    formatLabel: 'Interview Q&A',
+    preparedAt: new Date().toISOString(),
+  };
+
+  const questions = selectQuestionsForSessionUniversal(seededConfig);
+  const questionIds = questions.map((q) => q.id);
+  const now = new Date().toISOString();
+
+  const completedSeedIds = questionIds.slice(0, 4);
+  const answers: InterviewSession['answers'] = {};
+  const assessments: InterviewSession['assessments'] = {};
+
+  for (const id of completedSeedIds) {
+    answers[id] = {
+      questionId: id,
+      text: 'Reviewed core concept, behavior differences, and practical JavaScript usage notes.',
+      updatedAt: now,
+    };
+    assessments[id] = {
+      confidence: 'confident',
+      markedForRevision: false,
+    };
+  }
+
+  let initialIndex = Math.min(4, Math.max(0, questionIds.length - 1));
+  if (focusQuestionId) {
+    const focusIdx = questionIds.indexOf(focusQuestionId);
+    if (focusIdx >= 0) {
+      initialIndex = focusIdx;
+    }
+  }
+
+  const visited = Array.from(
+    new Set([
+      ...completedSeedIds,
+      ...(questionIds[initialIndex] ? [questionIds[initialIndex]] : []),
+    ]),
+  );
+
+  const seededSession: InterviewSession = {
+    sessionId,
+    status: 'in-progress',
+    config: {
+      ...seededConfig,
+      totalQuestions: questionIds.length,
+    },
+    questionIds,
+    currentQuestionIndex: initialIndex,
+    visitedQuestionIds: visited,
+    answers,
+    assessments,
+    remainingSeconds: seededConfig.estimatedMinutes * 60 - 420,
+    startedAt: now,
+    updatedAt: now,
+    completedAt: null,
+  };
+
+  const all = readAllSessions();
+  all[sessionId] = seededSession;
+  writeAllSessions(all);
+
+  return seededSession;
+}
+

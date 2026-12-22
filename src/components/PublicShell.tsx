@@ -5,7 +5,7 @@ import type {ReactNode} from 'react';
 import {Footer} from '@/components/Footer';
 import {Header} from '@/components/Header';
 
-const AUTHENTICATED_ROUTE_PREFIXES = [
+const SHELL_BYPASS_ROUTE_PREFIXES = [
   '/dashboard',
   '/learn',
   '/practice',
@@ -14,6 +14,7 @@ const AUTHENTICATED_ROUTE_PREFIXES = [
   '/progress',
   '/profile',
   '/settings',
+  '/admin',
 ];
 
 const AUTH_HEADER_ONLY_PREFIXES = ['/login', '/signup'];
@@ -21,11 +22,11 @@ const AUTH_HEADER_ONLY_PREFIXES = ['/login', '/signup'];
 export function PublicShell({children}: {children: ReactNode}) {
   const pathname = usePathname();
 
-  const isAuthenticatedRoute = AUTHENTICATED_ROUTE_PREFIXES.some(
+  const shouldBypassPublicShell = SHELL_BYPASS_ROUTE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
-  if (isAuthenticatedRoute) {
+  if (shouldBypassPublicShell) {
     return <>{children}</>;
   }
 

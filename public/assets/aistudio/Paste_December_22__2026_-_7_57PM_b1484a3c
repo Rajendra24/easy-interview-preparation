@@ -1,0 +1,1455 @@
+# Task: Update Existing Practice Tests UI — Two-Column Layout Refinement
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript application for personalized learning, practice tests, interview preparation, revision, and performance tracking.
+
+The User App and Admin Panel already exist.
+
+The Practice Tests page at `/practice` has already been implemented and updated to support the new learning hierarchy:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Practice Questions**
+
+### Current Task
+
+**UPDATE ONLY the existing `/practice` page UI.**
+
+**Task Type:** Existing UI Layout Refinement.
+
+**Reference Image:** Attach the latest approved two-column Practice Tests screenshot.
+
+### Primary Objective
+
+Improve the Practice Tests page layout by:
+
+1. Removing the permanently visible left Filter Tests sidebar.
+2. Expanding the Available Tests content area.
+3. Expanding the right-side Practice Journey and Practice Stats area.
+4. Moving filters into a compact horizontal toolbar.
+5. Preserving all existing filter functionality.
+6. Preserving the existing learning-context architecture.
+7. Preserving all existing Practice Test flows and navigation.
+
+### Important
+
+This is not a new page implementation.
+
+Do not rebuild the Practice Tests module.
+
+Do not modify existing test functionality.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Code
+
+Before making changes, inspect:
+
+1. Existing `/practice` route.
+2. Existing Practice Tests page component.
+3. Existing authenticated User App layout.
+4. Existing Sidebar component.
+5. Existing Header component.
+6. Existing Practice Tests page header.
+7. Existing language switcher.
+8. Existing Learning Context selector.
+9. Existing Category/Subcategory context display.
+10. Existing Learning Path selector.
+11. Existing Subject selector.
+12. Existing Explore Paths action.
+13. Existing Practice Tests tabs.
+14. Existing Filter Tests sidebar.
+15. Existing Difficulty filter.
+16. Existing Test Type filter.
+17. Existing Test Status filter.
+18. Existing Topic filter.
+19. Existing filter state and filtering utilities.
+20. Existing Reset Filters functionality.
+21. Existing Available Tests list.
+22. Existing test search functionality.
+23. Existing sorting functionality.
+24. Existing test cards.
+25. Existing Start Test navigation.
+26. Existing Continue Test navigation.
+27. Existing Retake Test navigation.
+28. Existing View Result navigation.
+29. Existing Practice Journey component.
+30. Existing Practice Stats component.
+31. Existing shared mock datasets.
+32. Existing reusable components.
+33. Existing design-system tokens.
+34. Existing theme provider.
+35. Existing responsive breakpoints.
+
+### Important
+
+Inspect the actual project structure before implementation.
+
+Reuse existing components and logic.
+
+Do not assume component names or file paths.
+
+---
+
+## 3. Strict Route Scope
+
+### Route to Update
+
+`/practice`
+
+### Do Not Modify
+
+- `/dashboard`
+- `/learn`
+- `/interview`
+- `/revision`
+- `/progress`
+- `/profile`
+- `/settings`
+
+### Preserve Existing Practice Inner Routes
+
+Do not modify the existing:
+
+- Test Setup page.
+- Test Session page.
+- Test Result page.
+- Test Review page, if available.
+- Custom Test setup or session routes, if already implemented.
+
+### Strictly Avoid
+
+- Creating `/practice-new`.
+- Creating `/practice-v2`.
+- Creating duplicate Practice Tests pages.
+- Renaming existing routes.
+- Modifying Admin Panel.
+- Modifying backend/database architecture.
+- Modifying authentication.
+
+---
+
+## 4. Mandatory Design System Rules
+
+The project already has a finalized design system.
+
+All UI changes must follow the existing theme architecture.
+
+### Reuse Existing
+
+- Semantic color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Responsive breakpoints.
+- Card components.
+- Button components.
+- Input components.
+- Select components.
+- Badge components.
+- Icons.
+- Layout components.
+- Theme provider.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL colors.
+- Arbitrary font sizes.
+- New font families.
+- Inline styling.
+- Arbitrary spacing values.
+- Duplicate theme variables.
+- New UI libraries.
+- Unnecessary dependencies.
+- Duplicate shared components.
+
+### Styling Priority
+
+1. Existing reusable components.
+2. Existing component variants.
+3. Existing design-system tokens.
+4. Existing utility classes.
+5. Minimal scoped styling only if necessary.
+
+### Important
+
+The attached screenshot is a visual reference.
+
+Do not manually copy colors, font sizes, spacing, or border values from the screenshot.
+
+Use the existing design system.
+
+---
+
+## 5. Preserve Existing Shared Application Layout
+
+The authenticated User App already has a shared layout.
+
+### Sidebar
+
+Preserve:
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Revision.
+- Progress.
+- Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application branding.
+- Global search.
+- Theme switch.
+- Notifications.
+- User profile menu.
+- Responsive navigation.
+
+### Active Navigation
+
+Highlight **Practice Tests** using the existing active-state styling.
+
+### Important
+
+Do not redesign Sidebar or Header.
+
+---
+
+## 6. Existing Layout — Current Problem
+
+The current `/practice` page uses three columns:
+
+### Column 1 — Filter Tests
+
+Contains:
+
+- Difficulty Level.
+- Test Type.
+- Test Status.
+- Topic.
+- Reset Filters.
+
+### Column 2 — Available Tests
+
+Contains:
+
+- Test search.
+- Sort control.
+- Test cards.
+- Start/Continue/Retake actions.
+
+### Column 3 — Practice Journey
+
+Contains:
+
+- Practice Journey.
+- Practice Stats.
+
+### Problem
+
+The permanently visible Filter Tests sidebar consumes too much horizontal space.
+
+As a result:
+
+- Available Tests cards appear narrow.
+- Test information has limited space.
+- Action buttons feel crowded.
+- Right-side Practice Journey is compressed.
+- The overall layout feels unnecessarily dense.
+
+### Required Solution
+
+Replace the three-column content layout with a two-column layout.
+
+---
+
+## 7. New Layout — Two Columns
+
+### Final Structure
+
+**Main Content Column — Approximately 68%**
+
+Contains:
+
+- Available Tests.
+- Search.
+- Test cards.
+- Test actions.
+- View All Tests.
+
+**Right Column — Approximately 32%**
+
+Contains:
+
+- Your Practice Journey.
+- Your Practice Stats.
+
+### Important
+
+These percentages are approximate visual proportions.
+
+Use the existing responsive grid and spacing tokens rather than hardcoded pixel widths.
+
+### Requirements
+
+- Remove the permanent Filter Tests sidebar.
+- Expand the Available Tests column.
+- Expand the Practice Journey column.
+- Maintain consistent gaps.
+- Maintain existing card styling.
+- Avoid unnecessary empty space.
+- Avoid horizontal overflow.
+
+---
+
+## 8. Preserve Page Header
+
+### Breadcrumb
+
+`Dashboard / Practice Tests`
+
+### Page Title
+
+**Practice Tests**
+
+### Description
+
+`Test your knowledge, strengthen your skills and track your learning progress.`
+
+### Requirements
+
+- Preserve existing Breadcrumb.
+- Preserve existing Page Header.
+- Preserve existing typography.
+- Preserve existing icons.
+- Preserve existing responsive behavior.
+
+---
+
+## 9. Preserve Language Switcher
+
+### Options
+
+- English.
+- Hinglish.
+
+### Requirements
+
+- Reuse existing language state.
+- Preserve selected language.
+- Preserve existing language-switch behavior.
+- Preserve existing theme styling.
+
+### Important
+
+Do not create a new language-switching system.
+
+---
+
+## 10. Preserve Your Learning Context
+
+The existing Practice Tests page already supports personalized learning context.
+
+### Context Hierarchy
+
+**Category → Subcategory → Learning Path → Subject**
+
+### Existing Controls
+
+1. Your Learning Context.
+2. Learning Path.
+3. Subject.
+4. Explore Paths.
+
+### Requirements
+
+- Preserve the current layout.
+- Preserve existing data mappings.
+- Preserve existing dropdown behavior.
+- Preserve existing Learning Path enrollment logic.
+- Preserve existing Subject filtering.
+- Preserve existing Explore Paths action.
+- Preserve existing active context synchronization.
+
+### Important
+
+Do not modify the learning-context architecture.
+
+---
+
+## 11. Preserve Learning Context Rules
+
+### Category and Subcategory
+
+Use the existing user profile context.
+
+### Learning Path
+
+Use the existing Learning Path master and enrollment data.
+
+### Subject
+
+Use the existing Learning Path–Subject mappings.
+
+### Requirements
+
+- Preserve the selected Learning Path.
+- Preserve the selected Subject.
+- Display only valid context-related tests.
+- Preserve cross-category exploration behavior.
+- Preserve existing empty states.
+
+### Important
+
+Do not hardcode JavaScript or Frontend Development.
+
+The screenshot contains illustrative data only.
+
+---
+
+## 12. Preserve Practice Tests Tabs
+
+### Existing Tabs
+
+1. All Tests.
+2. Topic Tests.
+3. Section Tests.
+4. Full Tests.
+5. Custom Test.
+
+### Requirements
+
+- Preserve existing tab order.
+- Preserve existing icons.
+- Preserve existing active-state styling.
+- Preserve existing tab behavior.
+- Preserve existing test filtering by tab.
+- Preserve existing navigation.
+- Preserve existing Custom Test functionality.
+
+### Important
+
+Do not redesign or remove any tab.
+
+---
+
+## 13. Remove Permanent Filter Sidebar
+
+### Current Component
+
+The existing Filter Tests sidebar is permanently displayed on the left side.
+
+### Required Change
+
+Remove this component from the default page grid.
+
+### Important
+
+Do not delete its filtering logic.
+
+The following filters must remain functional:
+
+- Difficulty Level.
+- Test Type.
+- Test Status.
+- Topic.
+
+### Requirements
+
+- Reuse existing filter state.
+- Reuse existing filter utilities.
+- Reuse existing option values.
+- Preserve existing Reset Filters behavior.
+- Avoid duplicate filter implementations.
+
+---
+
+## 14. New Compact Filter Toolbar
+
+Create a compact horizontal filter toolbar above the Available Tests card.
+
+### Toolbar Layout
+
+**Left Side**
+
+- Filter icon.
+- Filters label.
+- Difficulty dropdown.
+- Test Type dropdown.
+- Status dropdown.
+- Topic dropdown.
+
+**Right Side**
+
+- Sort dropdown.
+- Existing view toggle, if already supported.
+
+### Requirements
+
+- Reuse existing Select components.
+- Reuse existing filter options.
+- Reuse existing filter state.
+- Reuse existing sorting state.
+- Use existing theme tokens.
+- Keep controls compact and aligned.
+
+### Important
+
+Do not introduce a new filtering system.
+
+Only change how existing filters are displayed.
+
+---
+
+## 15. Difficulty Filter
+
+### Label
+
+**Difficulty**
+
+### Options
+
+- All.
+- Beginner.
+- Intermediate.
+- Advanced.
+
+### Requirements
+
+- Reuse existing difficulty values.
+- Preserve existing filtering logic.
+- Preserve multi-select behavior if currently supported.
+- Display selected values correctly.
+- Preserve active filter state.
+
+### Important
+
+Do not change existing difficulty semantics.
+
+---
+
+## 16. Test Type Filter
+
+### Label
+
+**Test Type**
+
+### Existing Options
+
+- MCQ.
+- Multiple Select.
+- True / False.
+- Coding (Output Based).
+- Mixed.
+
+### Requirements
+
+- Reuse existing test-type values.
+- Preserve existing filtering logic.
+- Preserve multiple selections if currently supported.
+- Display selected values correctly.
+
+### Important
+
+Do not modify Practice Question types or their underlying schema.
+
+---
+
+## 17. Test Status Filter
+
+### Label
+
+**Status**
+
+### Options
+
+Use the existing status values.
+
+Expected display states include:
+
+- All.
+- Not Started.
+- In Progress.
+- Completed.
+
+### Requirements
+
+- Preserve existing status filtering.
+- Preserve existing test-progress state.
+- Preserve existing completion state.
+- Preserve existing Retake behavior.
+
+### Important
+
+Do not confuse test attempt status with content publication status.
+
+---
+
+## 18. Topic Filter
+
+### Label
+
+**Topic**
+
+### Requirements
+
+- Reuse existing Topic master data.
+- Filter topics by active Subject and Learning Path context.
+- Preserve existing topic mappings.
+- Preserve selected topic if still valid.
+- Clear invalid selections when context changes.
+- Reuse existing Select component.
+
+### Important
+
+Do not display unrelated topics.
+
+---
+
+## 19. Compact Filter Dropdown Behavior
+
+### Requirements
+
+- Filters must work independently.
+- Multiple filters must work together.
+- Selected values must remain visible.
+- Filtering must update Available Tests.
+- Test counts must update.
+- Filters must respect active Learning Context.
+- Filters must respect the selected Practice Tests tab.
+- Existing search must work together with filters.
+- Existing sorting must work together with filters.
+
+### Important
+
+Preserve the existing combined filtering logic.
+
+Do not create conflicting filter state.
+
+---
+
+## 20. Responsive Filter Drawer
+
+On smaller screens, the horizontal filter toolbar may not fit.
+
+### Required Behavior
+
+Provide a compact **Filters** button.
+
+When clicked, open a filter drawer or sheet using the project's existing overlay components.
+
+### Drawer Content
+
+- Difficulty Level.
+- Test Type.
+- Test Status.
+- Topic.
+- Reset Filters.
+- Apply Filters.
+
+### Requirements
+
+- Reuse existing Drawer/Sheet component if available.
+- Reuse existing filter controls.
+- Reuse existing filter state.
+- Preserve keyboard accessibility.
+- Support closing via existing overlay patterns.
+- Apply filters without losing selected values.
+
+### Important
+
+Do not add a new drawer library.
+
+If the project already has a reusable Drawer or Sheet, use it.
+
+---
+
+## 21. Filter Drawer Interaction
+
+### Open
+
+Click Filters.
+
+### Apply
+
+Apply the selected filters and close the drawer.
+
+### Reset
+
+Clear the selected filters using existing reset behavior.
+
+### Cancel
+
+Discard uncommitted drawer changes if the existing filtering architecture supports draft selections.
+
+### Requirements
+
+- Preserve selected filter state.
+- Preserve active Learning Context.
+- Preserve selected tab.
+- Preserve existing search.
+- Preserve existing sort.
+- Avoid duplicate filter state.
+
+---
+
+## 22. Active Filter Indicators
+
+When filters are active, show their selected state.
+
+### Example
+
+- Beginner.
+- MCQ.
+- In Progress.
+- JavaScript Basics.
+
+### Requirements
+
+- Reuse existing Badge/Chip components.
+- Show active filters where space permits.
+- Support removing individual filters if existing utilities support it.
+- Provide Clear All when appropriate.
+- Preserve responsive behavior.
+
+### Important
+
+Do not create a visually crowded toolbar.
+
+Use a compact secondary row only when necessary.
+
+---
+
+## 23. Available Tests — Wider Main Content
+
+### Section Heading
+
+**Available Tests**
+
+### Example Count
+
+13.
+
+### Requirements
+
+- Expand the main content width.
+- Preserve existing test data.
+- Preserve existing test counts.
+- Preserve existing card components.
+- Preserve existing test status.
+- Preserve existing search.
+- Preserve existing sort.
+- Preserve existing actions.
+
+### Important
+
+The test count must be derived from existing filtered data.
+
+Do not hardcode 13.
+
+---
+
+## 24. Available Tests Header
+
+### Left Side
+
+- Available Tests title.
+- Dynamic test count badge.
+
+### Right Side
+
+- Search practice tests.
+
+### Requirements
+
+- Keep the header compact.
+- Align controls consistently.
+- Use existing Card/Header components.
+- Reuse existing Search Input.
+- Preserve existing search behavior.
+
+### Important
+
+Do not create a second independent search state.
+
+---
+
+## 25. Test Search
+
+### Placeholder
+
+`Search practice tests...`
+
+### Requirements
+
+- Reuse existing search logic.
+- Search existing test titles and supported metadata.
+- Combine search with selected filters.
+- Respect selected Practice Tests tab.
+- Respect active Learning Context.
+- Preserve existing empty-state behavior.
+
+---
+
+## 26. Sorting
+
+### Label
+
+**Sort by**
+
+### Default
+
+Latest.
+
+### Requirements
+
+- Reuse existing sorting options.
+- Preserve existing sorting logic.
+- Keep Sort control in the compact filter toolbar.
+- Preserve selected sort order.
+- Combine sorting with search and filters.
+
+### Important
+
+Do not create a duplicate sort control inside Available Tests if it has been moved to the toolbar.
+
+---
+
+## 27. Test Card Layout
+
+The Available Tests column is now wider.
+
+### Each Card Should Display
+
+- Test icon.
+- Test title.
+- Short description.
+- Difficulty.
+- Question count.
+- Estimated duration.
+- Test status.
+- Primary action.
+
+### Requirements
+
+- Preserve existing test-card data.
+- Preserve existing status badges.
+- Preserve existing icons.
+- Preserve existing button variants.
+- Improve spacing using theme tokens.
+- Allow more room for title and description.
+- Keep actions clearly visible.
+
+### Important
+
+Do not redesign test cards from scratch.
+
+Refine the existing layout only.
+
+---
+
+## 28. Start Test Action
+
+### Display Condition
+
+Test has not been started.
+
+### Button
+
+**Start Test**
+
+### Requirements
+
+- Preserve existing navigation.
+- Preserve existing test initialization.
+- Preserve existing setup/session flow.
+- Preserve existing selected test ID.
+- Preserve existing context data.
+
+### Important
+
+Do not modify the Start Test route or session logic.
+
+---
+
+## 29. Continue Test Action
+
+### Display Condition
+
+Test is in progress.
+
+### Button
+
+**Continue Test**
+
+### Requirements
+
+- Preserve existing resume behavior.
+- Preserve existing saved attempt.
+- Preserve existing progress state.
+- Preserve existing question answers.
+- Preserve existing navigation.
+
+### Important
+
+Do not restart an in-progress test.
+
+---
+
+## 30. Retake Test Action
+
+### Display Condition
+
+Test has been completed.
+
+### Button
+
+**Retake Test**
+
+### Secondary Action
+
+**View Result**
+
+### Requirements
+
+- Preserve existing Retake behavior.
+- Preserve historical attempts.
+- Preserve existing result navigation.
+- Preserve existing attempt IDs.
+- Preserve existing progress calculations.
+
+### Important
+
+Do not overwrite previous test results.
+
+---
+
+## 31. Preserve Test Status Display
+
+### States
+
+- Not Started.
+- In Progress.
+- Completed.
+
+### Requirements
+
+- Preserve existing status labels.
+- Preserve existing badge colors through semantic tokens.
+- Preserve existing progress values.
+- Preserve existing completion indicators.
+
+### Important
+
+Do not introduce new status definitions.
+
+---
+
+## 32. View All Tests
+
+### Existing Action
+
+**View All Tests**
+
+### Requirements
+
+- Preserve existing behavior.
+- Preserve existing pagination or expansion.
+- Preserve existing filtered results.
+- Preserve existing sorting.
+- Preserve existing search.
+- Keep the action at the bottom of Available Tests.
+
+### Important
+
+Do not hardcode the total test count.
+
+---
+
+## 33. Right Column — Practice Journey
+
+### Section Heading
+
+**Your Practice Journey**
+
+### Description
+
+`Track your test practice, results and improvement.`
+
+### Existing Journey Steps
+
+1. Practice.
+2. Analyze.
+3. Improve.
+4. Get Ready.
+
+### Requirements
+
+- Preserve existing journey steps.
+- Preserve existing descriptions.
+- Preserve existing icons.
+- Preserve existing card behavior.
+- Preserve existing navigation, if any.
+- Increase the available width.
+- Improve text readability.
+- Reuse existing theme tokens.
+
+### Important
+
+Do not add new journey steps.
+
+---
+
+## 34. Practice Journey — Layout Refinement
+
+The right column now has more horizontal space.
+
+### Requirements
+
+- Reduce unnecessary text truncation.
+- Improve spacing between steps.
+- Keep icons aligned.
+- Keep descriptions readable.
+- Preserve existing card borders.
+- Preserve existing shadows.
+- Preserve existing semantic colors.
+
+### Important
+
+This is a layout refinement, not a content redesign.
+
+---
+
+## 35. Right Column — Practice Stats
+
+### Section Heading
+
+**Your Practice Stats**
+
+### Existing Metrics
+
+1. Available Tests.
+2. Completed Tests.
+3. Average Score.
+4. In Progress.
+
+### Requirements
+
+- Preserve existing metric calculations.
+- Preserve existing data source.
+- Preserve existing metric labels.
+- Preserve existing icons.
+- Preserve existing semantic colors.
+- Keep the existing 2×2 card grid.
+- Improve card spacing using existing tokens.
+
+### Important
+
+Do not hardcode screenshot values.
+
+---
+
+## 36. Practice Stats Data Rules
+
+### Available Tests
+
+Calculate from the existing test dataset for the relevant context.
+
+### Completed Tests
+
+Use existing completed test records.
+
+### Average Score
+
+Use the existing score-calculation logic.
+
+### In Progress
+
+Use existing active/in-progress test attempts.
+
+### Requirements
+
+- Preserve existing metric definitions.
+- Preserve existing calculations.
+- Preserve existing shared state.
+- Preserve existing mock data.
+
+### Important
+
+Do not change how scores or progress are calculated.
+
+---
+
+## 37. Empty States
+
+Handle the following cases:
+
+### No Tests Available
+
+`No practice tests are available for this selection.`
+
+### No Matching Filters
+
+`No tests match your selected filters.`
+
+### No Search Results
+
+`No tests found for your search.`
+
+### No Active Learning Context
+
+Reuse the existing Learning Context empty state.
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Preserve existing actions.
+- Provide Reset Filters where appropriate.
+- Avoid fabricated test records.
+
+---
+
+## 38. Desktop Layout
+
+Follow the attached approved Practice Tests screenshot.
+
+### Layout
+
+1. Shared Header.
+2. Shared Sidebar.
+3. Page Header.
+4. Learning Context.
+5. Practice Tests tabs.
+6. Compact Filter Toolbar.
+7. Two-column content layout.
+
+### Main Column
+
+Approximately 68%.
+
+### Right Column
+
+Approximately 32%.
+
+### Requirements
+
+- Use existing layout components.
+- Use existing responsive tokens.
+- Keep consistent card gaps.
+- Prevent horizontal overflow.
+- Maintain balanced visual proportions.
+
+---
+
+## 39. Tablet Layout
+
+### Requirements
+
+- Reuse existing tablet breakpoints.
+- Keep Available Tests readable.
+- Collapse compact filters when necessary.
+- Use the filter drawer where appropriate.
+- Stack Practice Journey below Available Tests if needed.
+- Preserve test actions.
+- Preserve all functionality.
+
+### Important
+
+Do not force the desktop two-column layout onto narrow screens.
+
+---
+
+## 40. Mobile Layout
+
+### Recommended Order
+
+1. Page Header.
+2. Learning Context.
+3. Practice Tests tabs.
+4. Search and Filters button.
+5. Available Tests.
+6. Practice Journey.
+7. Practice Stats.
+
+### Requirements
+
+- Use a single-column layout.
+- Use the existing responsive Sidebar.
+- Use the existing filter drawer.
+- Preserve horizontal tab scrolling if already supported.
+- Keep buttons accessible.
+- Keep test cards readable.
+- Avoid horizontal scrolling.
+- Preserve all actions.
+
+---
+
+## 41. Light and Dark Theme
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse existing semantic colors.
+- Reuse existing Card styling.
+- Reuse existing Select styling.
+- Reuse existing Button styling.
+- Reuse existing Badge styling.
+- Reuse existing Input styling.
+- Preserve accessible contrast.
+
+### Important
+
+Do not introduce light-theme-only styles.
+
+---
+
+## 42. Accessibility
+
+### Requirements
+
+- Accessible filter labels.
+- Keyboard-operable dropdowns.
+- Accessible filter drawer.
+- Visible focus states.
+- Accessible test actions.
+- Accessible status indicators.
+- Proper disabled states.
+- Appropriate touch targets.
+- Screen-reader-friendly labels.
+
+### Important
+
+Preserve existing accessibility patterns.
+
+---
+
+## 43. Performance and Component Reuse
+
+### Requirements
+
+- Reuse existing test filtering logic.
+- Reuse existing sorting logic.
+- Reuse existing search logic.
+- Reuse existing test cards.
+- Reuse existing Practice Journey.
+- Reuse existing Practice Stats.
+- Avoid duplicate state.
+- Avoid unnecessary re-renders.
+- Preserve existing memoization where available.
+
+### Important
+
+Do not introduce unnecessary new abstractions or dependencies.
+
+---
+
+## 44. Mock Data and Backend Restrictions
+
+This remains a UI-first implementation.
+
+### Requirements
+
+- Reuse existing mock datasets.
+- Reuse existing shared context.
+- Reuse existing test attempts.
+- Reuse existing mock persistence.
+- Preserve existing test progress.
+- Avoid database integration.
+- Avoid backend changes.
+- Avoid new APIs.
+- Avoid authentication changes.
+
+### Important
+
+Do not introduce Firestore, MongoDB, SQL, REST APIs, or other backend integrations for this task.
+
+---
+
+## 45. Functional Testing Checklist
+
+### Route and Layout
+
+1. `/practice` loads successfully.
+2. Existing Sidebar remains unchanged.
+3. Existing Header remains unchanged.
+4. Practice Tests remains active in Sidebar.
+5. Existing Page Header remains unchanged.
+6. Existing Learning Context remains unchanged.
+7. Existing language switcher works.
+8. Existing Practice Tests tabs work.
+
+### Two-Column Layout
+
+9. Permanent Filter Tests sidebar is removed.
+10. Available Tests column is wider.
+11. Practice Journey column is wider.
+12. Desktop layout displays two columns.
+13. No horizontal overflow occurs.
+
+### Filters
+
+14. Difficulty filter works.
+15. Test Type filter works.
+16. Status filter works.
+17. Topic filter works.
+18. Multiple filters work together.
+19. Reset Filters works.
+20. Active filter indicators display correctly.
+21. Search works with filters.
+22. Sort works with filters.
+23. Selected Practice Tests tab is respected.
+24. Active Learning Context is respected.
+
+### Responsive Filters
+
+25. Filters drawer opens.
+26. Filters drawer closes.
+27. Apply Filters works.
+28. Reset Filters works.
+29. Existing filter values remain synchronized.
+30. Keyboard navigation works.
+
+### Available Tests
+
+31. Test count updates correctly.
+32. Search works.
+33. Sort works.
+34. Test cards display correctly.
+35. Start Test works.
+36. Continue Test works.
+37. Retake Test works.
+38. View Result works.
+39. View All Tests works.
+40. Empty states work.
+
+### Right Column
+
+41. Practice Journey displays correctly.
+42. Practice Journey steps remain unchanged.
+43. Practice Stats displays correctly.
+44. Practice Stats calculations remain unchanged.
+45. Existing mock data remains intact.
+
+### Responsive and Theme
+
+46. Desktop layout works.
+47. Tablet layout works.
+48. Mobile layout works.
+49. Light theme works.
+50. Dark theme works.
+51. Accessibility is preserved.
+
+### Regression
+
+52. Existing Test Setup remains unchanged.
+53. Existing Test Session remains unchanged.
+54. Existing Test Result remains unchanged.
+55. Existing Custom Test functionality remains unchanged.
+56. Other User App routes remain unchanged.
+57. Admin Panel remains unchanged.
+58. No TypeScript errors.
+59. Application builds successfully.
+
+---
+
+## 46. Final Verification
+
+Before completing, confirm:
+
+- Existing `/practice` route updated.
+- No duplicate Practice Tests page created.
+- Attached screenshot followed.
+- Existing design system reused.
+- Existing theme tokens reused.
+- No hardcoded styling introduced.
+- Permanent Filter Tests sidebar removed.
+- Compact horizontal filter toolbar implemented.
+- Responsive filter drawer implemented.
+- Available Tests content expanded.
+- Practice Journey column expanded.
+- Existing search preserved.
+- Existing sorting preserved.
+- Existing filters preserved.
+- Existing test cards preserved.
+- Existing Start/Continue/Retake actions preserved.
+- Existing result navigation preserved.
+- Existing Practice Stats preserved.
+- Existing Learning Context preserved.
+- Existing Practice Tests tabs preserved.
+- Responsive layout works.
+- Light/Dark theme works.
+- No backend/database changes introduced.
+- No unrelated routes modified.
+
+---
+
+## 47. Final Output Required
+
+After implementation, provide:
+
+1. Summary of `/practice` UI changes.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Old three-column layout removal details.
+6. New two-column layout implementation.
+7. Compact filter toolbar implementation.
+8. Responsive filter drawer implementation.
+9. Filter state reuse details.
+10. Search and sort integration.
+11. Available Tests layout changes.
+12. Practice Journey layout changes.
+13. Practice Stats layout changes.
+14. Responsive behavior summary.
+15. Light/Dark theme verification.
+16. Confirmation that existing design tokens were reused.
+17. Confirmation that no hardcoded styling was introduced.
+18. Confirmation that test flows remain unchanged.
+19. Confirmation that unrelated routes remain unchanged.
+20. Any remaining issues or limitations.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/practice` route to match the attached approved two-column Practice Tests screenshot.**
+
+Convert the existing three-column content layout into a two-column layout.
+
+Remove the permanently visible Filter Tests sidebar from the default layout.
+
+Move existing filters into a compact horizontal toolbar and provide a responsive filter drawer for smaller screens.
+
+Expand the Available Tests content area and the right-side Practice Journey / Practice Stats area.
+
+Preserve all existing Practice Tests functionality, including:
+
+- Learning Context.
+- Learning Path and Subject selection.
+- Practice Tests tabs.
+- Search.
+- Filtering.
+- Sorting.
+- Start Test.
+- Continue Test.
+- Retake Test.
+- View Result.
+- Practice Journey.
+- Practice Stats.
+
+Reuse the existing design system, theme tokens, reusable components, mock data, and shared state.
+
+Do not create a new route.
+
+Do not rebuild the Practice Tests module.
+
+Do not modify Test Setup, Session, Result, or Custom Test functionality.
+
+Do not modify other User App routes or Admin Panel pages.
+
+Do not introduce duplicate components, hardcoded styling, new UI libraries, or backend/database integration.

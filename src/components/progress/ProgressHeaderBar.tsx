@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import {BarChart3, ChevronRight, ClipboardList, Home} from 'lucide-react';
 
-export function ProgressHeaderBar() {
+interface ProgressHeaderBarProps {
+  historyHref?: string;
+}
+
+export function ProgressHeaderBar({
+  historyHref = '/progress/history',
+}: ProgressHeaderBarProps) {
   return (
     <div className="flex flex-col gap-3">
       {/* Breadcrumbs */}
@@ -46,7 +52,7 @@ export function ProgressHeaderBar() {
         </div>
 
         <Link
-          href="/progress/history"
+          href={historyHref}
           className="inline-flex min-h-control shrink-0 items-center justify-center gap-2 self-start rounded-control border border-border bg-surface px-btn-x type-small font-semibold text-ink hover:border-brand/50 hover:bg-subtle transition-colors duration-200 whitespace-nowrap sm:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <ClipboardList className="h-4 w-4 text-brand" strokeWidth={2} aria-hidden="true" />

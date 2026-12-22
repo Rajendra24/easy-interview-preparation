@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {LearnView} from '@/components/learn/LearnView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getLearnPageData} from '@/services/learnService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function LearnPage() {
-  const data = getLearnPageData();
+  const isMockData = IS_MOCK_DATA;
+  const data = getLearnPageData(isMockData);
   return <LearnView data={data} />;
 }

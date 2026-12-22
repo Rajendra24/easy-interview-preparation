@@ -1,0 +1,1647 @@
+# Task: Implement Admin Review Queue UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing the **Easy Interview Preparation** application using Next.js, TypeScript and the existing application design system.
+
+The learner-facing application and Admin Panel exist within the same Next.js project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 23 — Review Queue**.
+
+**Page Name:** Review Queue  
+**Image Reference:** `admin-review-queue`  
+**Route:** `/admin/review`
+
+### Reference Materials
+
+1. Attached Review Queue UI screenshot — Primary visual reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available.
+3. `/admin/lessons` — Existing Lessons List.
+4. `/admin/questions` — Existing Practice Questions List.
+5. `/admin/interviews` — Existing Interview Questions List.
+6. `/admin/import` — Existing Import Content page.
+7. `/admin/import/history` — Existing Import History page.
+8. Existing Admin Sidebar, Header, theme tokens and shared UI components.
+
+### Objective
+
+Build a professional, responsive and interactive **Review Queue** page.
+
+This page will allow administrators to monitor learning content submitted for review before publication.
+
+The page must support:
+
+- Review summary statistics.
+- Content review records.
+- Search by title, Content ID or submitter.
+- Content Type filtering.
+- Review Status filtering.
+- Priority filtering.
+- Submitted Date filtering.
+- Sorting.
+- Pagination.
+- Row selection.
+- Review Details navigation.
+- Contextual row actions.
+- Review Overview chart.
+- Review Workflow.
+- Review Guidelines.
+
+Use client-side mock data only.
+
+Do not implement backend APIs or database operations.
+
+---
+
+## 2. Strict Existing Application Protection
+
+The following 22 Admin pages are already completed:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+15. `/admin/questions`
+16. `/admin/questions/new`
+17. `/admin/questions/[questionId]`
+18. `/admin/interviews`
+19. `/admin/interviews/new`
+20. `/admin/interviews/[questionId]`
+21. `/admin/import`
+22. `/admin/import/history`
+
+### Mandatory Rules
+
+- DO NOT rebuild the application.
+- DO NOT redesign completed Admin pages.
+- DO NOT modify learner-facing pages.
+- DO NOT change authentication or authorization.
+- DO NOT modify global CSS or Tailwind configuration.
+- DO NOT replace the existing Admin Sidebar or Header.
+- DO NOT change the existing learning-content hierarchy.
+- DO NOT change the existing Lesson, Practice Question or Interview Question master models unnecessarily.
+- DO NOT implement backend APIs.
+- DO NOT implement database operations.
+- DO NOT implement real publishing.
+- DO NOT introduce unnecessary dependencies.
+- Reuse existing shared components.
+- Keep changes isolated to the Review Queue module.
+- Preserve responsive design and Light/Dark theme support.
+
+### Allowed Changes
+
+- Create `/admin/review`.
+- Create isolated Review Queue components.
+- Create or reuse mock review records.
+- Add search, filters, sorting and pagination.
+- Add Review Guidelines dialog.
+- Add contextual row actions.
+- Connect navigation to the future Review Details route.
+- Add minimal shared review-state utilities if needed.
+
+---
+
+## 3. Review Queue Architecture
+
+The Review Queue manages submitted learning content.
+
+### Supported Content Types
+
+1. Lessons.
+2. Practice Questions.
+3. Interview Questions.
+
+### Review Status Values
+
+- Pending.
+- In Review.
+- Approved.
+- Rejected.
+
+### Priority Values
+
+- High.
+- Medium.
+- Low.
+
+### Important
+
+Review Status is separate from the content's publication status.
+
+For example:
+
+- Review Status: Approved.
+- Publication Status: Draft.
+
+Approval does not automatically mean the content is published.
+
+Maintain this distinction throughout the implementation.
+
+---
+
+## 4. Page Layout
+
+Reuse the existing Admin layout.
+
+### Sidebar
+
+Keep existing navigation:
+
+- Dashboard.
+- Categories.
+- Learning Paths.
+- Subjects.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+- Import Content.
+- Review & Publish.
+- Settings.
+
+Highlight:
+
+**Review & Publish**
+
+### Header
+
+Reuse:
+
+- Breadcrumb.
+- Theme toggle.
+- Notification icon.
+- Admin avatar.
+
+### Breadcrumb
+
+`Review & Publish > Review Queue`
+
+### Page Heading
+
+**Review Queue**
+
+### Subtitle
+
+`Review, approve and manage submitted learning content.`
+
+### Header Action
+
+Button:
+
+**Review Guidelines**
+
+Display a book icon.
+
+Clicking this button must open an informational dialog or drawer.
+
+Do not leave it nonfunctional.
+
+---
+
+## 5. Visual Design Requirements
+
+Use the attached screenshot as the primary visual reference.
+
+### Design Style
+
+- Clean professional Admin interface.
+- Light blue/white background.
+- Rounded cards.
+- Subtle borders.
+- Soft shadows.
+- Blue primary actions.
+- Compact colored badges.
+- Clear typography.
+- Consistent spacing.
+- Existing Admin design tokens.
+
+### Important
+
+Match the screenshot's layout, spacing, card hierarchy and table presentation.
+
+Do not replace the established Admin design system.
+
+---
+
+## 6. Summary Statistics Cards
+
+Display five statistics cards in one row on desktop.
+
+### Card 1 — Total Reviews
+
+Label:
+
+**Total Reviews**
+
+Screenshot Example:
+
+128
+
+Accent:
+
+Blue.
+
+### Card 2 — Pending
+
+Label:
+
+**Pending**
+
+Screenshot Example:
+
+46
+
+Accent:
+
+Amber.
+
+### Card 3 — In Review
+
+Label:
+
+**In Review**
+
+Screenshot Example:
+
+32
+
+Accent:
+
+Blue.
+
+### Card 4 — Approved
+
+Label:
+
+**Approved**
+
+Screenshot Example:
+
+38
+
+Accent:
+
+Green.
+
+### Card 5 — Rejected
+
+Label:
+
+**Rejected**
+
+Screenshot Example:
+
+12
+
+Accent:
+
+Red.
+
+### Data Consistency
+
+46 + 32 + 38 + 12 = 128.
+
+### Requirements
+
+- Calculate statistics from the mock review dataset.
+- Ensure all totals are consistent.
+- Reuse existing statistics-card components.
+- Use meaningful icons.
+- Keep styling consistent with screenshot.
+- Do not hardcode screenshot totals unless the mock dataset actually supports them.
+
+---
+
+## 7. Main Content Layout
+
+Below the statistics cards, use two columns.
+
+### Left Column
+
+- Search.
+- Filters.
+- Review Queue table.
+- Pagination.
+
+### Right Column
+
+- Review Overview.
+- Review Workflow.
+
+### Desktop
+
+Left column approximately 70%.
+
+Right column approximately 30%.
+
+### Tablet and Mobile
+
+Stack panels appropriately.
+
+---
+
+## 8. Search Bar
+
+Placeholder:
+
+`Search by title, content ID or submitted by...`
+
+### Requirements
+
+- Search icon.
+- Clear action.
+- Case-insensitive search.
+- Trim whitespace.
+- Search by Content ID.
+- Search by Content Title.
+- Search by Submitted By.
+- Combine with active filters.
+- Reset pagination to page 1 when search changes.
+- Show empty state if no records match.
+
+---
+
+## 9. Content Type Filter
+
+Label:
+
+**Content Type**
+
+Default:
+
+`All Types`
+
+### Options
+
+- All Types.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+
+### Requirements
+
+- Filter matching review records.
+- Use stable internal values.
+- Combine with other filters.
+- Reset pagination to page 1.
+
+---
+
+## 10. Review Status Filter
+
+Label:
+
+**Review Status**
+
+Default:
+
+`All Status`
+
+### Options
+
+- All Status.
+- Pending.
+- In Review.
+- Approved.
+- Rejected.
+
+### Requirements
+
+- Filter by exact review status.
+- Use consistent internal values.
+- Combine with other filters.
+- Reset pagination to page 1.
+
+---
+
+## 11. Priority Filter
+
+Label:
+
+**Priority**
+
+Default:
+
+`All Priority`
+
+### Options
+
+- All Priority.
+- High.
+- Medium.
+- Low.
+
+### Requirements
+
+- Filter by exact priority.
+- Combine with search and other filters.
+- Reset pagination to page 1.
+- Use consistent priority labels.
+
+---
+
+## 12. Submitted Date Filter
+
+Label:
+
+**Submitted Date**
+
+Default:
+
+`All Time`
+
+### Suggested Options
+
+- All Time.
+- Today.
+- Last 7 Days.
+- Last 30 Days.
+- Last 90 Days.
+- Custom Range.
+
+### Requirements
+
+- Filter using actual submission timestamps.
+- Use the user's local date when interpreting relative ranges.
+- Support custom date ranges if the existing Admin date-picker allows them.
+- Validate start and end dates.
+- Combine with other filters.
+- Reset pagination to page 1.
+
+### Important
+
+Do not modify historical mock timestamps to force them into a relative date range.
+
+---
+
+## 13. Clear Filters
+
+Button:
+
+**Clear Filters**
+
+### Requirements
+
+Reset:
+
+- Search.
+- Content Type.
+- Review Status.
+- Priority.
+- Submitted Date.
+- Pagination.
+
+Restore the default dataset.
+
+### Important
+
+Clear Filters must not delete or modify review records.
+
+---
+
+## 14. Review Queue Table
+
+Match the attached screenshot.
+
+### Columns
+
+1. Selection Checkbox.
+2. Content ID.
+3. Content Title.
+4. Type.
+5. Priority.
+6. Status.
+7. Submitted By.
+8. Submitted On.
+9. Actions.
+
+### Table Styling
+
+- Rounded outer container.
+- Light blue-gray header.
+- Thin row dividers.
+- Compact badges.
+- Comfortable row height.
+- Hover states.
+- Consistent column alignment.
+- Horizontal scrolling when necessary.
+
+---
+
+## 15. Content ID
+
+Display stable unique IDs.
+
+### Examples
+
+- CNT-1089.
+- CNT-1088.
+- CNT-1087.
+- CNT-1086.
+
+### Requirements
+
+- Use stable IDs.
+- Do not use array indices as IDs.
+- Support search by Content ID.
+- Use selected ID for Review Details navigation.
+
+---
+
+## 16. Content Title
+
+Display the submitted content title.
+
+### Examples
+
+- JavaScript Closures Explained.
+- React Hooks: useEffect.
+- Explain Database Indexing.
+- JavaScript Event Loop Basics.
+- System Design: URL Shortener.
+- SQL JOINs Practice Set.
+
+### Requirements
+
+- Truncate long titles appropriately.
+- Show full title on hover or accessible tooltip.
+- Preserve readable text wrapping.
+- Allow clicking title to open Review Details if consistent with the existing Admin table pattern.
+
+---
+
+## 17. Content Type Column
+
+Display badges.
+
+### Lesson
+
+Purple badge.
+
+### Practice Question
+
+Blue badge.
+
+### Interview Question
+
+Violet badge.
+
+### Requirements
+
+- Reuse existing content-type labels.
+- Use stable internal values.
+- Keep colors consistent.
+- Support filtering.
+
+---
+
+## 18. Priority Column
+
+Display three priority levels.
+
+### High
+
+Red badge.
+
+Icon:
+
+Double upward chevrons or equivalent.
+
+### Medium
+
+Amber badge.
+
+Icon:
+
+Horizontal lines or equivalent.
+
+### Low
+
+Green badge.
+
+Icon:
+
+Downward chevrons or equivalent.
+
+### Requirements
+
+- Show priority text.
+- Do not rely only on color.
+- Support filtering and sorting.
+- Keep consistent priority values.
+
+### Important
+
+Priority determines review urgency.
+
+It must not automatically determine approval or publication.
+
+---
+
+## 19. Review Status Column
+
+Support four statuses.
+
+### Pending
+
+Amber.
+
+Meaning:
+
+Submitted and waiting for review.
+
+### In Review
+
+Blue.
+
+Meaning:
+
+Review is currently being performed.
+
+### Approved
+
+Green.
+
+Meaning:
+
+Content has passed review.
+
+### Rejected
+
+Red.
+
+Meaning:
+
+Content was rejected during review.
+
+### Important
+
+Use the same status values across:
+
+- Table.
+- Statistics.
+- Donut chart.
+- Review Details.
+- Contextual actions.
+
+---
+
+## 20. Submitted By Column
+
+Display:
+
+- Avatar or initials.
+- Submitter name.
+
+### Screenshot Examples
+
+- Rohit Sharma.
+- Aman Patel.
+- Sneha Kapoor.
+- Vikram Kumar.
+- Priya Desai.
+- Arjun Kapoor.
+
+### Requirements
+
+- Use mock submitter identities.
+- Display consistent initials.
+- Keep names readable.
+- Do not expose private user information.
+- Use existing avatar components where available.
+
+---
+
+## 21. Submitted On Column
+
+Display submission date and time.
+
+### Example
+
+`Jan 16, 2025`
+
+`04:25 PM`
+
+### Requirements
+
+- Format timestamps consistently.
+- Use valid ISO dates in mock data.
+- Support date filtering.
+- Support sorting.
+- Do not hardcode formatted strings separately from timestamps.
+
+---
+
+## 22. Example Mock Review Records
+
+Create representative review records.
+
+### Record 1
+
+Content ID: CNT-1089  
+Title: JavaScript Closures Explained  
+Type: Lesson  
+Priority: High  
+Status: Pending  
+Submitted By: Rohit Sharma  
+Submitted On: Jan 16, 2025, 04:25 PM
+
+### Record 2
+
+Content ID: CNT-1088  
+Title: React Hooks: useEffect  
+Type: Practice Question  
+Priority: Medium  
+Status: In Review  
+Submitted By: Aman Patel  
+Submitted On: Jan 16, 2025, 02:10 PM
+
+### Record 3
+
+Content ID: CNT-1087  
+Title: Explain Database Indexing  
+Type: Interview Question  
+Priority: High  
+Status: Pending  
+Submitted By: Sneha Kapoor  
+Submitted On: Jan 15, 2025, 06:40 PM
+
+### Record 4
+
+Content ID: CNT-1086  
+Title: JavaScript Event Loop Basics  
+Type: Lesson  
+Priority: Low  
+Status: Approved  
+Submitted By: Vikram Kumar  
+Submitted On: Jan 15, 2025, 11:30 AM
+
+### Record 5
+
+Content ID: CNT-1085  
+Title: System Design: URL Shortener  
+Type: Interview Question  
+Priority: High  
+Status: In Review  
+Submitted By: Priya Desai  
+Submitted On: Jan 14, 2025, 05:15 PM
+
+### Record 6
+
+Content ID: CNT-1084  
+Title: SQL JOINs Practice Set  
+Type: Practice Question  
+Priority: Medium  
+Status: Rejected  
+Submitted By: Arjun Kapoor  
+Submitted On: Jan 14, 2025, 10:20 AM
+
+### Important
+
+These are example mock records.
+
+If using only six records, display six records in pagination and calculate statistics from those six.
+
+Do not claim 128 records exist unless the mock dataset actually contains 128 records.
+
+---
+
+## 23. Row Selection
+
+Display:
+
+- Header checkbox.
+- Individual row checkboxes.
+
+### Requirements
+
+- Select individual rows.
+- Select all visible rows on the current page.
+- Support indeterminate header state.
+- Track selection by Content ID.
+- Keep selection predictable across filtering and pagination.
+
+### Bulk Actions
+
+Do not add destructive bulk actions.
+
+If a bulk action toolbar is implemented, restrict it to safe mock actions.
+
+Do not automatically approve or reject multiple records without explicit confirmation.
+
+---
+
+## 24. View Review Details
+
+Display an eye icon in each row.
+
+### On Click
+
+Navigate to:
+
+`/admin/review/[contentId]`
+
+Example:
+
+`/admin/review/CNT-1089`
+
+### Requirements
+
+- Use the selected Content ID.
+- Preserve correct record identity.
+- Do not navigate to the same hardcoded ID for every row.
+- Keep navigation compatible with the upcoming Review Details page.
+
+### Important
+
+Page 24 — Review Details will be implemented separately.
+
+Do not implement the full Review Details UI in this task.
+
+---
+
+## 25. More Actions Menu
+
+Display a three-dot menu in each row.
+
+### Suggested Actions
+
+- View Details.
+- Start Review.
+- View Submission Information.
+- Change Priority.
+
+### Requirements
+
+- Menu opens and closes correctly.
+- Only one menu open at a time.
+- Clicking outside closes it.
+- Keyboard accessible.
+- Actions use the selected Content ID.
+- Do not implement real backend updates.
+
+### Start Review
+
+Available for Pending records.
+
+In the UI-first phase:
+
+- Show a confirmation dialog.
+- Explain that the status change is mock/client-side.
+- Update shared mock state only if an existing review store supports it.
+- Otherwise avoid pretending the update was permanently saved.
+
+### Change Priority
+
+If implemented:
+
+- Show priority options.
+- Update mock state.
+- Reflect changes in the table.
+- Do not persist to a backend.
+
+---
+
+## 26. Review Guidelines Button
+
+Header action:
+
+**Review Guidelines**
+
+### On Click
+
+Open an informational modal or drawer.
+
+### Suggested Guidelines
+
+#### Content Accuracy
+
+Verify that explanations and answers are technically correct.
+
+#### Clarity
+
+Ensure content is understandable and well structured.
+
+#### Completeness
+
+Check that required information is present.
+
+#### Formatting
+
+Verify readable formatting, code snippets and examples.
+
+#### Difficulty
+
+Confirm the selected difficulty matches the content.
+
+#### Duplicates
+
+Check for duplicate or substantially similar content.
+
+#### Compliance
+
+Ensure content follows application quality standards.
+
+### Requirements
+
+- Functional modal/drawer.
+- Accessible close button.
+- Keyboard accessible.
+- Scrollable when needed.
+- No backend dependency.
+
+---
+
+## 27. Review Overview Donut Chart
+
+Right panel title:
+
+**Review Overview**
+
+### Screenshot Example
+
+- Pending: 46.
+- In Review: 32.
+- Approved: 38.
+- Rejected: 12.
+
+Total:
+
+128.
+
+### Percentages
+
+- Pending: 35.9%.
+- In Review: 25.0%.
+- Approved: 29.7%.
+- Rejected: 9.4%.
+
+### Requirements
+
+- Calculate percentages from the same dataset as statistics cards.
+- Display total reviews in the center.
+- Use consistent status colors.
+- Display a legend.
+- Support Light/Dark theme.
+- Reuse an existing chart component if available.
+
+### Important
+
+Do not introduce a new chart library unnecessarily.
+
+A lightweight SVG or CSS donut chart is acceptable.
+
+---
+
+## 28. Review Workflow Panel
+
+Right panel title:
+
+**Review Workflow**
+
+Display four steps.
+
+### Step 1 — Submit
+
+`Content is added (manual or bulk import) for review.`
+
+### Step 2 — Review
+
+`Review the content for accuracy, quality and compliance.`
+
+### Step 3 — Approve / Request Changes
+
+`Approve to publish, or reject with feedback for corrections.`
+
+### Step 4 — Publish
+
+`Approved content is published and made available to learners.`
+
+### Requirements
+
+- Vertical stepper.
+- Numbered steps.
+- Appropriate icons.
+- Connector lines.
+- Consistent spacing.
+- Match screenshot layout.
+
+### Important
+
+This is an informational workflow.
+
+It must not imply that approval automatically publishes content.
+
+Publishing remains a separate action or workflow stage.
+
+---
+
+## 29. Review State Transitions
+
+Use valid review-state transitions.
+
+### Pending
+
+Allowed next state:
+
+- In Review.
+
+### In Review
+
+Allowed next states:
+
+- Approved.
+- Rejected.
+
+### Approved
+
+Terminal review state unless a supported reopen workflow exists.
+
+### Rejected
+
+Terminal review state unless a supported resubmission workflow exists.
+
+### Important
+
+Do not allow arbitrary transitions such as:
+
+Rejected → Approved
+
+without an explicit reopen or resubmission process.
+
+Do not create new workflow statuses without checking the existing models.
+
+---
+
+## 30. Integration with Existing Content Pages
+
+The Review Queue may contain records originating from:
+
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+- Imported content.
+
+### Requirements
+
+- Reuse existing content-type IDs where possible.
+- Preserve original content identity.
+- Do not duplicate master content.
+- Keep review metadata separate from learning-content data.
+- Do not modify content publication status from this list page.
+
+### Important
+
+Review Queue is a moderation/approval interface.
+
+It is not a replacement for Add/Edit content pages.
+
+---
+
+## 31. Suggested TypeScript Models
+
+Reuse existing project types where possible.
+
+### Content Type
+
+```typescript
+type ReviewContentType =
+  | "lesson"
+  | "practice_question"
+  | "interview_question";
+```
+
+### Review Status
+
+```typescript
+type ReviewStatus =
+  | "pending"
+  | "in_review"
+  | "approved"
+  | "rejected";
+```
+
+### Priority
+
+```typescript
+type ReviewPriority =
+  | "high"
+  | "medium"
+  | "low";
+```
+
+### Review Queue Record
+
+```typescript
+interface ReviewQueueRecord {
+  id: string;
+
+  contentId: string;
+  contentTitle: string;
+  contentType: ReviewContentType;
+
+  priority: ReviewPriority;
+  reviewStatus: ReviewStatus;
+
+  submittedById: string;
+  submittedByName: string;
+
+  submittedAt: string;
+
+  reviewerId?: string;
+  reviewerName?: string;
+
+  reviewedAt?: string;
+
+  reviewNotes?: string;
+  rejectionReason?: string;
+
+  source?: "manual" | "bulk_import";
+}
+```
+
+### Important
+
+Use stable IDs.
+
+Do not mix Content ID and Review Queue Record ID.
+
+Preserve both identifiers if the existing architecture distinguishes them.
+
+---
+
+## 32. State Management
+
+Use the existing Admin state-management approach.
+
+### Suggested State
+
+- Search Query.
+- Selected Content Type.
+- Selected Review Status.
+- Selected Priority.
+- Selected Date Range.
+- Sort Field.
+- Sort Direction.
+- Current Page.
+- Page Size.
+- Selected Content IDs.
+- Open Action Menu.
+- Review Guidelines Modal.
+- Selected Record for mock actions.
+
+### Requirements
+
+- Avoid duplicate derived state.
+- Calculate filtered records consistently.
+- Calculate statistics from the correct dataset.
+- Preserve selection behavior.
+- Avoid unnecessary global state changes.
+
+---
+
+## 33. Sorting
+
+Support sorting by:
+
+- Content ID.
+- Content Title.
+- Content Type.
+- Priority.
+- Review Status.
+- Submitted By.
+- Submitted On.
+
+### Default
+
+Newest submissions first.
+
+### Requirements
+
+- Sorting works with search.
+- Sorting works with filters.
+- Sorting happens before pagination.
+- Stable ordering for equal values.
+- Use actual record values.
+
+---
+
+## 34. Pagination
+
+Display pagination below the table.
+
+### Screenshot Example
+
+`Showing 1–6 of 128 reviews`
+
+### Rows Per Page
+
+Default:
+
+10.
+
+### Options
+
+- 10.
+- 20.
+- 50.
+
+### Requirements
+
+- Previous/Next buttons.
+- Page number buttons.
+- Reset to page 1 after filtering.
+- Use filtered and sorted results.
+- Prevent invalid page numbers.
+- Show accurate record counts.
+
+### Important
+
+If the dataset contains only six records, show:
+
+`Showing 1–6 of 6 reviews`
+
+Do not display fictional totals.
+
+---
+
+## 35. Empty States
+
+### No Review Records
+
+Title:
+
+**No Reviews Yet**
+
+Description:
+
+`Submitted learning content will appear here for review.`
+
+### No Matching Results
+
+Title:
+
+**No Reviews Found**
+
+Description:
+
+`Try adjusting your search or filters.`
+
+Button:
+
+**Clear Filters**
+
+### Requirements
+
+- Use existing empty-state styling.
+- Hide unnecessary pagination.
+- Preserve layout consistency.
+
+---
+
+## 36. Responsive Design
+
+Support:
+
+- Desktop: 1440px+.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 375px and 430px.
+
+### Desktop
+
+- Five statistics cards.
+- Two-column main content.
+- Full review table.
+- Right-side overview and workflow.
+
+### Tablet
+
+- Statistics cards wrap.
+- Filters wrap.
+- Table scrolls horizontally.
+- Right panels stack where needed.
+
+### Mobile
+
+- Existing mobile Admin Sidebar behavior.
+- Statistics cards stack or use two columns.
+- Full-width search.
+- Stacked filters.
+- Horizontal table scrolling.
+- Accessible pagination.
+- Overview chart and workflow below table.
+
+### Important
+
+Avoid page-level horizontal overflow.
+
+Do not shrink text excessively.
+
+---
+
+## 37. Light and Dark Theme
+
+Reuse existing theme tokens.
+
+### Requirements
+
+- Support Light/Dark mode.
+- Use existing theme variables.
+- Do not create a separate theme system.
+- Maintain readable table rows.
+- Maintain status badge contrast.
+- Maintain chart readability.
+- Preserve existing theme toggle.
+- Use screenshot as Light Theme reference.
+
+---
+
+## 38. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible search label.
+- Accessible filter labels.
+- Keyboard-operable dropdowns.
+- Accessible table semantics.
+- Accessible row selection.
+- Accessible action menus.
+- Accessible Review Guidelines dialog.
+- Escape-key dialog closing.
+- Visible focus indicators.
+- Sufficient color contrast.
+- Text labels alongside status colors.
+
+---
+
+## 39. Component Reuse
+
+Prefer existing shared components.
+
+Suggested responsibilities:
+
+- AdminPageHeader.
+- AdminStatCard.
+- AdminSearchInput.
+- AdminFilterSelect.
+- AdminDataTable.
+- ReviewStatusBadge.
+- ReviewPriorityBadge.
+- ReviewContentTypeBadge.
+- AdminPagination.
+- ReviewOverviewChart.
+- ReviewGuidelinesDialog.
+- ReviewWorkflowPanel.
+- EmptyState.
+
+These are suggested responsibilities, not mandatory file names.
+
+### Requirements
+
+- Reuse existing components before creating new ones.
+- Avoid duplicate filtering logic.
+- Avoid duplicate pagination logic.
+- Avoid unnecessary dependencies.
+- Use stable React keys.
+- Keep components maintainable.
+
+---
+
+## 40. UI-First Scope Restrictions
+
+### Allowed
+
+- Mock review records.
+- Summary statistics.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Row selection.
+- Review Details navigation.
+- Mock contextual actions.
+- Review Guidelines.
+- Donut chart.
+- Review Workflow.
+- Responsive design.
+- Light/Dark theme.
+
+### Not Allowed
+
+- Backend APIs.
+- Database queries.
+- Real content approval.
+- Real content rejection.
+- Real publishing.
+- Permanent review-state changes.
+- Authentication changes.
+- Learner-facing modifications.
+- Review Details page implementation.
+- Admin Settings implementation.
+
+---
+
+## 41. Functional Testing Checklist
+
+### Test 1 — Route
+
+Open `/admin/review`.
+
+Verify page loads.
+
+### Test 2 — Sidebar
+
+Verify Review & Publish is highlighted.
+
+### Test 3 — Statistics
+
+Verify all five cards.
+
+### Test 4 — Statistics Consistency
+
+Verify status totals equal total reviews.
+
+### Test 5 — Search by Title
+
+Search `JavaScript`.
+
+Verify matching records.
+
+### Test 6 — Search by Content ID
+
+Search `CNT-1089`.
+
+Verify correct record.
+
+### Test 7 — Search by Submitter
+
+Search `Rohit`.
+
+Verify matching records.
+
+### Test 8 — Content Type Filter
+
+Select Lessons.
+
+Verify matching records.
+
+### Test 9 — Review Status Filter
+
+Select Pending.
+
+Verify pending reviews.
+
+### Test 10 — Priority Filter
+
+Select High.
+
+Verify high-priority records.
+
+### Test 11 — Date Filter
+
+Select Last 30 Days.
+
+Verify timestamp-based filtering.
+
+### Test 12 — Combined Filters
+
+Apply multiple filters.
+
+Verify AND logic.
+
+### Test 13 — Clear Filters
+
+Verify reset.
+
+### Test 14 — Sorting
+
+Sort by Submitted On.
+
+Verify correct order.
+
+### Test 15 — Pagination
+
+Change page and page size.
+
+Verify records.
+
+### Test 16 — Row Selection
+
+Select individual and multiple rows.
+
+### Test 17 — View Details
+
+Click the eye icon.
+
+Verify navigation uses the selected Content ID.
+
+### Test 18 — More Actions
+
+Verify menu behavior.
+
+### Test 19 — Review Guidelines
+
+Open and close the guidelines dialog.
+
+### Test 20 — Chart
+
+Verify donut chart totals and percentages.
+
+### Test 21 — Review Workflow
+
+Verify all four workflow steps.
+
+### Test 22 — Empty State
+
+Search for nonexistent content.
+
+Verify empty state.
+
+### Test 23 — Responsive
+
+Test desktop, tablet and mobile.
+
+### Test 24 — Theme
+
+Verify Light/Dark mode.
+
+### Test 25 — Existing Import Pages
+
+Verify `/admin/import` and `/admin/import/history` remain unchanged.
+
+### Test 26 — Existing Content Pages
+
+Verify Lessons, Practice Questions and Interview Questions pages remain unchanged.
+
+### Test 27 — Learner Application
+
+Verify learner-facing routes remain unchanged.
+
+---
+
+## 42. Final Verification
+
+Before completing, confirm:
+
+- `/admin/review` works.
+- Review & Publish sidebar is highlighted.
+- Page header matches screenshot.
+- Review Guidelines works.
+- Five statistics cards render.
+- Statistics are consistent.
+- Search works.
+- Content Type filter works.
+- Review Status filter works.
+- Priority filter works.
+- Submitted Date filter works.
+- Clear Filters works.
+- Sorting works.
+- Pagination works.
+- Row selection works.
+- View Details uses correct Content ID.
+- More Actions menu works.
+- Review Overview donut chart works.
+- Chart percentages are accurate.
+- Review Workflow renders.
+- Empty states work.
+- Responsive design works.
+- Light/Dark theme works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- Existing Admin pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output Required
+
+After implementation, provide:
+
+1. Implementation summary.
+2. Created files.
+3. Modified files.
+4. Confirmation of statistics and chart.
+5. Confirmation of search and filters.
+6. Confirmation of sorting and pagination.
+7. Confirmation of View Details navigation.
+8. Confirmation of row actions.
+9. Confirmation of Review Guidelines.
+10. Confirmation of Review Workflow.
+11. Confirmation that existing Admin pages remain unchanged.
+12. Any limitations or pending functionality.
+
+**Implement ONLY Page 23 — Review Queue at `/admin/review`. Do not implement Review Details or Admin Settings in this task.**

@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {SettingsView} from '@/components/settings/SettingsView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getSettingsPageData} from '@/services/settingsService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function SettingsPage() {
-  const data = getSettingsPageData();
-  return <SettingsView data={data} />;
+  const isMockData = IS_MOCK_DATA;
+  const data = getSettingsPageData(isMockData);
+  return <SettingsView data={data} isMockData={isMockData} />;
 }

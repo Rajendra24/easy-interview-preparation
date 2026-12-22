@@ -1,5 +1,13 @@
 import type {CodeChallengeConfig} from '@/types/codeRunner';
 import type {
+  LearnCategoryOption,
+  LearnPathOption,
+  LearnSubcategoryOption,
+  LearnSubjectOption,
+  LearnUserContext,
+  LearningLanguage,
+} from '@/types/learn';
+import type {
   AppHeaderUser,
   AppNavItem,
   AppNotification,
@@ -8,9 +16,25 @@ import type {
 export type PracticeCategoryId =
   | 'all'
   | 'topic-wise'
+  | 'section-wise'
   | 'full-length'
   | 'interview'
   | 'my-tests';
+
+export type PracticeDifficulty = 'beginner' | 'intermediate' | 'advanced';
+
+export type PracticeTestTypeFilter =
+  | 'mcq'
+  | 'multiple-select'
+  | 'true-false'
+  | 'coding-output'
+  | 'mixed';
+
+export type PracticeSortBy =
+  | 'latest'
+  | 'difficulty'
+  | 'questions-desc'
+  | 'duration-asc';
 
 export type PracticeTestStatus = 'completed' | 'in-progress' | 'not-started';
 
@@ -24,15 +48,24 @@ export type PracticeTestIconKey =
   | 'dom'
   | 'layers'
   | 'file'
-  | 'briefcase';
+  | 'briefcase'
+  | 'sliders';
 
 export type QuestionType =
   | 'mcq'
   | 'multiple-select'
+  | 'true-false'
   | 'output'
   | 'fill-blank'
   | 'coding'
   | 'interview-qa';
+
+export type CustomTestQuestionTypeId =
+  | 'mcq'
+  | 'multiple-select'
+  | 'true-false'
+  | 'coding'
+  | 'output';
 
 export interface QuestionOption {
   id: string;
@@ -45,12 +78,15 @@ export interface PracticeQuestion {
   order: number;
   type: QuestionType;
   topic: string;
+  sectionName?: string;
+  difficulty?: PracticeDifficulty;
+  adminSubjectId?: string;
   marks: number;
   prompt: string;
   codeSnippet?: string;
   codeLanguage?: string;
   options?: QuestionOption[];
-  /** For mcq & output: single option id. */
+  /** For mcq, true-false & output: single option id. */
   correctOptionId?: string;
   /** For multiple-select: array of correct option ids. */
   correctOptionIds?: string[];
@@ -72,6 +108,7 @@ export interface PracticeQuestion {
 export interface PracticeTestDefinition {
   id: string;
   aliases?: string[];
+  adminSubjectId?: string;
   subjectName: string;
   subjectCode: string;
   title: string;
@@ -79,6 +116,11 @@ export interface PracticeTestDefinition {
   subtitle: string;
   description: string;
   category: Exclude<PracticeCategoryId, 'all' | 'my-tests'>;
+  difficulty?: PracticeDifficulty;
+  testType?: PracticeTestTypeFilter;
+  sectionName?: string;
+  icon?: PracticeTestIconKey;
+  tone?: PracticeTestItem['tone'];
   durationMinutes: number;
   questionTypesLabel: string;
   attemptsLabel: string;
@@ -87,6 +129,19 @@ export interface PracticeTestDefinition {
   importantRules: string[];
   questions: PracticeQuestion[];
   weakAreaTargetTestId?: string;
+  isCustom?: boolean;
+  createdAt?: string;
+  customConfig?: CustomTestConfigSnapshot;
+}
+
+export interface CustomTestConfigSnapshot {
+  adminSubjectId: string;
+  subjectName: string;
+  topics: string[];
+  difficulty: PracticeDifficulty | 'all';
+  questionTypes: CustomTestQuestionTypeId[];
+  questionCount: number;
+  timeLimitMinutes: number;
 }
 
 export type QuestionAnswerValue = string | string[];
@@ -156,16 +211,26 @@ export interface PracticeCategoryOption {
 
 export interface PracticeTestItem {
   id: string;
+  adminSubjectId: string;
+  subjectName: string;
   title: string;
   subtitle: string;
   category: Exclude<PracticeCategoryId, 'all' | 'my-tests'>;
+  difficulty: PracticeDifficulty;
+  testType: PracticeTestTypeFilter;
+  sectionName?: string;
+  topics: string[];
   questionCount: number;
   totalMarks: number;
   durationMinutes: number;
   status: PracticeTestStatus;
+  latestPercentage?: number | null;
   icon: PracticeTestIconKey;
   tone: 'brand' | 'info' | 'accent' | 'secondary';
   bookmarked: boolean;
+  isCustom?: boolean;
+  createdAt?: string;
+  orderIndex?: number;
 }
 
 export interface RecentAttemptedTestItem {
@@ -185,10 +250,12 @@ export interface PracticeOverviewSummary {
   subjectCode: string;
   title: string;
   subtitle: string;
+  availableTests: number;
   completedTests: number;
   totalTests: number;
   inProgressTests: number;
   notStartedTests: number;
+  averageScorePercent: number | null;
   completionPercent: number;
   highlightTitle: string;
   highlightSteps: string;
@@ -201,6 +268,20 @@ export interface PracticeQuickActionItem {
   tone: 'brand' | 'info' | 'warning';
 }
 
+export interface PracticeJourneyStep {
+  id: 'practice' | 'analyze' | 'improve' | 'ready';
+  title: string;
+  description: string;
+  hinglishDescription: string;
+  icon: 'practice' | 'analyze' | 'improve' | 'ready';
+  tone: 'brand' | 'info' | 'accent' | 'warning';
+}
+
+export interface SubjectSectionTopicsGroup {
+  sectionName: string;
+  topics: string[];
+}
+
 export interface PracticePageData {
   user: AppHeaderUser;
   navigation: AppNavItem[];
@@ -210,4 +291,12 @@ export interface PracticePageData {
   tests: PracticeTestItem[];
   recentAttempts: RecentAttemptedTestItem[];
   quickActions: PracticeQuickActionItem[];
+  journeySteps: PracticeJourneyStep[];
+  /** Shared Learning Context master catalogs (reused directly from /learn) */
+  categoriesMaster: LearnCategoryOption[];
+  subcategoriesMaster: LearnSubcategoryOption[];
+  learningPaths: LearnPathOption[];
+  subjectCatalog: Record<string, LearnSubjectOption>;
+  userContext: LearnUserContext;
+  defaultLanguage?: LearningLanguage;
 }

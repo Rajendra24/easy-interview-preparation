@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {InterviewView} from '@/components/interview/InterviewView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getInterviewPageData} from '@/services/interviewService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function InterviewPage() {
-  const data = getInterviewPageData();
-  return <InterviewView data={data} />;
+  const isMockData = IS_MOCK_DATA;
+  const data = getInterviewPageData(isMockData);
+  return <InterviewView data={data} isMockData={isMockData} />;
 }

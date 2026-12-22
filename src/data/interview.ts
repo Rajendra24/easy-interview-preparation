@@ -1,4 +1,11 @@
 import {DASHBOARD_MOCK_DATA} from '@/data/dashboard';
+import {
+  DEFAULT_LEARN_USER_CONTEXT,
+  LEARN_CATEGORIES,
+  LEARN_MOCK_DATA,
+  LEARN_PATH_CATALOG,
+  LEARN_SUBCATEGORIES,
+} from '@/data/learn';
 import {APP_SIDEBAR_NAV_ITEMS} from '@/data/navigation';
 import type {
   InterviewPageData,
@@ -70,6 +77,8 @@ export const PREPARATION_AREAS: PreparationAreaItem[] = [
     id: 'interview-questions',
     title: 'Interview Questions',
     description: 'Topic-wise real interview questions with detailed answers.',
+    hinglishDescription:
+      'Topic-wise real interview questions aur detailed answers practice karein.',
     available: true,
     tone: 'brand',
   },
@@ -77,6 +86,8 @@ export const PREPARATION_AREAS: PreparationAreaItem[] = [
     id: 'coding-practice',
     title: 'Coding Practice',
     description: 'Common coding problems and approach with solutions.',
+    hinglishDescription:
+      'Common coding problems, step-by-step approach aur solutions solve karein.',
     available: true,
     tone: 'info',
   },
@@ -84,6 +95,8 @@ export const PREPARATION_AREAS: PreparationAreaItem[] = [
     id: 'system-design',
     title: 'System Design',
     description: 'Basics to advanced design concepts with examples.',
+    hinglishDescription:
+      'Basics se advanced system design concepts examples ke saath samjhein.',
     available: false,
     badgeText: 'Coming Soon',
     tone: 'secondary',
@@ -92,6 +105,8 @@ export const PREPARATION_AREAS: PreparationAreaItem[] = [
     id: 'mock-interview',
     title: 'Mock Interview',
     description: 'Timed interview sets and structured readiness walkthroughs.',
+    hinglishDescription:
+      'Timed interview sets aur structured mock walkthroughs try karein.',
     available: false,
     badgeText: 'Coming Soon',
     tone: 'warning',
@@ -194,7 +209,7 @@ export const INTERVIEW_MOCK_DATA: InterviewPageData = {
     id: 'continue-js-interview-questions',
     badgeText: 'JS',
     title: 'JavaScript – Interview Questions',
-    subtitle: 'Functions, Closures, Async, Promises',
+    subtitle: 'Functions & Scope · Intermediate',
     completedCount: 4,
     totalCount: 10,
     progressPercent: 40,
@@ -208,4 +223,10 @@ export const INTERVIEW_MOCK_DATA: InterviewPageData = {
     interviewSetsCompleted: 2,
   },
   quickResources: INTERVIEW_QUICK_RESOURCES,
+  categoriesMaster: LEARN_CATEGORIES,
+  subcategoriesMaster: LEARN_SUBCATEGORIES,
+  learningPaths: LEARN_PATH_CATALOG,
+  subjectCatalog: LEARN_MOCK_DATA.subjectCatalog ?? {},
+  userContext: DEFAULT_LEARN_USER_CONTEXT,
+  defaultLanguage: 'english',
 };

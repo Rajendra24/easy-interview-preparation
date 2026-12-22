@@ -22,8 +22,9 @@ export const SETTINGS_CATEGORIES: SettingsCategoryItem[] = [
   },
   {
     id: 'learning',
-    title: 'Learning',
-    description: 'Study preferences and difficulty track',
+    title: 'Learning & Content',
+    description: 'Default path, subject, level & study options',
+    badge: 'New',
   },
   {
     id: 'privacy',
@@ -57,6 +58,8 @@ export const DEFAULT_SETTINGS_STATE: AllSettingsState = {
   },
   learning: {
     activeSubject: 'javascript',
+    defaultLearningPathId: '',
+    defaultSubjectId: '',
     difficultyLevel: 'beginner',
     dailyGoalMinutes: '30',
     hinglishCodeHints: true,

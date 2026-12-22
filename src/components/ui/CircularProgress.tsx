@@ -19,7 +19,7 @@ export function CircularProgress({
   tone = 'secondary',
 }: CircularProgressProps) {
   const clamped = Math.max(0, Math.min(100, value));
-  const radius = 48;
+  const radius = 50;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference - (clamped / 100) * circumference;
   const centerText = displayValue ?? `${clamped}%`;
@@ -31,7 +31,7 @@ export function CircularProgress({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={`${centerText} ${subtitle}`}
-      className="relative inline-flex h-36 w-36 shrink-0 items-center justify-center"
+      className="relative inline-flex h-40 w-40 shrink-0 items-center justify-center"
     >
       <svg className="h-full w-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
         <circle
@@ -40,7 +40,7 @@ export function CircularProgress({
           r={radius}
           fill="none"
           stroke="var(--border-default)"
-          strokeWidth="9"
+          strokeWidth="8.5"
         />
         <circle
           cx="60"
@@ -48,7 +48,7 @@ export function CircularProgress({
           r={radius}
           fill="none"
           stroke={strokeVarByTone[tone]}
-          strokeWidth="9"
+          strokeWidth="8.5"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
@@ -56,11 +56,11 @@ export function CircularProgress({
         />
       </svg>
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
         <span className="font-mono type-h2 font-bold leading-none tabular-nums text-ink">
           {centerText}
         </span>
-        <span className="mt-1.5 max-w-24 type-caption leading-tight text-ink-muted">
+        <span className="mt-1.5 max-w-20 text-balance type-caption leading-tight text-ink-muted">
           {subtitle}
         </span>
       </div>

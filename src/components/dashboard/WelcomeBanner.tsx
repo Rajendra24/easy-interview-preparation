@@ -12,10 +12,10 @@ export function WelcomeBanner({user}: WelcomeBannerProps) {
     >
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
         <div className="relative z-10 md:col-span-7">
-          <p className="type-caption font-semibold text-brand-secondary-text">
-            {user.activeTrack}
-          </p>
-          <h1 className="mt-1.5 type-h1 text-ink text-balance">
+          <span className="inline-flex items-center rounded-pill border border-brand/20 bg-surface/80 px-3 py-1 type-caption font-semibold text-brand">
+            Your Learning Journey
+          </span>
+          <h1 className="mt-2.5 type-h1 text-ink text-balance">
             Welcome Back, <span className="text-brand">{user.firstName}!</span>
           </h1>
           <p className="mt-2 max-w-lg type-body text-ink-secondary">

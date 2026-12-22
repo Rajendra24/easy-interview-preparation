@@ -10,6 +10,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import {DashboardCard} from '@/components/ui/DashboardCard';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import {ProgressBar} from '@/components/ui/ProgressBar';
 import type {TopicIconKey, TopicPerformanceItem} from '@/types/progress';
 
@@ -61,6 +62,8 @@ export function TopicPerformanceCard({
   onSelectTopic,
   onClearSearch,
 }: TopicPerformanceCardProps) {
+  const hasSearch = searchQuery.trim().length > 0;
+
   return (
     <DashboardCard
       id="topic-wise-performance"
@@ -115,13 +118,13 @@ export function TopicPerformanceCard({
             </li>
           ))}
         </ul>
-      ) : (
+      ) : hasSearch ? (
         <div className="rounded-card-compact border border-border bg-canvas/60 p-card-desktop text-center">
           <p className="type-small font-semibold text-ink">
             No topics matched &ldquo;{searchQuery}&rdquo;.
           </p>
           <p className="mt-1 type-caption text-ink-secondary">
-            Try searching for Basics, Functions, Arrays, Async, DOM, or ES6+.
+            Try searching for another keyword or clear your search query.
           </p>
           <button
             type="button"
@@ -131,6 +134,12 @@ export function TopicPerformanceCard({
             Clear search
           </button>
         </div>
+      ) : (
+        <EmptyStateCard
+          icon={<Layers className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No topic scores recorded yet"
+          description="Practice topic questions to unlock performance insights."
+        />
       )}
     </DashboardCard>
   );

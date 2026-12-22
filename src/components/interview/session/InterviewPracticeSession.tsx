@@ -5,7 +5,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowLeft, RotateCcw, X} from 'lucide-react';
 import {AlertBanner} from '@/components/ui/AlertBanner';
 import {Button} from '@/components/ui/Button';
-import {getInterviewQuestionById} from '@/data/interviewQuestionsBank';
+import {getInterviewQuestionByIdUniversal} from '@/lib/interviewQuestionBank';
 import type {
   ConfidenceLevel,
   InterviewQuestion,
@@ -99,7 +99,7 @@ export function InterviewPracticeSession({
   const resolvedQuestions = useMemo<InterviewQuestion[]>(
     () =>
       session.questionIds
-        .map((id) => getInterviewQuestionById(id))
+        .map((id) => getInterviewQuestionByIdUniversal(id))
         .filter((item): item is InterviewQuestion => Boolean(item)),
     [session.questionIds],
   );

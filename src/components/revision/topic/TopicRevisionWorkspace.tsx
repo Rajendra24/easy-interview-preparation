@@ -21,12 +21,13 @@ import {
 } from 'lucide-react';
 import {AlertBanner} from '@/components/ui/AlertBanner';
 import {Button} from '@/components/ui/Button';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import {
   getAllTopicRevisionProgress,
   getTopicRevisionProgress,
   markTopicTabVisited,
   saveTopicRevisionProgress,
-  setLastActiveRevisionTopicSlug,
+  setLastActiveRevisionTopicSlugForSubject,
 } from '@/lib/revisionStorage';
 import type {
   RevisionTopicDetail,
@@ -48,6 +49,8 @@ import {TopicSummary} from './TopicSummary';
 interface TopicRevisionWorkspaceProps {
   topic: RevisionTopicDetail;
   allTopics: RevisionTopicDetail[];
+  learningPathId?: string;
+  adminSubjectId?: string;
 }
 
 function parseTabParam(raw: string | null): TopicRevisionTabId {
@@ -66,9 +69,22 @@ function parseTabParam(raw: string | null): TopicRevisionTabId {
 export function TopicRevisionWorkspace({
   topic,
   allTopics,
+  learningPathId,
+  adminSubjectId,
 }: TopicRevisionWorkspaceProps) {
   const searchParams = useSearchParams();
   const initialTab = parseTabParam(searchParams.get('tab'));
+  const activePathId = searchParams.get('path') ?? learningPathId ?? '';
+  const effectiveSubjectId =
+    searchParams.get('subject') ?? adminSubjectId ?? topic.adminSubjectId ?? 'subject-002';
+
+  const contextQuery = useMemo(() => {
+    const params = new URLSearchParams();
+    if (activePathId) params.set('path', activePathId);
+    if (effectiveSubjectId) params.set('subject', effectiveSubjectId);
+    const qs = params.toString();
+    return qs ? `?${qs}` : '';
+  }, [activePathId, effectiveSubjectId]);
 
   const [activeTab, setActiveTab] = useState<TopicRevisionTabId>(initialTab);
   const [progress, setProgress] = useState<TopicRevisionProgressRecord>(() =>
@@ -79,9 +95,9 @@ export function TopicRevisionWorkspace({
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
 
-  // Sync persisted state and remember last active revision topic
+  // Sync persisted state and remember last active revision topic per Subject
   useEffect(() => {
-    setLastActiveRevisionTopicSlug(topic.slug);
+    setLastActiveRevisionTopicSlugForSubject(effectiveSubjectId, topic.slug);
     const loaded = getTopicRevisionProgress(
       topic.slug,
       topic.defaultStatus === 'revised',
@@ -97,7 +113,7 @@ export function TopicRevisionWorkspace({
         : item.defaultStatus === 'revised';
     }
     setRevisedSlugs(map);
-  }, [allTopics, initialTab, topic.defaultStatus, topic.slug]);
+  }, [allTopics, effectiveSubjectId, initialTab, topic.defaultStatus, topic.slug]);
 
   useEffect(() => {
     if (!mobileDrawerOpen) return;
@@ -258,9 +274,14 @@ export function TopicRevisionWorkspace({
       {id: 'flashcards', label: 'Flashcards', icon: Layers},
     ];
 
-  const practiceTargetHref = topic.linkedWeakAreaSlug
-    ? `/revision/weak-areas?topic=${topic.linkedWeakAreaSlug}`
-    : '/revision/weak-areas';
+  const practiceTargetHref = useMemo(() => {
+    const params = new URLSearchParams();
+    if (activePathId) params.set('path', activePathId);
+    if (effectiveSubjectId) params.set('subject', effectiveSubjectId);
+    if (topic.linkedWeakAreaSlug) params.set('topic', topic.linkedWeakAreaSlug);
+    const qs = params.toString();
+    return `/revision/weak-areas${qs ? `?${qs}` : ''}`;
+  }, [activePathId, effectiveSubjectId, topic.linkedWeakAreaSlug]);
 
   const sidebarContent = (
     <>
@@ -352,6 +373,7 @@ export function TopicRevisionWorkspace({
         relatedTopics={relatedTopics}
         allTopics={allTopics}
         revisedSlugs={revisedSlugs}
+        contextQuery={contextQuery}
         onNavigate={() => setMobileDrawerOpen(false)}
       />
     </>
@@ -362,8 +384,8 @@ export function TopicRevisionWorkspace({
       {/* Breadcrumb */}
       <RevisionBreadcrumb
         segments={[
-          {label: 'Revision', href: '/revision'},
-          {label: 'Topic Revision', href: '/revision'},
+          {label: 'Revision', href: `/revision${contextQuery}`},
+          {label: 'Topic Revision', href: `/revision${contextQuery}`},
           {label: topic.title},
         ]}
       />
@@ -498,31 +520,53 @@ export function TopicRevisionWorkspace({
 
           {activeTab === 'examples' && (
             <div className="flex flex-col gap-field-gap">
-              {topic.examples.map((example) => (
-                <CodeExample
-                  key={example.id}
-                  example={example}
-                  showExplanation
+              {topic.examples.length > 0 ? (
+                topic.examples.map((example) => (
+                  <CodeExample
+                    key={example.id}
+                    example={example}
+                    showExplanation
+                  />
+                ))
+              ) : (
+                <EmptyStateCard
+                  icon={<Code2 className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+                  title="No code examples added yet"
+                  description="Code examples for this topic will appear here once published."
                 />
-              ))}
+              )}
             </div>
           )}
 
-          {activeTab === 'qa' && (
-            <InterviewQACard
-              questions={topic.interviewQAs}
-              practicedIds={progress.practicedQAIds}
-              onTogglePracticed={handleTogglePracticedQA}
-            />
-          )}
+          {activeTab === 'qa' &&
+            (topic.interviewQAs.length > 0 ? (
+              <InterviewQACard
+                questions={topic.interviewQAs}
+                practicedIds={progress.practicedQAIds}
+                onTogglePracticed={handleTogglePracticedQA}
+              />
+            ) : (
+              <EmptyStateCard
+                icon={<HelpCircle className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+                title="No interview Q&A available yet"
+                description="Published interview questions for this topic will appear here once available."
+              />
+            ))}
 
-          {activeTab === 'flashcards' && (
-            <FlashcardViewer
-              flashcards={topic.flashcards}
-              masteredIds={progress.masteredFlashcardIds}
-              onToggleMastered={handleToggleMasteredFlashcard}
-            />
-          )}
+          {activeTab === 'flashcards' &&
+            (topic.flashcards.length > 0 ? (
+              <FlashcardViewer
+                flashcards={topic.flashcards}
+                masteredIds={progress.masteredFlashcardIds}
+                onToggleMastered={handleToggleMasteredFlashcard}
+              />
+            ) : (
+              <EmptyStateCard
+                icon={<Layers className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+                title="No flashcards available yet"
+                description="Quick recall flashcards for this topic will appear here once published."
+              />
+            ))}
 
           {/* Footer Previous/Next Topic Bar */}
           <TopicNavigation
@@ -530,6 +574,7 @@ export function TopicRevisionWorkspace({
             totalTopics={allTopics.length}
             previousTopic={previousTopic}
             nextTopic={nextTopic}
+            contextQuery={contextQuery}
           />
         </div>
 

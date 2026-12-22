@@ -1,24 +1,47 @@
 'use client';
 
-import {useState, type FormEvent} from 'react';
+import {useEffect, useState, type FormEvent} from 'react';
 import {MessageSquareCode, Send} from 'lucide-react';
 import {AlertBanner} from '@/components/ui/AlertBanner';
 import {DashboardCard} from '@/components/ui/DashboardCard';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import type {CurriculumSectionItem, LearningLanguage} from '@/types/learn';
 
 interface SectionAiAssistantCardProps {
-  selectedSection: CurriculumSectionItem;
+  subjectName?: string;
+  selectedSection: CurriculumSectionItem | null;
   language: LearningLanguage;
   onQuestionSubmit: (question: string, section: CurriculumSectionItem) => void;
 }
 
 export function SectionAiAssistantCard({
+  subjectName = 'JavaScript',
   selectedSection,
   language,
   onQuestionSubmit,
 }: SectionAiAssistantCardProps) {
   const [question, setQuestion] = useState('');
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSubmittedNotice(null);
+  }, [subjectName, selectedSection?.id]);
+
+  if (!selectedSection) {
+    return (
+      <DashboardCard
+        id="section-ai-assistant"
+        title="Ask AI about this section"
+        icon={<MessageSquareCode className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+      >
+        <EmptyStateCard
+          icon={<MessageSquareCode className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+          title="No section selected yet"
+          description="Once curriculum sections are loaded, select any section to ask topic-specific doubts."
+        />
+      </DashboardCard>
+    );
+  }
 
   const prompts =
     language === 'hinglish'
@@ -27,8 +50,8 @@ export function SectionAiAssistantCard({
 
   const helperCopy =
     language === 'hinglish'
-      ? `${selectedSection.title} me koi doubt hai? Yahan apna sawal poochein — simple Hinglish explanation ke liye.`
-      : `Have a doubt in ${selectedSection.title}? Ask here and get a quick, simple explanation.`;
+      ? `${subjectName} me koi doubt hai? Yahan apna sawal poochein — simple Hinglish explanation ke liye.`
+      : `Have a doubt in ${subjectName}? Ask here and get a quick, simple explanation.`;
 
   const placeholderText =
     language === 'hinglish' ? 'Apna sawal likhein...' : 'Ask your question...';
@@ -36,13 +59,13 @@ export function SectionAiAssistantCard({
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = question.trim();
-    if (!trimmed) {
+    if (!trimmed || !selectedSection) {
       return;
     }
 
     const modeLabel = language === 'hinglish' ? 'Hinglish' : 'English';
     setSubmittedNotice(
-      `Captured your ${modeLabel} question for Section ${selectedSection.order} (${selectedSection.title}). Live AI doubt responses will be enabled in the backend integration phase.`,
+      `Captured your ${modeLabel} question for ${subjectName} — Section ${selectedSection.order} (${selectedSection.title}). Live AI doubt responses will be enabled in the backend integration phase.`,
     );
     onQuestionSubmit(trimmed, selectedSection);
     setQuestion('');
@@ -75,7 +98,7 @@ export function SectionAiAssistantCard({
         {/* Question Input Form */}
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <label htmlFor="section-ai-question" className="sr-only">
-            Ask a question about {selectedSection.title}
+            Ask a question about {subjectName}: {selectedSection.title}
           </label>
           <input
             id="section-ai-question"

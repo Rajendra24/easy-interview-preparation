@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {ProgressView} from '@/components/progress/ProgressView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getProgressPageData} from '@/services/progressService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProgressPage() {
-  const data = getProgressPageData();
-  return <ProgressView data={data} />;
+  const isMockData = IS_MOCK_DATA;
+  const data = getProgressPageData(isMockData);
+  return <ProgressView data={data} isMockData={isMockData} />;
 }

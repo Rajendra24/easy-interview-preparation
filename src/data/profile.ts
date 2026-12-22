@@ -11,6 +11,7 @@ import type {
 
 export const PROFILE_TABS: ProfileTabOption[] = [
   {id: 'overview', label: 'Overview'},
+  {id: 'learning-profile', label: 'Learning Profile'},
   {id: 'edit-profile', label: 'Edit Profile'},
   {id: 'change-password', label: 'Change Password'},
   {id: 'preferences', label: 'Preferences'},

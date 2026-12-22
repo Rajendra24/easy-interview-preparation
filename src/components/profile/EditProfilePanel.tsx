@@ -15,6 +15,14 @@ import {Button} from '@/components/ui/Button';
 import {DashboardCard} from '@/components/ui/DashboardCard';
 import {FormField} from '@/components/ui/FormField';
 import {RoleOptionCard} from '@/components/ui/RoleOptionCard';
+import {
+  SelectDropdown,
+  type SelectDropdownOption,
+} from '@/components/ui/SelectDropdown';
+import type {
+  LearnCategoryOption,
+  LearnSubcategoryOption,
+} from '@/types/learn';
 import type {
   ProfileDetails,
   ProfileUserType,
@@ -24,6 +32,8 @@ import type {
 interface EditProfilePanelProps {
   profile: ProfileDetails;
   userTypeOptions: UserTypeOption[];
+  categoriesMaster?: LearnCategoryOption[];
+  subcategoriesMaster?: LearnSubcategoryOption[];
   onEditAvatar: () => void;
   onPlaceholderSave: (draft: ProfileDetails) => void;
   onCancel: () => void;
@@ -55,6 +65,8 @@ function renderRoleIcon(id: ProfileUserType) {
 export function EditProfilePanel({
   profile,
   userTypeOptions,
+  categoriesMaster = [],
+  subcategoriesMaster = [],
   onEditAvatar,
   onPlaceholderSave,
   onCancel,
@@ -63,8 +75,51 @@ export function EditProfilePanel({
   const [userType, setUserType] = useState<ProfileUserType>(profile.userType);
   const [preparationGoal, setPreparationGoal] = useState(profile.preparationGoal);
   const [experience, setExperience] = useState(profile.experience);
+  const [categoryId, setCategoryId] = useState(profile.categoryId ?? '');
+  const [subcategoryId, setSubcategoryId] = useState(profile.subcategoryId ?? '');
   const [nameError, setNameError] = useState<string | undefined>(undefined);
+  const [subcategoryError, setSubcategoryError] = useState<string | undefined>(
+    undefined,
+  );
   const [submittedNote, setSubmittedNote] = useState<string | null>(null);
+
+  const hasLearningMasters =
+    categoriesMaster.length > 0 && subcategoriesMaster.length > 0;
+
+  const categoryOptions: SelectDropdownOption<string>[] = categoriesMaster.map(
+    (cat) => ({
+      value: cat.id,
+      label: cat.name,
+    }),
+  );
+
+  const filteredSubcategories = subcategoriesMaster.filter(
+    (sub) => sub.categoryId === categoryId,
+  );
+
+  const subcategoryOptions: SelectDropdownOption<string>[] =
+    filteredSubcategories.map((sub) => ({
+      value: sub.id,
+      label: sub.name,
+    }));
+
+  function handleCategoryChange(nextCategoryId: string) {
+    setCategoryId(nextCategoryId);
+    const validSubs = subcategoriesMaster.filter(
+      (sub) => sub.categoryId === nextCategoryId,
+    );
+    const stillValid = validSubs.some((sub) => sub.id === subcategoryId);
+    if (!stillValid) {
+      setSubcategoryId('');
+      setSubcategoryError(
+        validSubs.length > 0
+          ? 'Please select a valid subcategory for this category.'
+          : undefined,
+      );
+    } else {
+      setSubcategoryError(undefined);
+    }
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -75,7 +130,20 @@ export function EditProfilePanel({
       return;
     }
 
+    if (
+      hasLearningMasters &&
+      categoryId &&
+      filteredSubcategories.length > 0 &&
+      !filteredSubcategories.some((sub) => sub.id === subcategoryId)
+    ) {
+      setSubcategoryError(
+        'Please select a valid subcategory before saving your changes.',
+      );
+      return;
+    }
+
     setNameError(undefined);
+    setSubcategoryError(undefined);
     const matchedOption = userTypeOptions.find((opt) => opt.id === userType);
     const nextDraft: ProfileDetails = {
       ...profile,
@@ -85,10 +153,12 @@ export function EditProfilePanel({
       userTypeLabel: matchedOption?.title ?? profile.userTypeLabel,
       preparationGoal: preparationGoal.trim() || 'JavaScript Learner',
       experience: experience.trim(),
+      categoryId: hasLearningMasters ? categoryId : profile.categoryId,
+      subcategoryId: hasLearningMasters ? subcategoryId : profile.subcategoryId,
     };
 
     setSubmittedNote(
-      'Preview fields validated locally. Persistent profile updates will connect when account backend APIs are enabled.',
+      'Preview fields validated locally. Your enrollments and historical progress were preserved. Persistent profile updates will connect when account backend APIs are enabled.',
     );
     onPlaceholderSave(nextDraft);
   }
@@ -167,6 +237,72 @@ export function EditProfilePanel({
             placeholder="e.g., Fresher, 1–2 Years, 2–4 Years"
             hint="Optional — your experience never restricts learning difficulty."
           />
+
+          {hasLearningMasters && (
+            <>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  id="edit-profile-category-label"
+                  className="inline-flex items-center gap-1.5 type-small font-semibold text-ink"
+                >
+                  <Users className="h-4 w-4 text-brand" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Category</span>
+                </label>
+                <SelectDropdown
+                  id="edit-profile-category"
+                  ariaLabelledBy="edit-profile-category-label"
+                  value={categoryId}
+                  options={categoryOptions}
+                  placeholder="Select category"
+                  align="left"
+                  className="w-full"
+                  onChange={handleCategoryChange}
+                />
+                <p className="type-caption text-ink-muted">
+                  Changing your category never removes enrolled learning paths.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  id="edit-profile-subcategory-label"
+                  className="inline-flex items-center gap-1.5 type-small font-semibold text-ink"
+                >
+                  <GraduationCap className="h-4 w-4 text-brand" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Subcategory</span>
+                </label>
+                <SelectDropdown
+                  id="edit-profile-subcategory"
+                  ariaLabelledBy="edit-profile-subcategory-label"
+                  value={subcategoryId}
+                  options={subcategoryOptions}
+                  disabled={!categoryId || subcategoryOptions.length === 0}
+                  placeholder={
+                    !categoryId
+                      ? 'Select a category first'
+                      : subcategoryOptions.length === 0
+                        ? 'No subcategories available'
+                        : 'Select subcategory'
+                  }
+                  align="left"
+                  className="w-full"
+                  onChange={(nextSub) => {
+                    setSubcategoryId(nextSub);
+                    setSubcategoryError(undefined);
+                  }}
+                />
+                {subcategoryError ? (
+                  <p role="alert" className="type-caption font-medium text-error-text">
+                    {subcategoryError}
+                  </p>
+                ) : (
+                  <p className="type-caption text-ink-muted">
+                    Filtered automatically based on your selected category.
+                  </p>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         {/* User Type Selector (Reusing RoleOptionCard) */}

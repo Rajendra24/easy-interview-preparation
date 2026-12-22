@@ -5,12 +5,14 @@ import {
   Target,
   Zap,
 } from 'lucide-react';
+import type {LearningLanguage} from '@/types/learn';
 import type {RevisionBannerPillar} from '@/types/revision';
 
 interface RevisionOverviewBannerProps {
   title: string;
   subtitle: string;
   pillars: RevisionBannerPillar[];
+  language?: LearningLanguage;
 }
 
 const PILLAR_ICONS: Record<RevisionBannerPillar['icon'], typeof Zap> = {
@@ -29,7 +31,13 @@ export function RevisionOverviewBanner({
   title,
   subtitle,
   pillars,
+  language = 'english',
 }: RevisionOverviewBannerProps) {
+  const displaySubtitle =
+    language === 'hinglish'
+      ? 'Key concepts ko jaldi revise karein, weak areas strong banayein aur interview ke liye taiyaar rahein.'
+      : subtitle;
+
   return (
     <section
       aria-label="Quick Revision overview"
@@ -53,7 +61,7 @@ export function RevisionOverviewBanner({
 
           <div className="min-w-0 flex-1">
             <h2 className="type-h2 text-ink">{title}</h2>
-            <p className="mt-1 type-small text-ink-secondary">{subtitle}</p>
+            <p className="mt-1 type-small text-ink-secondary">{displaySubtitle}</p>
           </div>
         </div>
 

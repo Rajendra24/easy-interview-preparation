@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {DashboardView} from '@/components/dashboard/DashboardView';
+import {IS_MOCK_DATA} from '@/config/dataSource';
 import {getDashboardData} from '@/services/dashboardService';
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function DashboardPage() {
-  const data = getDashboardData();
-  return <DashboardView data={data} />;
+  const isMockData = IS_MOCK_DATA;
+  const data = getDashboardData(isMockData);
+  return <DashboardView data={data} isMockData={isMockData} />;
 }

@@ -8,6 +8,7 @@ import {
   Eye,
   Play,
 } from 'lucide-react';
+import {EmptyStateCard} from '@/components/ui/EmptyStateCard';
 import {resolveHistoryActionHref} from '@/data/progressHistory';
 import type {
   HistoryDateRangeId,
@@ -21,6 +22,7 @@ import {TestTypeFilter} from './TestTypeFilter';
 
 interface TestHistoryTableProps {
   records: TestHistoryRecord[];
+  hasAnyRecords?: boolean;
   totalFilteredCount: number;
   typeFilter: TestHistoryFilterType;
   dateRange: HistoryDateRangeId;
@@ -96,6 +98,7 @@ function StatusBadge({status}: {status: TestHistoryRecord['status']}) {
 
 export function TestHistoryTable({
   records,
+  hasAnyRecords = true,
   totalFilteredCount,
   typeFilter,
   dateRange,
@@ -142,21 +145,31 @@ export function TestHistoryTable({
       </div>
 
       {records.length === 0 ? (
-        <div className="rounded-card-compact border border-border bg-canvas/60 p-8 text-center">
-          <p className="type-small font-semibold text-ink">
-            No test attempts match your current filters.
-          </p>
-          <p className="mt-1 type-caption text-ink-secondary">
-            Try expanding the date range or selecting &ldquo;All Tests&rdquo;.
-          </p>
-          <button
-            type="button"
-            onClick={onResetFilters}
-            className="mt-3 inline-flex min-h-control items-center rounded-control border border-border bg-surface px-4 type-small font-semibold text-brand hover:bg-subtle transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-          >
-            Reset Filters
-          </button>
-        </div>
+        !hasAnyRecords ? (
+          <EmptyStateCard
+            icon={<ClipboardList className="h-icon-md w-icon-md" strokeWidth={1.75} />}
+            title="No test history yet"
+            description="Your completed mock tests, topic quizzes, and interview sessions will be logged here."
+            actionLabel="Go to Practice Tests"
+            actionHref="/practice"
+          />
+        ) : (
+          <div className="rounded-card-compact border border-border bg-canvas/60 p-8 text-center">
+            <p className="type-small font-semibold text-ink">
+              No test attempts match your current filters.
+            </p>
+            <p className="mt-1 type-caption text-ink-secondary">
+              Try expanding the date range or selecting &ldquo;All Tests&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="mt-3 inline-flex min-h-control items-center rounded-control border border-border bg-surface px-4 type-small font-semibold text-brand hover:bg-subtle transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )
       ) : (
         <>
           {/* Desktop / Tablet Table */}

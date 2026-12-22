@@ -85,6 +85,8 @@ export function markTopicTabVisited(
   });
 }
 
+const LAST_TOPIC_BY_SUBJECT_KEY = 'eip-revision-last-topic-by-subject-v1';
+
 export function getLastActiveRevisionTopicSlug(): string {
   if (typeof window === 'undefined') return 'javascript-basics';
   try {
@@ -98,6 +100,49 @@ export function setLastActiveRevisionTopicSlug(slug: string): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(LAST_TOPIC_KEY, slug);
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function getLastActiveRevisionTopicSlugForSubject(
+  adminSubjectId: string,
+  fallbackSlug: string = '',
+): string {
+  if (typeof window === 'undefined') return fallbackSlug;
+  try {
+    const raw = window.localStorage.getItem(LAST_TOPIC_BY_SUBJECT_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, string>;
+      if (parsed[adminSubjectId]) {
+        return parsed[adminSubjectId];
+      }
+    }
+    if (adminSubjectId === 'subject-002') {
+      return window.localStorage.getItem(LAST_TOPIC_KEY) || fallbackSlug;
+    }
+    return fallbackSlug;
+  } catch {
+    return fallbackSlug;
+  }
+}
+
+export function setLastActiveRevisionTopicSlugForSubject(
+  adminSubjectId: string,
+  slug: string,
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = window.localStorage.getItem(LAST_TOPIC_BY_SUBJECT_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    parsed[adminSubjectId] = slug;
+    window.localStorage.setItem(
+      LAST_TOPIC_BY_SUBJECT_KEY,
+      JSON.stringify(parsed),
+    );
+    if (adminSubjectId === 'subject-002') {
+      window.localStorage.setItem(LAST_TOPIC_KEY, slug);
+    }
   } catch {
     // Ignore storage quota errors
   }

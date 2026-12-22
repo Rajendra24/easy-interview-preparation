@@ -1,0 +1,1421 @@
+# Task: Update Existing User Settings UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript application for personalized learning, practice tests, interview preparation, revision and performance tracking.
+
+The User App and Admin Panel already exist.
+
+We have recently updated these User App routes:
+
+- `/dashboard`
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+- `/profile`
+
+These routes now support the finalized content hierarchy:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Learning / Practice / Interview Content**
+
+### Current Task
+
+**UPDATE ONLY the existing User Settings page.**
+
+**Existing Route:** `/settings`
+
+**Task Type:** Existing UI Update / Enhancement.
+
+**Reference Image:** Attach the latest approved Settings screenshot.
+
+### Primary Objective
+
+Preserve the existing Settings UI while updating the Learning section to support:
+
+- Default Learning Path.
+- Default Subject.
+- Preferred Difficulty.
+- Learning Language.
+- Active Learning Context summary.
+- Existing study preferences.
+
+### Strict Scope
+
+- Update only `/settings`.
+- Preserve the existing Settings layout.
+- Preserve all existing Settings sections.
+- Enhance the Learning section.
+- Reuse existing Learning Context architecture.
+- Reuse existing Category/Subcategory and Learning Path master data.
+- Reuse existing Subject mappings.
+- Reuse existing design system and theme.
+- Do not introduce backend/database integration.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Code
+
+Before making changes, inspect:
+
+1. Existing `/settings` route.
+2. Existing Settings page component.
+3. Existing Settings sidebar/navigation.
+4. Existing General Settings section.
+5. Existing Notifications section.
+6. Existing Learning section.
+7. Existing Privacy & Security section.
+8. Existing Account section.
+9. Existing About section.
+10. Existing settings form state.
+11. Existing Save behavior.
+12. Existing Cancel behavior.
+13. Existing Reset behavior.
+14. Existing validation patterns.
+15. Existing Theme provider.
+16. Existing Language preference.
+17. Existing Date & Time preference.
+18. Existing Study Reminders.
+19. Existing Learning Tips preference.
+20. Existing Test & Performance Alerts.
+21. Existing User Profile preferences.
+22. Existing `/profile` Learning Profile implementation.
+23. Existing shared Learning Context.
+24. Existing `/dashboard` context integration.
+25. Existing `/learn` context integration.
+26. Existing `/practice` context integration.
+27. Existing `/interview` context integration.
+28. Existing `/revision` context integration.
+29. Existing `/progress` context integration.
+30. Existing Category Master.
+31. Existing Subcategory Master.
+32. Existing Learning Path Master.
+33. Existing user Learning Path enrollments.
+34. Existing Learning Path–Subject mappings.
+35. Existing Subject Master.
+36. Existing reusable form components.
+37. Existing design system.
+38. Existing responsive breakpoints.
+
+### Important
+
+Inspect the actual project structure before implementation.
+
+Do not assume file paths or component names.
+
+Reuse existing implementations wherever possible.
+
+---
+
+## 3. Strict Route Protection
+
+### Route to Update
+
+`/settings`
+
+### Routes That Must Remain Unchanged
+
+- `/dashboard`
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+- `/profile`
+
+### Existing Inner Routes
+
+Do not modify:
+
+- Learn inner pages.
+- Practice Test Setup.
+- Practice Test Session.
+- Practice Test Result.
+- Interview Setup.
+- Interview Session.
+- Interview Result.
+- Weak Area Practice.
+- Topic Quick Revision.
+- Test History & Performance.
+
+### Strictly Avoid
+
+- Creating `/settings-new`.
+- Creating `/settings-v2`.
+- Creating duplicate Settings pages.
+- Renaming the existing route.
+- Modifying Admin Panel.
+- Changing authentication.
+- Modifying unrelated routes.
+
+---
+
+## 4. Mandatory Theme and Design System Rules
+
+The project already has a finalized design system.
+
+All changes must use the existing theme architecture.
+
+### Reuse Existing
+
+- Theme provider.
+- Semantic color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Responsive breakpoints.
+- Card components.
+- Button components.
+- Select components.
+- Switch components.
+- Input components.
+- Badge components.
+- Form components.
+- Icons.
+- Layout components.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL values.
+- Arbitrary font sizes.
+- New font families.
+- Inline styling.
+- Arbitrary spacing values.
+- Duplicate theme variables.
+- New UI libraries.
+- Unnecessary dependencies.
+- Duplicate shared components.
+
+### Styling Priority
+
+1. Existing reusable components.
+2. Existing component variants.
+3. Existing design-system tokens.
+4. Existing utility classes.
+5. Minimal scoped styling only when necessary.
+
+### Important
+
+The attached screenshot is a visual reference.
+
+Do not manually copy colors, spacing values or typography values from the screenshot.
+
+Use the existing design system.
+
+---
+
+## 5. Preserve Existing Application Layout
+
+The authenticated User App already has a shared layout.
+
+### Sidebar
+
+Preserve:
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application branding.
+- Global search.
+- Theme switch.
+- Notifications.
+- User profile menu.
+- Responsive navigation.
+
+### Active Navigation
+
+Highlight **Settings** using the existing Sidebar active-state styling.
+
+### Important
+
+Do not redesign Sidebar or Header.
+
+---
+
+## 6. Existing Settings Page Structure
+
+Preserve the existing page structure.
+
+### Main Sections
+
+1. Breadcrumb and Page Header.
+2. Settings Banner.
+3. Settings Navigation Panel.
+4. Selected Settings Content Panel.
+5. Existing Save/Cancel/Reset actions.
+
+### Settings Navigation
+
+Preserve the six existing sections:
+
+1. General.
+2. Notifications.
+3. Learning.
+4. Privacy & Security.
+5. Account.
+6. About.
+
+### Update
+
+Rename the existing **Learning** navigation label to:
+
+**Learning & Content**
+
+### Important
+
+This is a label and content enhancement.
+
+Do not create a seventh Settings section.
+
+---
+
+## 7. Page Header
+
+### Breadcrumb
+
+`Dashboard / Settings`
+
+### Page Title
+
+**Settings**
+
+### Description
+
+`Personalize your learning experience and manage your account.`
+
+### Requirements
+
+- Reuse existing Breadcrumb.
+- Reuse existing Page Header.
+- Preserve existing typography.
+- Preserve existing spacing.
+- Preserve existing responsive layout.
+
+---
+
+## 8. Preserve Existing Settings Banner
+
+### Heading
+
+**Manage Your Preferences**
+
+### Description
+
+`Customize the app, set your learning paths, notifications, privacy, and account settings.`
+
+### Requirements
+
+- Reuse existing Settings Banner.
+- Preserve existing visual layout.
+- Preserve existing banner styling.
+- Preserve existing responsive behavior.
+- Use existing theme tokens.
+
+### Important
+
+Do not introduce a new banner component unnecessarily.
+
+---
+
+## 9. Settings Navigation Panel
+
+### Final Navigation
+
+1. General.
+2. Notifications.
+3. Learning & Content.
+4. Privacy & Security.
+5. Account.
+6. About.
+
+### Learning & Content Subtitle
+
+`Default path, subject, level & study options`
+
+### Requirements
+
+- Reuse existing Settings navigation.
+- Preserve icons.
+- Preserve active-state styling.
+- Preserve click behavior.
+- Preserve responsive navigation.
+- Keep existing General section selected by default.
+
+### Important
+
+The reference screenshot shows the General section selected.
+
+Do not automatically select Learning & Content on initial page load unless the existing navigation state requires it.
+
+---
+
+## 10. General Settings — Preserve Existing UI
+
+The General Settings section is already implemented.
+
+### Existing Controls
+
+- App Theme.
+- Language.
+- Date & Time Format.
+- Quick Preferences.
+
+### Quick Preferences
+
+- Study Reminders.
+- Learning Tips & Updates.
+- Test & Performance Alerts.
+
+### Requirements
+
+- Preserve existing UI.
+- Preserve existing controls.
+- Preserve existing validation.
+- Preserve existing Save behavior.
+- Preserve existing theme integration.
+
+### Important
+
+Do not redesign General Settings.
+
+---
+
+## 11. Notifications — Preserve Existing UI
+
+### Requirements
+
+- Preserve existing notification settings.
+- Preserve existing switches.
+- Preserve existing email/app notification options.
+- Preserve existing Save behavior.
+- Preserve existing validation.
+- Preserve existing layout.
+
+### Important
+
+No new notification architecture is required for this task.
+
+---
+
+## 12. Privacy & Security — Preserve Existing UI
+
+### Requirements
+
+- Preserve existing security controls.
+- Preserve existing privacy preferences.
+- Preserve existing validation.
+- Preserve existing account-security navigation.
+- Preserve existing UI and behavior.
+
+### Important
+
+Do not introduce authentication or backend security changes.
+
+---
+
+## 13. Account — Preserve Existing UI
+
+### Requirements
+
+- Preserve existing Account section.
+- Preserve existing profile links.
+- Preserve existing account-management controls.
+- Preserve existing navigation.
+- Preserve existing validation.
+
+### Important
+
+Category and Subcategory are already managed through the Profile Learning Profile/Edit Profile flow.
+
+Do not create duplicate Category/Subcategory selectors in Settings.
+
+---
+
+## 14. About — Preserve Existing UI
+
+### Requirements
+
+- Preserve existing About section.
+- Preserve existing app information.
+- Preserve existing version information.
+- Preserve existing support/help links.
+- Preserve existing layout.
+
+### Important
+
+No About section redesign is required.
+
+---
+
+## 15. Learning & Content — Updated Section
+
+### Section Heading
+
+**Learning & Content Settings**
+
+### Description
+
+`Manage your default learning path, subject, difficulty, and study preferences.`
+
+### Main Sections
+
+1. Default Learning Context.
+2. Preferred Difficulty.
+3. Learning Language.
+4. Current Active Learning Context.
+5. Existing Study Preferences.
+
+### Requirements
+
+- Reuse existing Settings content-panel layout.
+- Reuse existing form components.
+- Reuse existing cards.
+- Reuse existing icons.
+- Reuse existing theme tokens.
+- Preserve existing Save/Cancel/Reset behavior.
+
+### Important
+
+Do not create a separate route.
+
+This section must render inside the existing `/settings` page.
+
+---
+
+## 16. Default Learning Context
+
+### Section Heading
+
+**Default Learning Context**
+
+### Description
+
+`Choose the learning path and subject you prefer when starting a new learning session.`
+
+### Controls
+
+1. Default Learning Path.
+2. Default Subject.
+
+### Requirements
+
+- Use existing form controls.
+- Use existing Learning Path master data.
+- Use existing Subject mappings.
+- Preserve saved preference values.
+- Support empty/default states.
+
+### Important
+
+Default preferences must not automatically overwrite the current Active Learning Context.
+
+---
+
+## 17. Default Learning Path
+
+### Field Label
+
+**Default Learning Path**
+
+### Example
+
+Frontend Development.
+
+### Description
+
+`Choose your preferred learning path.`
+
+### Data Source
+
+Use the user's existing enrolled Learning Paths.
+
+### Requirements
+
+- Read existing user enrollments.
+- Read existing Learning Path master data.
+- Display valid enrolled Learning Paths.
+- Use stable Learning Path IDs.
+- Preserve the saved default.
+- Handle no enrolled Learning Paths.
+- Reuse existing Select component.
+
+### Important
+
+Do not hardcode Frontend Development.
+
+Do not automatically enroll the user in a Learning Path.
+
+---
+
+## 18. Default Learning Path — Selection Behavior
+
+When the user changes Default Learning Path:
+
+### Requirements
+
+1. Update the draft preference.
+2. Load valid Subjects mapped to the selected Learning Path.
+3. Validate the current Default Subject.
+4. Clear the Subject selection if it is no longer valid.
+5. Preserve unsaved changes.
+6. Do not immediately switch the Active Learning Context.
+7. Do not delete learning progress.
+8. Do not modify enrollments.
+
+### Important
+
+Changing the default is not the same as changing the currently active Learning Path.
+
+---
+
+## 19. Default Subject
+
+### Field Label
+
+**Default Subject**
+
+### Example
+
+JavaScript.
+
+### Description
+
+`Choose your preferred subject within the selected learning path.`
+
+### Data Source
+
+Use Subjects mapped to the selected Default Learning Path.
+
+### Requirements
+
+- Reuse existing Subject Master.
+- Reuse existing Learning Path–Subject mappings.
+- Filter Subjects by selected Learning Path.
+- Use stable Subject IDs.
+- Preserve valid saved selections.
+- Handle missing Subject mappings.
+- Reuse existing Select component.
+
+### Important
+
+Do not display unrelated Subjects.
+
+Do not hardcode JavaScript.
+
+---
+
+## 20. Default Subject — Dependency Rules
+
+### Requirements
+
+- Disable or clear Default Subject when no Learning Path is selected.
+- Show only valid mapped Subjects.
+- Clear invalid selections when Learning Path changes.
+- Preserve valid selections.
+- Prevent invalid Learning Path–Subject combinations.
+- Show an appropriate empty state if no Subjects exist.
+
+### Important
+
+Subject Master is reusable across multiple Learning Paths.
+
+Do not assume one Subject belongs to only one Learning Path.
+
+---
+
+## 21. Preferred Difficulty
+
+### Field Label
+
+**Preferred Difficulty**
+
+### Options
+
+- Beginner.
+- Intermediate.
+- Advanced.
+
+### Description
+
+`Choose your preferred learning difficulty.`
+
+### Requirements
+
+- Reuse existing difficulty/level preference.
+- Reuse existing Select or Segmented Control.
+- Preserve the saved preference.
+- Keep existing level terminology.
+- Reuse existing validation.
+
+### Important
+
+Preferred Difficulty is separate from Category and Subcategory.
+
+Do not treat Beginner/Intermediate/Advanced as user categories.
+
+---
+
+## 22. Preferred Difficulty Behavior
+
+### Requirements
+
+- Store the selected preference in existing settings state.
+- Preserve the existing content-difficulty rules.
+- Do not automatically mark any level as completed.
+- Do not reset progress when difficulty changes.
+- Do not restrict the user from exploring other difficulty levels.
+
+### Important
+
+The preference should guide the default learning experience, not permanently restrict access.
+
+---
+
+## 23. Learning Language
+
+### Field Label
+
+**Learning Language**
+
+### Options
+
+- English.
+- Hinglish.
+
+### Description
+
+`Choose your preferred language for learning content.`
+
+### Requirements
+
+- Reuse existing learning-language preference.
+- Reuse existing Select component.
+- Preserve saved language.
+- Use existing language identifiers.
+- Avoid duplicate language state.
+
+### Important
+
+Do not create a separate language system.
+
+---
+
+## 24. App Language vs Learning Language
+
+The existing General section already includes a Language preference.
+
+### Requirements
+
+- Inspect the existing language architecture.
+- Determine whether App Language and Learning Language are already separate.
+- If they are separate, reuse both existing preferences.
+- If only one shared preference exists, reuse it rather than introducing a conflicting duplicate.
+- Keep Profile preferences synchronized with Settings.
+- Preserve existing language-switch behavior.
+
+### Important
+
+Do not create two independent controls that modify the same setting inconsistently.
+
+---
+
+## 25. Current Active Learning Context
+
+### Section Heading
+
+**Current Active Learning Context**
+
+### Description
+
+`Your currently selected learning path and subject across the app.`
+
+### Example
+
+Learning Path:
+
+Frontend Development.
+
+Subject:
+
+JavaScript.
+
+### Status
+
+Active.
+
+### Requirements
+
+- Reuse existing shared Learning Context.
+- Display the active Learning Path.
+- Display the active Subject.
+- Display an Active status indicator.
+- Preserve existing card styling.
+- Update when the shared context changes.
+
+### Important
+
+This section is read-only.
+
+Do not create duplicate active-context selectors.
+
+---
+
+## 26. Active Context vs Default Preferences
+
+These are two separate concepts.
+
+### Default Learning Context
+
+Represents the user's preferred Learning Path and Subject for future sessions.
+
+### Active Learning Context
+
+Represents the Learning Path and Subject currently selected in the application.
+
+### Example
+
+Default:
+
+Frontend Development / JavaScript.
+
+Active:
+
+Full Stack Development / Node.js.
+
+Both can be valid simultaneously.
+
+### Requirements
+
+- Keep both states separate.
+- Preserve existing shared Active Learning Context.
+- Save default preferences independently.
+- Do not silently switch active context.
+- Do not reset learning progress.
+
+### Important
+
+Do not introduce automatic context switching without an existing application rule or explicit user action.
+
+---
+
+## 27. Learning Preferences — Existing Controls
+
+The application already has learning-related preferences in Profile and Settings.
+
+### Existing Examples
+
+- Study Reminders.
+- Learning Language.
+- Question Level.
+- Default Topic.
+- Other existing learning preferences.
+
+### Requirements
+
+- Reuse existing preference state.
+- Preserve existing values.
+- Avoid duplicate controls.
+- Keep Profile and Settings consistent.
+- Preserve existing Save behavior.
+
+### Important
+
+Do not create conflicting preference values between `/profile` and `/settings`.
+
+---
+
+## 28. Default Topic Compatibility
+
+The old application used a JavaScript-focused Default Topic.
+
+The updated application supports multiple Learning Paths and Subjects.
+
+### Requirements
+
+- Inspect existing Default Topic preference.
+- Identify whether it represents a Subject or an actual Topic.
+- Preserve its existing meaning.
+- Align valid choices with the selected Learning Path and Subject.
+- Reuse existing mappings.
+- Avoid hardcoded JavaScript-only choices.
+
+### Important
+
+Do not automatically rename Default Topic to Default Subject unless its actual data model represents a Subject.
+
+Do not silently discard saved user preferences.
+
+---
+
+## 29. Category and Subcategory Rules
+
+Category and Subcategory are already captured during signup/onboarding.
+
+### Examples
+
+Category:
+
+Working Professional.
+
+Subcategory:
+
+Software Development.
+
+### Requirements
+
+- Reuse existing Category/Subcategory profile data.
+- Do not create new Category/Subcategory selectors in Settings.
+- Preserve user personalization.
+- Preserve cross-category learning access.
+- Preserve existing enrollments.
+
+### Important
+
+The user's Category/Subcategory should personalize recommendations.
+
+They must not permanently restrict Learning Path exploration.
+
+---
+
+## 30. Save Settings Behavior
+
+Preserve the existing Save button.
+
+### Requirements
+
+- Reuse existing form state.
+- Reuse existing validation.
+- Save Default Learning Path.
+- Save Default Subject.
+- Save Preferred Difficulty.
+- Save Learning Language where applicable.
+- Preserve unrelated Settings values.
+- Show existing success feedback.
+- Preserve existing mock persistence behavior.
+
+### Important
+
+This is a UI-first implementation.
+
+Do not claim permanent server-side persistence unless the project already supports it.
+
+---
+
+## 31. Cancel Settings Behavior
+
+Preserve the existing Cancel button.
+
+### Requirements
+
+- Discard unsaved changes in the selected Settings section.
+- Restore the last saved values.
+- Preserve unrelated Settings sections.
+- Do not modify Active Learning Context.
+- Do not modify user enrollments.
+- Do not reset learning progress.
+
+---
+
+## 32. Reset Settings Behavior
+
+Preserve the existing Reset button.
+
+### Requirements
+
+- Inspect existing Reset behavior.
+- Reuse existing reset confirmation patterns.
+- Reset only the intended Settings scope.
+- Preserve user profile data.
+- Preserve enrollments.
+- Preserve learning progress.
+- Preserve achievements.
+- Avoid resetting unrelated Settings sections.
+
+### Important
+
+Reset must not delete user learning records.
+
+---
+
+## 33. Unsaved Changes Handling
+
+### Requirements
+
+- Track draft changes using existing form state.
+- Compare draft values with saved values.
+- Preserve the existing dirty-state behavior.
+- Prevent accidental loss of changes where existing patterns support it.
+- Reuse existing confirmation dialogs.
+- Avoid introducing duplicate state.
+
+### Important
+
+Do not silently save changes when the user switches Settings sections unless the existing application already uses auto-save.
+
+---
+
+## 34. Validation Rules
+
+### Default Learning Path
+
+Must reference a valid enrolled Learning Path if selected.
+
+### Default Subject
+
+Must belong to the selected Default Learning Path.
+
+### Preferred Difficulty
+
+Must use a supported difficulty value.
+
+### Learning Language
+
+Must use a supported language value.
+
+### Requirements
+
+- Reuse existing validation utilities.
+- Display inline validation feedback.
+- Prevent invalid combinations.
+- Preserve existing error styling.
+- Avoid unnecessary new dependencies.
+
+---
+
+## 35. Shared Data Integration
+
+Reuse existing application data.
+
+### Required Data
+
+- User profile.
+- User Category.
+- User Subcategory.
+- Learning Path Master.
+- User Learning Path enrollments.
+- Learning Path–Subject mappings.
+- Subject Master.
+- Shared Active Learning Context.
+- Existing learning preferences.
+- Existing Settings state.
+
+### Important
+
+Do not create duplicate master datasets.
+
+Do not create hardcoded Learning Path or Subject lists.
+
+---
+
+## 36. Learning Path and Subject Mapping
+
+Subjects are reusable master records.
+
+### Example
+
+JavaScript may be mapped to:
+
+- Frontend Development.
+- Full Stack Development.
+- Web Development.
+
+### Requirements
+
+- Reuse existing Subject IDs.
+- Reuse existing Learning Path IDs.
+- Reuse many-to-many mappings.
+- Filter Subjects by Learning Path.
+- Preserve existing relationships.
+
+### Important
+
+Do not add a single `learningPathId` directly to the Subject Master if the project already uses a many-to-many relationship.
+
+---
+
+## 37. Profile and Settings Synchronization
+
+The User Profile was recently updated.
+
+### Requirements
+
+- Reuse existing preference state.
+- Keep saved difficulty consistent.
+- Keep saved learning language consistent.
+- Keep default learning preferences consistent.
+- Preserve existing Profile tab behavior.
+- Avoid duplicate independent preference stores.
+
+### Important
+
+Do not modify the `/profile` UI.
+
+Only reuse its existing shared data and preference architecture.
+
+---
+
+## 38. Cross-Route Consistency
+
+Settings preferences should remain compatible with:
+
+- `/dashboard`
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/progress`
+- `/profile`
+
+### Requirements
+
+- Reuse existing shared context.
+- Preserve existing route behavior.
+- Preserve existing progress data.
+- Preserve existing test records.
+- Preserve existing interview records.
+- Avoid side effects on unrelated routes.
+
+### Important
+
+Do not modify these routes for this task.
+
+---
+
+## 39. Mock Data Architecture
+
+This remains a UI-first implementation.
+
+### Requirements
+
+- Reuse existing mock data.
+- Reuse existing shared state.
+- Reuse existing mock persistence if available.
+- Avoid duplicate mock datasets.
+- Avoid unnecessary APIs.
+- Avoid database integration.
+- Avoid backend changes.
+- Avoid authentication changes.
+
+### Important
+
+Do not introduce Firestore, SQL, MongoDB, REST APIs or other backend integrations for this task.
+
+---
+
+## 40. Empty States
+
+Handle:
+
+### No Enrolled Learning Paths
+
+`You haven't enrolled in a Learning Path yet.`
+
+### No Default Learning Path
+
+`Choose a default learning path to personalize your experience.`
+
+### No Mapped Subjects
+
+`No subjects are available for this learning path.`
+
+### No Active Learning Context
+
+`Select a learning path and subject to begin learning.`
+
+### Invalid Saved Preference
+
+Use a valid fallback or ask the user to select a supported option.
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Preserve the layout.
+- Provide helpful actions where appropriate.
+- Avoid fabricated values.
+
+---
+
+## 41. Desktop Layout
+
+Follow the attached updated Settings screenshot.
+
+### Layout
+
+- Existing shared Header.
+- Existing shared Sidebar.
+- Existing Settings Header.
+- Existing Settings Banner.
+- Left Settings navigation.
+- Right selected Settings panel.
+- Existing action buttons.
+
+### Learning & Content Panel
+
+When selected, show:
+
+1. Learning & Content Settings heading.
+2. Default Learning Path.
+3. Default Subject.
+4. Preferred Difficulty.
+5. Learning Language.
+6. Current Active Learning Context.
+7. Existing Save/Cancel/Reset actions.
+
+### Important
+
+Use the same panel layout as General Settings.
+
+Do not create a separate page.
+
+---
+
+## 42. Tablet Layout
+
+### Requirements
+
+- Reuse existing tablet breakpoints.
+- Preserve Settings navigation.
+- Preserve readable form controls.
+- Adapt two-column layout when necessary.
+- Preserve Save/Cancel/Reset actions.
+- Avoid horizontal overflow.
+- Reuse existing spacing tokens.
+
+---
+
+## 43. Mobile Layout
+
+### Requirements
+
+- Reuse existing mobile navigation.
+- Keep Settings sections accessible.
+- Stack Settings navigation and content where appropriate.
+- Keep dropdowns full-width where existing patterns require.
+- Keep action buttons accessible.
+- Preserve touch targets.
+- Avoid horizontal scrolling.
+- Preserve all Settings functionality.
+
+### Important
+
+Do not create a separate mobile Settings route.
+
+---
+
+## 44. Light and Dark Theme
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse existing semantic tokens.
+- Reuse existing Select styling.
+- Reuse existing Switch styling.
+- Reuse existing Card styling.
+- Preserve theme switching.
+- Maintain accessible contrast.
+
+### Important
+
+No hardcoded light-theme-only styles.
+
+---
+
+## 45. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible Settings navigation.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible Select labels.
+- Accessible Switch labels.
+- Proper disabled states.
+- Inline validation messages.
+- Sufficient color contrast.
+- Responsive touch targets.
+
+### Important
+
+Preserve existing accessibility patterns.
+
+---
+
+## 46. Functional Testing Checklist
+
+### Route and Layout
+
+1. `/settings` loads successfully.
+2. Existing Sidebar remains unchanged.
+3. Existing Header remains unchanged.
+4. Settings navigation is active.
+5. Settings Banner displays correctly.
+
+### Existing Sections
+
+6. General Settings works.
+7. Notifications works.
+8. Learning & Content works.
+9. Privacy & Security works.
+10. Account works.
+11. About works.
+12. General remains the default selected section.
+
+### Learning & Content
+
+13. Default Learning Path dropdown displays.
+14. Enrolled Learning Paths load correctly.
+15. Default Subject dropdown displays.
+16. Subjects are filtered by Learning Path.
+17. Invalid Subject selections are cleared.
+18. Preferred Difficulty works.
+19. Learning Language works.
+20. Active Learning Context displays correctly.
+21. Active Context remains read-only.
+22. Default preference changes do not silently switch active context.
+
+### Form Actions
+
+23. Save works.
+24. Cancel works.
+25. Reset works.
+26. Validation works.
+27. Unsaved changes are handled.
+28. Existing feedback messages work.
+29. Unrelated Settings remain unchanged.
+
+### Data Consistency
+
+30. Profile preferences remain consistent.
+31. Learning Context remains consistent.
+32. Existing enrollments are preserved.
+33. Historical progress is preserved.
+34. Achievements are preserved.
+35. Subject mappings are valid.
+36. Category/Subcategory data remains unchanged.
+
+### Responsive and Theme
+
+37. Desktop layout works.
+38. Tablet layout works.
+39. Mobile layout works.
+40. Light theme works.
+41. Dark theme works.
+42. Keyboard accessibility works.
+43. No horizontal overflow.
+
+### Regression
+
+44. `/dashboard` remains unchanged.
+45. `/learn` remains unchanged.
+46. `/practice` remains unchanged.
+47. `/interview` remains unchanged.
+48. `/revision` remains unchanged.
+49. `/progress` remains unchanged.
+50. `/profile` remains unchanged.
+51. Admin Panel remains unchanged.
+52. No TypeScript errors.
+53. Application builds successfully.
+
+---
+
+## 47. Final Verification
+
+Before completing, confirm:
+
+- Existing `/settings` route updated.
+- No duplicate Settings page created.
+- Attached screenshot followed.
+- Existing design system reused.
+- Existing theme tokens reused.
+- No hardcoded styling introduced.
+- Existing Settings Banner preserved.
+- Existing six Settings sections preserved.
+- Learning renamed to Learning & Content.
+- General Settings preserved.
+- Notifications preserved.
+- Privacy & Security preserved.
+- Account preserved.
+- About preserved.
+- Default Learning Path implemented.
+- Default Subject implemented.
+- Preferred Difficulty integrated.
+- Learning Language integrated.
+- Active Learning Context displayed.
+- Existing Save/Cancel/Reset preserved.
+- Existing preferences preserved.
+- Profile and Settings data remain consistent.
+- Enrollments and historical progress preserved.
+- Responsive layout works.
+- Light/Dark theme works.
+- No backend/database integration introduced.
+- No unrelated routes modified.
+
+---
+
+## 48. Final Output Required
+
+After implementation, provide:
+
+1. Summary of `/settings` changes.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Learning & Content section implementation.
+6. Default Learning Path data mapping.
+7. Default Subject filtering logic.
+8. Preferred Difficulty integration.
+9. Learning Language integration.
+10. Active Learning Context integration.
+11. Profile/Settings preference synchronization.
+12. Save behavior.
+13. Cancel behavior.
+14. Reset behavior.
+15. Validation rules.
+16. Empty-state handling.
+17. Responsive implementation summary.
+18. Light/Dark theme verification.
+19. Confirmation that existing design tokens were reused.
+20. Confirmation that no manual hardcoded styling was introduced.
+21. Confirmation that unrelated routes remain unchanged.
+22. Any future backend integration requirements.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/settings` route to match the attached approved Settings screenshot.**
+
+Preserve the existing General, Notifications, Privacy & Security, Account and About sections.
+
+Rename the existing Learning section to **Learning & Content** and enhance it with:
+
+- Default Learning Path.
+- Default Subject.
+- Preferred Difficulty.
+- Learning Language.
+- Current Active Learning Context.
+- Existing study preferences.
+
+Reuse existing shared Learning Context, Learning Path enrollments, Subject mappings, Profile preferences, mock data, reusable components and theme tokens.
+
+Do not create a new route.
+
+Do not redesign the existing Settings page.
+
+Do not modify other User App routes or Admin Panel pages.
+
+Do not introduce duplicate components, hardcoded styling, new UI libraries or backend/database integration.

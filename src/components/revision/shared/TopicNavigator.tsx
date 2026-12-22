@@ -10,6 +10,7 @@ interface TopicNavigatorProps {
   relatedTopics: RevisionTopicDetail[];
   allTopics: RevisionTopicDetail[];
   revisedSlugs: Record<string, boolean>;
+  contextQuery?: string;
   onNavigate?: () => void;
 }
 
@@ -18,6 +19,7 @@ export function TopicNavigator({
   relatedTopics,
   allTopics,
   revisedSlugs,
+  contextQuery = '',
   onNavigate,
 }: TopicNavigatorProps) {
   const [showAllTopics, setShowAllTopics] = useState(false);
@@ -58,7 +60,7 @@ export function TopicNavigator({
           return (
             <li key={topic.slug}>
               <Link
-                href={`/revision/${topic.slug}`}
+                href={`/revision/${topic.slug}${contextQuery}`}
                 onClick={onNavigate}
                 aria-current={isCurrent ? 'page' : undefined}
                 className={[

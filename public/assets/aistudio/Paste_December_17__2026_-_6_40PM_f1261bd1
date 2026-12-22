@@ -1,0 +1,1545 @@
+# Task: Implement Admin Import History UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing the **Easy Interview Preparation** application using Next.js, TypeScript and the existing application design system.
+
+The learner-facing application and Admin Panel exist within the same Next.js project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 22 — Import History**.
+
+**Page Name:** Import History  
+**Image Reference:** `admin-import-history`  
+**Route:** `/admin/import/history`
+
+### Reference Materials
+
+1. Attached Import History UI screenshot — Primary visual reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available.
+3. `/admin/import` — Existing Import Content page.
+4. `/admin/questions` — Existing Practice Questions List.
+5. `/admin/interviews` — Existing Interview Questions List.
+6. Existing Admin Sidebar, Header, theme tokens and reusable UI components.
+
+### Objective
+
+Build a professional, responsive, fully interactive **Import History** page.
+
+The page must support:
+
+- Import history statistics.
+- Previous import records.
+- Search by filename or Import ID.
+- Content Type filtering.
+- Import Status filtering.
+- Date Range filtering.
+- Sorting.
+- Pagination.
+- Row selection.
+- Import details.
+- Import overview chart.
+- Import status guide.
+- New Import navigation.
+
+Use client-side mock data only.
+
+Do not implement backend APIs, database operations or real import processing.
+
+---
+
+## 2. Strict Existing Application Protection
+
+The following 21 Admin pages have already been completed:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+15. `/admin/questions`
+16. `/admin/questions/new`
+17. `/admin/questions/[questionId]`
+18. `/admin/interviews`
+19. `/admin/interviews/new`
+20. `/admin/interviews/[questionId]`
+21. `/admin/import`
+
+### Mandatory Rules
+
+- DO NOT rebuild the application.
+- DO NOT redesign completed Admin pages.
+- DO NOT modify learner-facing pages.
+- DO NOT change authentication or authorization.
+- DO NOT modify global CSS or Tailwind configuration.
+- DO NOT replace the existing Admin Sidebar or Header.
+- DO NOT modify existing Category, Learning Path, Subject, Lesson, Practice Question or Interview Question models.
+- DO NOT implement backend APIs.
+- DO NOT implement database operations.
+- DO NOT implement real import processing.
+- DO NOT introduce unnecessary dependencies.
+- Reuse existing shared components.
+- Keep changes isolated to the Import History module.
+- Preserve responsive design and Light/Dark theme support.
+
+### Allowed Changes
+
+- Create `/admin/import/history`.
+- Create isolated Import History components.
+- Create or reuse import-history mock data.
+- Add search, filters, sorting and pagination.
+- Add read-only import details.
+- Add mock row actions.
+- Connect New Import navigation.
+- Reuse existing Import Content mock state where available.
+
+---
+
+## 3. Import History Architecture
+
+Import History tracks previously attempted content imports.
+
+### Supported Content Types
+
+1. Lessons.
+2. Practice Questions.
+3. Interview Questions.
+
+### Import Status Values
+
+- Completed.
+- Partially Completed.
+- Failed.
+- In Progress.
+
+### Important
+
+Import History is different from the Import Content upload workflow.
+
+The Import Content page prepares and validates files.
+
+The Import History page displays previous import attempts and their results.
+
+Do not implement file uploading or parsing on this page.
+
+---
+
+## 4. Page Layout
+
+Reuse the existing Admin layout.
+
+### Sidebar
+
+Keep existing navigation:
+
+- Dashboard.
+- Categories.
+- Learning Paths.
+- Subjects.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+- Import Content.
+- Review & Publish.
+- Settings.
+
+Highlight:
+
+**Import Content**
+
+The Import History page belongs to the Import Content module.
+
+### Header
+
+Reuse:
+
+- Breadcrumb.
+- Theme toggle.
+- Notification icon.
+- Admin avatar.
+
+### Breadcrumb
+
+`Import Content > Import History`
+
+Clicking Import Content navigates to:
+
+`/admin/import`
+
+### Page Heading
+
+**Import History**
+
+### Subtitle
+
+`Track previous content imports, review results and troubleshoot issues.`
+
+### Primary Action
+
+Button:
+
+**+ New Import**
+
+Navigate to:
+
+`/admin/import`
+
+---
+
+## 5. Visual Design Requirements
+
+Use the existing Admin design system.
+
+### Design Style
+
+- Clean professional interface.
+- Light blue/white background.
+- Rounded cards.
+- Subtle borders.
+- Soft shadows.
+- Blue primary buttons.
+- Compact status badges.
+- Clear typography.
+- Consistent spacing.
+- Existing Admin Sidebar and Header.
+
+### Important
+
+The attached screenshot is the primary visual reference.
+
+Do not hardcode screenshot values as real analytics.
+
+Use the actual mock dataset for displayed statistics.
+
+---
+
+## 6. Summary Statistics Cards
+
+Display five cards in a horizontal row.
+
+### Card 1 — Total Imports
+
+Label:
+
+**Total Imports**
+
+Screenshot Example:
+
+48
+
+Accent:
+
+Blue
+
+### Card 2 — Completed
+
+Label:
+
+**Completed**
+
+Screenshot Example:
+
+35
+
+Accent:
+
+Green
+
+### Card 3 — Partially Completed
+
+Label:
+
+**Partially Completed**
+
+Screenshot Example:
+
+7
+
+Accent:
+
+Amber/Orange
+
+### Card 4 — Failed
+
+Label:
+
+**Failed**
+
+Screenshot Example:
+
+4
+
+Accent:
+
+Red
+
+### Card 5 — In Progress
+
+Label:
+
+**In Progress**
+
+Screenshot Example:
+
+2
+
+Accent:
+
+Blue
+
+### Data Consistency
+
+35 + 7 + 4 + 2 = 48.
+
+### Requirements
+
+- Calculate statistics from the same mock dataset.
+- Ensure totals are consistent.
+- Use existing AdminStatCard components.
+- Display appropriate icons.
+- Keep styling consistent with screenshot.
+- Do not display fictional totals as real backend data.
+
+---
+
+## 7. Main Content Layout
+
+Below statistics cards, use two columns.
+
+### Left Column
+
+- Search and filters.
+- Import History table.
+- Pagination.
+
+### Right Column
+
+- Import Overview.
+- Status Guide.
+
+### Desktop
+
+Left column approximately 70%.
+
+Right column approximately 30%.
+
+### Tablet and Mobile
+
+Stack the right column below the table where appropriate.
+
+---
+
+## 8. Search Bar
+
+Placeholder:
+
+`Search by file name or import ID...`
+
+### Requirements
+
+- Search icon.
+- Clear action.
+- Case-insensitive search.
+- Trim whitespace.
+- Search by Import ID.
+- Search by filename.
+- Combine with active filters.
+- Reset pagination to page 1 when search changes.
+- Show empty state if no records match.
+
+---
+
+## 9. Content Type Filter
+
+Label:
+
+**Content Type**
+
+Default:
+
+`All Types`
+
+### Options
+
+- All Types.
+- Lessons.
+- Practice Questions.
+- Interview Questions.
+
+### Requirements
+
+- Filter matching import records.
+- Use stable internal values.
+- Combine with search and other filters.
+- Reset pagination to page 1 after changes.
+
+---
+
+## 10. Import Status Filter
+
+Label:
+
+**Import Status**
+
+Default:
+
+`All Status`
+
+### Options
+
+- All Status.
+- Completed.
+- Partially Completed.
+- Failed.
+- In Progress.
+
+### Requirements
+
+- Filter by exact status.
+- Use consistent status values.
+- Combine with other filters.
+- Reset pagination to page 1.
+
+---
+
+## 11. Date Range Filter
+
+Label:
+
+**Date Range**
+
+Default:
+
+`All Time`
+
+### Suggested Options
+
+- All Time.
+- Today.
+- Last 7 Days.
+- Last 30 Days.
+- Last 90 Days.
+- Custom Range.
+
+### Requirements
+
+- Filter using actual import timestamps.
+- Use the user's local date when interpreting relative ranges.
+- Support custom start and end dates if the existing Admin date-picker component allows it.
+- Validate custom date ranges.
+- Do not hardcode the screenshot's January 2025 dates as current dates.
+- Combine with other filters.
+- Reset pagination after changes.
+
+### Important
+
+Historical mock records must remain historical.
+
+Do not change record timestamps simply to make them match a relative date filter.
+
+---
+
+## 12. Clear Filters
+
+Button:
+
+**Clear Filters**
+
+### Requirements
+
+Reset:
+
+- Search.
+- Content Type.
+- Import Status.
+- Date Range.
+- Pagination.
+
+Restore the default full dataset.
+
+### Important
+
+Clear Filters must not delete import-history records.
+
+---
+
+## 13. Import History Table
+
+Match the screenshot.
+
+### Columns
+
+1. Selection Checkbox.
+2. Import ID.
+3. File Name.
+4. Content Type.
+5. Records.
+6. Status.
+7. Imported By.
+8. Date & Time.
+9. Actions.
+
+### Table Styling
+
+- Rounded outer container.
+- Light blue-gray header.
+- Thin row dividers.
+- Compact badges.
+- Comfortable row height.
+- Hover states.
+- Consistent column alignment.
+- Horizontal scrolling when necessary.
+
+---
+
+## 14. Import ID
+
+Display unique IDs.
+
+### Examples
+
+- IMP-0048.
+- IMP-0047.
+- IMP-0046.
+- IMP-0045.
+
+### Requirements
+
+- Use stable unique IDs.
+- Do not use array indices as IDs.
+- Support search by Import ID.
+- Use the selected ID for View Details.
+- Do not navigate to nonexistent detail routes.
+
+---
+
+## 15. File Name Column
+
+Display:
+
+- File type icon.
+- Filename.
+- File size.
+
+### Examples
+
+`javascript_questions.xlsx`
+
+248 KB
+
+`react_lessons.csv`
+
+1.2 MB
+
+`interview_questions.json`
+
+432 KB
+
+### Requirements
+
+- Display actual mock record filename.
+- Display file size.
+- Use appropriate format icon.
+- Truncate long filenames.
+- Show full filename on hover or accessible tooltip.
+- Do not claim the original uploaded file is available for download unless it actually exists.
+
+---
+
+## 16. Content Type Column
+
+Display badges.
+
+### Lessons
+
+Purple badge.
+
+### Practice Questions
+
+Blue badge.
+
+### Interview Questions
+
+Violet badge.
+
+### Requirements
+
+- Reuse existing content-type labels.
+- Keep colors consistent.
+- Support filtering.
+- Use stable internal values.
+
+---
+
+## 17. Records Column
+
+Display:
+
+`Total / Imported / Failed`
+
+### Example
+
+`120 / 116 / 1`
+
+### Important
+
+These numbers represent different record outcomes.
+
+If warnings or skipped records exist, they may account for the difference.
+
+Do not assume:
+
+Total = Imported + Failed
+
+unless the model includes all possible outcomes.
+
+### Recommended Model
+
+Track:
+
+- Total.
+- Imported.
+- Failed.
+- Skipped.
+- Warning.
+
+### Requirements
+
+- Prevent negative values.
+- Ensure counts do not exceed Total.
+- Display clear tooltips or details.
+- Avoid contradictory record counts.
+
+---
+
+## 18. Import Status
+
+Support four statuses.
+
+### Completed
+
+Green.
+
+Meaning:
+
+All required import operations completed successfully.
+
+### Partially Completed
+
+Amber/Orange.
+
+Meaning:
+
+Some records imported while others were skipped or failed.
+
+### Failed
+
+Red.
+
+Meaning:
+
+Import could not complete successfully.
+
+### In Progress
+
+Blue.
+
+Meaning:
+
+Import is currently processing.
+
+### Important
+
+Use the same status values across:
+
+- Table.
+- Statistics.
+- Donut chart.
+- Status Guide.
+- Details modal.
+
+---
+
+## 19. Imported By
+
+Display the administrator who initiated the import.
+
+### Screenshot Example
+
+Admin.
+
+### Requirements
+
+- Use mock administrator identity.
+- Do not expose sensitive personal data.
+- Reuse existing Admin profile conventions.
+- Keep consistent across records.
+
+---
+
+## 20. Date & Time
+
+Display the import timestamp.
+
+### Example
+
+`Jan 16, 2025`
+
+`04:20 PM`
+
+### Requirements
+
+- Format consistently.
+- Use valid timestamps.
+- Support sorting.
+- Support date filtering.
+- Avoid hardcoded display dates when record data differs.
+
+---
+
+## 21. Example Mock Import Records
+
+Create representative records using valid values.
+
+### Record 1
+
+Import ID: IMP-0048  
+Filename: javascript_questions.xlsx  
+Content Type: Practice Questions  
+Total: 120  
+Imported: 116  
+Failed: 1  
+Skipped: 3  
+Status: Partially Completed  
+Imported By: Admin  
+Date: Jan 16, 2025, 04:20 PM
+
+### Record 2
+
+Import ID: IMP-0047  
+Filename: react_lessons.csv  
+Content Type: Lessons  
+Total: 200  
+Imported: 190  
+Failed: 3  
+Skipped: 7  
+Status: Partially Completed  
+Imported By: Admin  
+Date: Jan 15, 2025, 11:05 AM
+
+### Record 3
+
+Import ID: IMP-0046  
+Filename: interview_questions.json  
+Content Type: Interview Questions  
+Total: 80  
+Imported: 80  
+Failed: 0  
+Skipped: 0  
+Status: Completed  
+Imported By: Admin  
+Date: Jan 14, 2025, 05:40 PM
+
+### Record 4
+
+Import ID: IMP-0045  
+Filename: sql_practice.csv  
+Content Type: Practice Questions  
+Total: 150  
+Imported: 0  
+Failed: 150  
+Skipped: 0  
+Status: Failed  
+Imported By: Admin  
+Date: Jan 13, 2025, 03:10 PM
+
+### Record 5
+
+Import ID: IMP-0044  
+Filename: node_interviews.xlsx  
+Content Type: Interview Questions  
+Total: 100  
+Imported: 96  
+Failed: 2  
+Skipped: 2  
+Status: Partially Completed  
+Imported By: Admin  
+Date: Jan 12, 2025, 10:25 AM
+
+### Record 6
+
+Import ID: IMP-0043  
+Filename: javascript_lessons.csv  
+Content Type: Lessons  
+Total: 75  
+Imported: 75  
+Failed: 0  
+Skipped: 0  
+Status: Completed  
+Imported By: Admin  
+Date: Jan 11, 2025, 06:30 PM
+
+### Record 7
+
+Import ID: IMP-0042  
+Filename: react_questions.xlsx  
+Content Type: Practice Questions  
+Total: 180  
+Imported: 0  
+Failed: 180  
+Skipped: 0  
+Status: Failed  
+Imported By: Admin  
+Date: Jan 10, 2025, 02:15 PM
+
+### Record 8
+
+Import ID: IMP-0041  
+Filename: database_lessons.csv  
+Content Type: Lessons  
+Total: 60  
+Imported: 58  
+Failed: 0  
+Skipped: 0  
+Pending: 2  
+Status: In Progress  
+Imported By: Admin  
+Date: Jan 10, 2025, 11:00 AM
+
+### Important
+
+These are representative mock records.
+
+Ensure the status matches the record counts.
+
+For example, a record with imported 116, failed 1 and skipped 3 should not be labeled fully Completed.
+
+The screenshot is a visual reference, not a source of authoritative import results.
+
+---
+
+## 22. Row Selection
+
+Display:
+
+- Header checkbox.
+- Individual row checkboxes.
+
+### Requirements
+
+- Select individual rows.
+- Select all visible rows on the current page.
+- Support indeterminate header state.
+- Track selection by Import ID.
+- Keep selection predictable across filtering and pagination.
+
+### Bulk Actions
+
+Only provide safe UI-only actions if already supported by the Admin pattern.
+
+Do not add permanent deletion of import history.
+
+---
+
+## 23. View Import Details
+
+Display an eye icon in each row.
+
+### On Click
+
+Open a read-only Import Details modal or side drawer.
+
+### Details Should Include
+
+- Import ID.
+- Filename.
+- File Type.
+- File Size.
+- Content Type.
+- Import Status.
+- Imported By.
+- Started At.
+- Completed At, if available.
+- Total Records.
+- Imported Records.
+- Failed Records.
+- Skipped Records.
+- Warning Count.
+- Validation errors or warnings, if available.
+
+### Requirements
+
+- Load the selected record.
+- Do not hardcode one record.
+- Different rows show different details.
+- Close using button, Escape key or overlay click where appropriate.
+- Preserve table filters when closing.
+- Do not create an unplanned details route.
+
+---
+
+## 24. More Actions Menu
+
+Display a three-dot menu.
+
+### Suggested Actions
+
+- View Details.
+- View Validation Summary.
+- Retry Import (UI Demo Only).
+
+### Requirements
+
+- Menu opens and closes.
+- Only one menu open at a time.
+- Clicking outside closes it.
+- Keyboard accessible.
+- Actions use the selected Import ID.
+- Do not implement real backend retry.
+- Do not implement permanent deletion.
+
+### Retry Import
+
+If shown, clearly label it as a demo action.
+
+Do not claim a real import has restarted.
+
+---
+
+## 25. Import Overview Donut Chart
+
+Right panel title:
+
+**Import Overview**
+
+Display a donut chart.
+
+### Screenshot Example
+
+- Completed: 35.
+- Partial: 7.
+- Failed: 4.
+- In Progress: 2.
+
+Total:
+
+48.
+
+### Percentages
+
+- Completed: 72.9%.
+- Partial: 14.6%.
+- Failed: 8.3%.
+- In Progress: 4.2%.
+
+### Requirements
+
+- Calculate percentages from the dataset.
+- Match statistics cards.
+- Show total imports in the center.
+- Use consistent status colors.
+- Display a legend.
+- Support Light/Dark theme.
+- Reuse existing chart components if available.
+
+### Important
+
+Do not introduce a new charting library unnecessarily.
+
+If no chart library exists, use a lightweight CSS/SVG implementation.
+
+---
+
+## 26. Status Guide
+
+Right panel title:
+
+**Status Guide**
+
+Display four status explanations.
+
+### Completed
+
+`All records were imported successfully.`
+
+### Partial
+
+`Import completed with some warnings or skipped records.`
+
+### Failed
+
+`Import failed due to validation or format errors.`
+
+### In Progress
+
+`Import is currently running and processing records.`
+
+### Requirements
+
+- Match screenshot styling.
+- Use consistent status badges.
+- Informational only.
+- Support responsive layout.
+
+---
+
+## 27. Sorting
+
+Support sorting by:
+
+- Import ID.
+- Filename.
+- Content Type.
+- Status.
+- Imported By.
+- Date & Time.
+
+### Default
+
+Newest imports first.
+
+### Requirements
+
+- Sorting works with search.
+- Sorting works with filters.
+- Sorting happens before pagination.
+- Stable ordering for equal values.
+- Use actual record values.
+
+---
+
+## 28. Pagination
+
+Display pagination below the table.
+
+### Screenshot Example
+
+`Showing 1–8 of 48 imports`
+
+Rows per page:
+
+10.
+
+### Requirements
+
+- Default page size: 10.
+- Page size options: 10, 20, 50.
+- Previous/Next buttons.
+- Page number buttons.
+- Reset to page 1 after filtering.
+- Use filtered and sorted results.
+- Prevent invalid page numbers.
+
+### Important
+
+If only eight mock records exist, display eight records.
+
+Do not claim 48 records exist unless the mock dataset actually contains 48 or provides a consistent paginated source.
+
+---
+
+## 29. Empty States
+
+### No Imports
+
+Title:
+
+**No Import History Yet**
+
+Description:
+
+`Your previous content imports will appear here.`
+
+Button:
+
+**New Import**
+
+Navigate to:
+
+`/admin/import`
+
+### No Matching Results
+
+Title:
+
+**No Imports Found**
+
+Description:
+
+`Try adjusting your search or filters.`
+
+Button:
+
+**Clear Filters**
+
+### Requirements
+
+- Use existing empty-state styling.
+- Hide unnecessary pagination.
+- Preserve layout consistency.
+
+---
+
+## 30. Integration with Import Content
+
+Existing route:
+
+`/admin/import`
+
+### Requirements
+
+- New Import button navigates to `/admin/import`.
+- Breadcrumb navigates to `/admin/import`.
+- Preserve existing Import Content UI.
+- Preserve file upload behavior.
+- Preserve validation behavior.
+- Preserve hierarchy mapping.
+- Preserve sample templates.
+- Preserve mock import simulation.
+
+### Shared Mock Data
+
+If the Import Content page already creates mock import-history entries, reuse that state.
+
+If not, use a dedicated Import History mock dataset.
+
+### Important
+
+Do not claim that simulated imports were persisted unless they are actually available in shared client-side state.
+
+---
+
+## 31. Suggested TypeScript Models
+
+Reuse existing project types where possible.
+
+### Import Content Type
+
+```typescript
+type ImportContentType =
+  | "lessons"
+  | "practice_questions"
+  | "interview_questions";
+```
+
+### Import Status
+
+```typescript
+type ImportStatus =
+  | "completed"
+  | "partially_completed"
+  | "failed"
+  | "in_progress";
+```
+
+### Import History Record
+
+```typescript
+interface ImportHistoryRecord {
+  id: string;
+
+  fileName: string;
+  fileType: "csv" | "xlsx" | "json";
+  fileSizeBytes: number;
+
+  contentType: ImportContentType;
+  status: ImportStatus;
+
+  totalRecords: number;
+  importedRecords: number;
+  failedRecords: number;
+  skippedRecords: number;
+  pendingRecords: number;
+
+  warningCount?: number;
+
+  importedBy: string;
+
+  startedAt: string;
+  completedAt?: string;
+
+  errors?: string[];
+  warnings?: string[];
+}
+```
+
+### Validation Rules
+
+- All record counts must be nonnegative.
+- Imported + Failed + Skipped + Pending must not exceed Total.
+- Completed records must not have pending records.
+- In Progress records may have pending records.
+- Failed records must not be mislabeled Completed.
+- Use valid ISO timestamps.
+
+---
+
+## 32. State Management
+
+Use the existing Admin state-management approach.
+
+### Suggested State
+
+- Search Query.
+- Selected Content Type.
+- Selected Status.
+- Selected Date Range.
+- Sort Field.
+- Sort Direction.
+- Current Page.
+- Page Size.
+- Selected Import IDs.
+- Open Action Menu.
+- Selected Details Record.
+- Details Modal State.
+
+### Requirements
+
+- Avoid duplicate derived state.
+- Calculate filtered records consistently.
+- Calculate statistics from the correct dataset.
+- Keep details modal independent of pagination.
+- Avoid unnecessary global state changes.
+
+---
+
+## 33. Responsive Design
+
+Support:
+
+- Desktop: 1440px+.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 375px and 430px.
+
+### Desktop
+
+- Five statistics cards.
+- Two-column main content.
+- Full table.
+- Right-side overview and guide.
+
+### Tablet
+
+- Statistics cards wrap.
+- Filters wrap.
+- Table scrolls horizontally.
+- Right panels stack when needed.
+
+### Mobile
+
+- Existing mobile Admin Sidebar behavior.
+- Statistics cards stack or use two columns.
+- Full-width search.
+- Stacked filters.
+- Horizontal table scrolling.
+- Accessible pagination.
+- Chart and guide below table.
+
+### Important
+
+Avoid page-level horizontal overflow.
+
+Do not shrink text excessively.
+
+---
+
+## 34. Light and Dark Theme
+
+Reuse existing theme tokens.
+
+### Requirements
+
+- Support Light/Dark mode.
+- Use existing theme variables.
+- Do not create a separate theme system.
+- Maintain readable table rows.
+- Maintain status badge contrast.
+- Maintain chart readability.
+- Preserve existing theme toggle.
+- Use screenshot as Light Theme reference.
+
+---
+
+## 35. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible search label.
+- Accessible filter labels.
+- Keyboard-operable dropdowns.
+- Accessible table semantics.
+- Accessible row selection.
+- Accessible action menus.
+- Accessible details dialog.
+- Escape-key dialog closing.
+- Visible focus indicators.
+- Sufficient color contrast.
+- Text labels alongside status colors.
+
+---
+
+## 36. Component Reuse
+
+Prefer existing shared components.
+
+Suggested responsibilities:
+
+- AdminPageHeader.
+- AdminStatCard.
+- AdminSearchInput.
+- AdminFilterSelect.
+- AdminDataTable.
+- ImportStatusBadge.
+- ImportContentTypeBadge.
+- AdminPagination.
+- ImportOverviewChart.
+- ImportDetailsDialog.
+- EmptyState.
+
+These are suggested responsibilities, not mandatory file names.
+
+### Requirements
+
+- Reuse existing components before creating new ones.
+- Avoid duplicate filtering logic.
+- Avoid duplicate pagination logic.
+- Avoid unnecessary dependencies.
+- Use stable React keys.
+- Keep components maintainable.
+
+---
+
+## 37. UI-First Scope Restrictions
+
+### Allowed
+
+- Mock import-history records.
+- Summary statistics.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Row selection.
+- Import details modal.
+- Mock row actions.
+- Donut chart.
+- Status guide.
+- New Import navigation.
+- Responsive design.
+- Light/Dark theme.
+
+### Not Allowed
+
+- Backend APIs.
+- Database queries.
+- Real import execution.
+- Real retry processing.
+- Permanent history deletion.
+- File storage.
+- Real analytics.
+- Authentication changes.
+- Learner-facing modifications.
+- Review Queue implementation.
+- Review Details implementation.
+- Admin Settings implementation.
+
+---
+
+## 38. Functional Testing Checklist
+
+### Test 1 — Route
+
+Open `/admin/import/history`.
+
+Verify page loads.
+
+### Test 2 — Sidebar
+
+Verify Import Content is highlighted.
+
+### Test 3 — Breadcrumb
+
+Click Import Content.
+
+Verify navigation to `/admin/import`.
+
+### Test 4 — New Import
+
+Click New Import.
+
+Verify navigation to `/admin/import`.
+
+### Test 5 — Statistics
+
+Verify all five cards.
+
+### Test 6 — Statistics Consistency
+
+Verify status totals equal total imports.
+
+### Test 7 — Search by Filename
+
+Search `javascript`.
+
+Verify matching records.
+
+### Test 8 — Search by Import ID
+
+Search `IMP-0048`.
+
+Verify correct record.
+
+### Test 9 — Content Type Filter
+
+Select Practice Questions.
+
+Verify matching records.
+
+### Test 10 — Status Filter
+
+Select Failed.
+
+Verify failed imports.
+
+### Test 11 — Date Filter
+
+Select Last 30 Days.
+
+Verify timestamp-based filtering.
+
+### Test 12 — Combined Filters
+
+Apply multiple filters.
+
+Verify AND logic.
+
+### Test 13 — Clear Filters
+
+Verify reset.
+
+### Test 14 — Sorting
+
+Sort by Date & Time.
+
+Verify correct order.
+
+### Test 15 — Pagination
+
+Change page and page size.
+
+Verify records.
+
+### Test 16 — Row Selection
+
+Select individual and multiple rows.
+
+### Test 17 — View Details
+
+Open details for two different records.
+
+Verify correct data.
+
+### Test 18 — More Actions
+
+Verify menu behavior.
+
+### Test 19 — Chart
+
+Verify donut chart totals and percentages.
+
+### Test 20 — Status Guide
+
+Verify all four status descriptions.
+
+### Test 21 — Empty State
+
+Search for nonexistent filename.
+
+Verify empty state.
+
+### Test 22 — Responsive
+
+Test desktop, tablet and mobile.
+
+### Test 23 — Theme
+
+Verify Light/Dark mode.
+
+### Test 24 — Existing Import Page
+
+Verify `/admin/import` remains unchanged.
+
+### Test 25 — Existing Admin Pages
+
+Verify all completed Admin pages remain unchanged.
+
+### Test 26 — Learner Application
+
+Verify learner-facing routes remain unchanged.
+
+---
+
+## 39. Final Verification
+
+Before completing, confirm:
+
+- `/admin/import/history` works.
+- Import Content sidebar remains highlighted.
+- Breadcrumb works.
+- New Import navigation works.
+- Five summary cards render.
+- Statistics are consistent.
+- Search works.
+- Content Type filter works.
+- Status filter works.
+- Date Range filter works.
+- Clear Filters works.
+- Sorting works.
+- Pagination works.
+- Row selection works.
+- View Details works.
+- More Actions menu works.
+- Donut chart works.
+- Chart percentages are accurate.
+- Status Guide renders.
+- Empty states work.
+- Responsive design works.
+- Light/Dark theme works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- Import Content page remains unchanged.
+- Existing Admin pages remain unchanged.
+- Learner-facing application remains unchanged.
+
+### Final Output Required
+
+After implementation, provide:
+
+1. Implementation summary.
+2. Created files.
+3. Modified files.
+4. Confirmation of statistics and chart.
+5. Confirmation of search and filters.
+6. Confirmation of sorting and pagination.
+7. Confirmation of View Details.
+8. Confirmation of row actions.
+9. Confirmation of New Import navigation.
+10. Confirmation that existing Admin pages remain unchanged.
+11. Any limitations or pending functionality.
+
+**Implement ONLY Page 22 — Import History at `/admin/import/history`. Do not implement Review Queue, Review Details or Admin Settings in this task.**

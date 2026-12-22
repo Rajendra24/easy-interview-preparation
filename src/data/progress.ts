@@ -1,4 +1,11 @@
 import {DASHBOARD_MOCK_DATA} from '@/data/dashboard';
+import {
+  DEFAULT_LEARN_USER_CONTEXT,
+  LEARN_CATEGORIES,
+  LEARN_MOCK_DATA,
+  LEARN_PATH_CATALOG,
+  LEARN_SUBCATEGORIES,
+} from '@/data/learn';
 import {APP_SIDEBAR_NAV_ITEMS} from '@/data/navigation';
 import type {
   AchievementItem,
@@ -231,6 +238,12 @@ export const PROGRESS_MOCK_DATA: ProgressPageData = {
   },
   navigation: APP_SIDEBAR_NAV_ITEMS,
   notifications: DASHBOARD_MOCK_DATA.notifications,
+  categoriesMaster: LEARN_CATEGORIES,
+  subcategoriesMaster: LEARN_SUBCATEGORIES,
+  learningPaths: LEARN_PATH_CATALOG,
+  subjectCatalog: LEARN_MOCK_DATA.subjectCatalog ?? {},
+  userContext: DEFAULT_LEARN_USER_CONTEXT,
+  defaultLanguage: 'english',
   bannerTitle: 'Your Learning Journey',
   bannerSubtitle:
     'See your overall progress, performance insights, and stay on track to crack your next interview.',

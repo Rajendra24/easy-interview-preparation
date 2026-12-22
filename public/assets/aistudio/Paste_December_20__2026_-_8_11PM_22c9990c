@@ -1,0 +1,1432 @@
+# Task: Update Existing Progress & Performance Page UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are developing **Easy Interview Preparation**, a Next.js and TypeScript application for personalized learning, practice tests, interview preparation, quick revision and progress tracking.
+
+The application already has an implemented User App and Admin Panel.
+
+We have recently updated these existing User App routes:
+
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+
+These pages now support the finalized Admin content hierarchy:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic → Learning / Practice / Interview Content**
+
+### Current Task
+
+**UPDATE ONLY the existing Progress & Performance main page.**
+
+**Existing Route:** `/progress`
+
+**Task Type:** Existing UI Update / Enhancement
+
+**Reference Image:** Attach the latest approved Progress & Performance UI screenshot.
+
+### Primary Objective
+
+Update the existing `/progress` page to match the attached approved screenshot, introduce the existing shared Learning Context component and display context-aware progress and performance information.
+
+### Strict Scope
+
+- Update only `/progress`.
+- Reuse existing Learning Context functionality.
+- Preserve all existing Progress & Performance sections.
+- Make displayed metrics respond to the selected Learning Path and Subject.
+- Use existing mock data and state architecture.
+- Preserve existing theme and reusable components.
+- Do not redesign any other route.
+
+---
+
+## 2. Mandatory First Step — Inspect Existing Code
+
+Before making changes, inspect:
+
+1. Existing `/progress` route.
+2. Existing Progress & Performance page component.
+3. Existing authenticated application layout.
+4. Existing Sidebar and Header.
+5. Existing progress summary cards.
+6. Existing Overall Progress component.
+7. Existing Performance Trend chart.
+8. Existing Topic-wise Performance component.
+9. Existing Recent Test Performance component.
+10. Existing Achievements component.
+11. Existing Next Goal component.
+12. Existing View Test History navigation.
+13. Existing shared Learning Context implementation.
+14. Learning Context integration in `/learn`.
+15. Learning Context integration in `/practice`.
+16. Learning Context integration in `/interview`.
+17. Learning Context integration in `/revision`.
+18. Existing Category and Subcategory mappings.
+19. Existing Learning Path–Subject relationships.
+20. Existing Topic and Section data.
+21. Existing user enrollments.
+22. Existing learning progress data.
+23. Existing practice test attempts.
+24. Existing interview performance records.
+25. Existing revision progress records.
+26. Existing mock data files.
+27. Existing chart library and chart components.
+28. Existing theme tokens.
+29. Existing design system.
+30. Existing responsive breakpoints.
+
+### Important
+
+Inspect the actual project structure before implementation.
+
+Do not assume file paths or component names.
+
+Reuse existing code wherever possible.
+
+---
+
+## 3. Strict Route Protection
+
+### Route to Update
+
+`/progress`
+
+### Routes That Must Remain Unchanged
+
+- `/dashboard`
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+- `/profile`
+- `/settings`
+
+### Existing Inner Screens
+
+Do not redesign or modify:
+
+- Test History & Performance.
+- Practice Test Setup.
+- Practice Test Session.
+- Practice Test Result.
+- Interview Setup.
+- Interview Session.
+- Interview Result.
+- Weak Area Practice.
+- Topic Quick Revision.
+
+### Strict Rules
+
+- Do not create `/progress-new`.
+- Do not create `/progress-v2`.
+- Do not create duplicate Progress pages.
+- Do not rename existing routes.
+- Do not remove existing navigation.
+- Do not change authentication.
+- Do not modify Admin Panel routes.
+- Do not modify unrelated components.
+
+### Important
+
+If a shared component is reused, avoid changes that alter its behavior on other pages.
+
+---
+
+## 4. Strict Theme and Design System Rules
+
+The project already has a finalized design system.
+
+All changes must use the existing theme architecture.
+
+### Reuse Existing
+
+- Theme provider.
+- Semantic color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border-radius tokens.
+- Shadow tokens.
+- Responsive breakpoints.
+- Layout components.
+- Card components.
+- Button components.
+- Select components.
+- Badge components.
+- Progress components.
+- Chart components.
+- Icons.
+- Light/Dark theme support.
+
+### Strictly Avoid
+
+- Hardcoded HEX colors.
+- Hardcoded RGB/HSL values.
+- Arbitrary font sizes.
+- New font families.
+- Inline styling.
+- Arbitrary margins and padding.
+- Duplicate theme variables.
+- New UI libraries.
+- Unnecessary dependencies.
+- Duplicate shared components.
+
+### Styling Priority
+
+1. Existing reusable components.
+2. Existing component variants.
+3. Existing theme tokens.
+4. Existing design-system utility classes.
+5. Minimal scoped styling only if necessary.
+
+### Important
+
+The screenshot is a visual reference.
+
+Do not manually copy colors, spacing or font values from the screenshot.
+
+---
+
+## 5. Preserve Existing Application Layout
+
+The authenticated User App already has a shared layout.
+
+### Sidebar
+
+Preserve the existing navigation:
+
+- Dashboard.
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+- Progress & Performance.
+- User Profile.
+- Settings.
+
+### Header
+
+Preserve:
+
+- Application branding.
+- Global search.
+- Theme switch.
+- Notification control.
+- User profile menu.
+- Existing responsive behavior.
+
+### Active Navigation
+
+Highlight **Progress** using the existing Sidebar active-state styling.
+
+### Important
+
+Do not redesign Sidebar or Header.
+
+---
+
+## 6. Updated Main Page Structure
+
+Follow the attached approved screenshot.
+
+The `/progress` page should contain:
+
+1. Breadcrumb and Page Header.
+2. View Test History button.
+3. Your Learning Context.
+4. Your Learning Journey banner.
+5. Five Progress Summary Cards.
+6. Overall Progress.
+7. Performance Trend.
+8. Achievements.
+9. Topic-wise Performance.
+10. Recent Test Performance.
+11. Next Goal.
+
+### Important
+
+Preserve the original layout and components.
+
+The shared Learning Context is the primary new UI addition.
+
+Do not replace the existing dashboard with a completely new design.
+
+---
+
+## 7. Page Header
+
+### Breadcrumb
+
+`Dashboard / Progress & Performance`
+
+### Page Title
+
+**Progress & Performance**
+
+### Description
+
+`Track your learning, practice, and interview preparation progress in one place.`
+
+### Header Action
+
+**View Test History**
+
+### Requirements
+
+- Reuse existing Breadcrumb component.
+- Reuse existing Page Header.
+- Reuse existing heading typography.
+- Reuse existing Button component.
+- Preserve current navigation behavior.
+- Maintain responsive alignment.
+
+---
+
+## 8. View Test History Button
+
+Preserve the existing View Test History button.
+
+### Requirements
+
+- Use the existing route destination.
+- Preserve the existing navigation.
+- Do not create a new Test History route.
+- Do not modify the Test History page UI.
+- Preserve the active Learning Path and Subject context through existing shared state or existing navigation conventions.
+
+### Important
+
+Do not introduce a duplicate Test History implementation.
+
+---
+
+## 9. Your Learning Context — New Section
+
+Add the shared Learning Context section shown in the reference screenshot.
+
+### Section Heading
+
+**Your Learning Context**
+
+### Display
+
+- Category.
+- Subcategory.
+- Learning Path.
+- Subject.
+- Explore Paths action.
+
+### Example
+
+Category:
+
+Working Professional.
+
+Subcategory:
+
+Software Development.
+
+Learning Path:
+
+Frontend Development.
+
+Subject:
+
+JavaScript.
+
+### Important
+
+The screenshot contains illustrative mock content.
+
+Use valid Category/Subcategory/Learning Path/Subject relationships from the existing project data, not inconsistent placeholder combinations.
+
+---
+
+## 10. Reuse Existing Learning Context Component
+
+The same Learning Context functionality already exists on:
+
+- `/learn`
+- `/practice`
+- `/interview`
+- `/revision`
+
+### Mandatory Requirements
+
+- Reuse the existing shared component.
+- Reuse existing state management.
+- Reuse existing Learning Path selection.
+- Reuse existing Subject selection.
+- Reuse existing Category/Subcategory display.
+- Reuse existing Explore Paths behavior.
+- Reuse existing mock data.
+
+### Strictly Avoid
+
+- Creating a new independent selector.
+- Creating duplicate Learning Path datasets.
+- Creating duplicate Subject datasets.
+- Creating separate local-only Learning Context state.
+- Creating inconsistent selection behavior.
+
+---
+
+## 11. Category and Subcategory
+
+Category and Subcategory are captured during signup/onboarding.
+
+### Requirements
+
+- Read existing user-profile data.
+- Display the user's saved Category.
+- Display the user's saved Subcategory.
+- Use existing Admin hierarchy mappings.
+- Do not require repeated onboarding.
+- Do not introduce unnecessary dropdowns.
+
+### Important
+
+Category and Subcategory personalize recommendations.
+
+They must not restrict access to other Learning Paths.
+
+---
+
+## 12. Learning Path Selector
+
+### Label
+
+**Learning Path**
+
+### Example
+
+Frontend Development.
+
+### Requirements
+
+- Show the active Learning Path.
+- Show available enrolled Learning Paths.
+- Allow switching between valid Learning Paths.
+- Update the Subject selector.
+- Update the progress summary.
+- Update charts.
+- Update topic performance.
+- Update recent test data.
+- Update the Next Goal.
+
+### Important
+
+Switching Learning Paths must not delete previous progress.
+
+---
+
+## 13. Subject Selector
+
+### Label
+
+**Subject**
+
+### Example
+
+JavaScript.
+
+### Requirements
+
+- Show Subjects mapped to the selected Learning Path.
+- Reuse the existing Subject Master.
+- Allow switching between valid Subjects.
+- Update all relevant metrics.
+- Update Topic-wise Performance.
+- Update Recent Test Performance.
+- Update charts.
+- Update Next Goal.
+
+### Important
+
+Do not hardcode JavaScript as the only Subject.
+
+---
+
+## 14. Explore Paths Action
+
+### Button
+
+**Explore Paths**
+
+### Requirements
+
+- Reuse the existing Explore Paths behavior.
+- Reuse the existing Button component.
+- Preserve current context.
+- Allow users to explore other categories.
+- Do not automatically enroll users.
+- Do not create a new route unless already supported.
+
+---
+
+## 15. Shared Context Synchronization
+
+The active Learning Context must remain consistent with:
+
+- Learn.
+- Practice Tests.
+- Interview Preparation.
+- Quick Revision & Weak Areas.
+
+### Example
+
+If the user selects:
+
+Frontend Development → JavaScript
+
+on `/learn`, the `/progress` page should use the same active context by default.
+
+### Requirements
+
+- Reuse shared state.
+- Use stable IDs.
+- Avoid stale selections.
+- Avoid duplicate state.
+- Preserve historical records.
+
+---
+
+## 16. Progress Data Scope
+
+The selected context controls the displayed progress.
+
+### Subject Scope
+
+When a Subject is selected, display metrics relevant to that Subject in the active Learning Path.
+
+### Learning Path Scope
+
+If the existing shared selector supports an All Subjects selection, aggregate data across valid Subjects mapped to that Learning Path.
+
+### Important
+
+Do not introduce an All Subjects option if the existing shared selector does not support it.
+
+Do not display unrelated Learning Path data.
+
+---
+
+## 17. Your Learning Journey Banner
+
+Preserve the existing banner.
+
+### Heading
+
+**Your Learning Journey**
+
+### Description
+
+`See your overall progress, performance insights, and stay on track to crack your next interview.`
+
+### Highlights
+
+- Track Progress.
+- Analyze Performance.
+- Improve Continuously.
+
+### Requirements
+
+- Reuse existing banner component.
+- Preserve icons.
+- Preserve existing visual hierarchy.
+- Preserve responsive layout.
+- Match the reference screenshot.
+
+### Important
+
+Do not create a new banner component if one already exists.
+
+---
+
+## 18. Five Summary Cards
+
+Preserve all five existing cards.
+
+### Card 1 — Topics
+
+Display:
+
+- Total Topics.
+- Completed Topics.
+
+### Card 2 — Practice Tests
+
+Display:
+
+- Relevant Practice Tests.
+- Completed Tests.
+
+### Card 3 — Questions Practiced
+
+Display:
+
+- Questions Practiced.
+- Correct Answers.
+
+### Card 4 — Overall Score
+
+Display:
+
+- Overall Score percentage.
+- Progress indicator.
+
+### Card 5 — Learning Progress
+
+Display:
+
+- Learning Progress percentage.
+- Progress indicator.
+
+### Requirements
+
+- Preserve existing card layout.
+- Preserve existing icons.
+- Preserve existing colors through theme tokens.
+- Preserve existing badges.
+- Preserve existing progress indicators.
+- Make all values context-aware.
+
+---
+
+## 19. Topics Summary Calculation
+
+### Requirements
+
+- Count valid Topics in the selected Subject/context.
+- Use existing Section/Topic mappings.
+- Count completed Topics using existing learning-completion records.
+- Avoid duplicate Topics.
+- Preserve existing completion rules.
+
+### Example
+
+10 Topics.
+
+8 Completed.
+
+### Important
+
+Opening a Topic does not automatically mean it is completed.
+
+---
+
+## 20. Practice Tests Summary Calculation
+
+### Requirements
+
+- Use existing Practice Test records.
+- Use relevant test attempts.
+- Preserve existing distinction between available tests, attempted tests and completed tests.
+- Filter by selected Learning Path and Subject.
+- Avoid duplicate counting.
+- Preserve existing test-completion logic.
+
+### Important
+
+Do not treat every test attempt as a unique available test.
+
+---
+
+## 21. Questions Practiced Calculation
+
+### Requirements
+
+- Use existing practice attempt data.
+- Count answered questions according to the existing metric definition.
+- Count correct answers separately.
+- Avoid counting unanswered questions as practiced.
+- Preserve existing attempt-history behavior.
+
+### Important
+
+Do not hardcode 120 Questions Practiced or 90 Correct.
+
+These are illustrative values.
+
+---
+
+## 22. Overall Score Calculation
+
+### Requirements
+
+- Reuse the existing Overall Score definition.
+- Use relevant completed attempts.
+- Respect existing scoring rules.
+- Handle zero attempts.
+- Keep percentage within valid bounds.
+- Preserve existing score formatting.
+
+### Important
+
+Do not invent a new formula if the project already defines Overall Score.
+
+Do not arbitrarily average unrelated learning, practice and interview metrics.
+
+---
+
+## 23. Learning Progress Calculation
+
+### Requirements
+
+- Use existing learning-completion logic.
+- Use selected Learning Path and Subject.
+- Use valid completed Topic records.
+- Avoid duplicate Topic counting.
+- Preserve existing progress calculation.
+
+### Example Formula
+
+`(Completed Topics / Total Eligible Topics) × 100`
+
+### Important
+
+Reuse the existing calculation if already implemented.
+
+Do not confuse Learning Progress with test accuracy.
+
+---
+
+## 24. Overall Progress Panel
+
+Preserve the existing Overall Progress panel.
+
+### Existing Elements
+
+- Circular progress indicator.
+- Completion percentage.
+- Topics Completed.
+- Tests Completed.
+- Questions Practiced.
+- Overall Score.
+
+### Requirements
+
+- Reuse existing circular progress component.
+- Reuse existing list layout.
+- Reuse existing icons.
+- Use context-aware data.
+- Keep displayed values consistent with summary cards.
+
+### Important
+
+Do not calculate a separate contradictory completion percentage.
+
+---
+
+## 25. Performance Trend
+
+Preserve the existing Performance Trend chart.
+
+### Existing Elements
+
+- Line chart.
+- Week labels.
+- Percentage axis.
+- Time-range selector.
+- Chart tooltip.
+- Selected data-point information.
+
+### Requirements
+
+- Reuse existing chart component.
+- Reuse existing chart library.
+- Reuse existing time-range selector.
+- Filter records by selected Learning Path and Subject.
+- Use actual mock attempt dates.
+- Calculate data points consistently.
+- Preserve existing chart styling.
+
+### Important
+
+Do not replace the existing chart library.
+
+---
+
+## 26. Performance Trend Data Rules
+
+### Requirements
+
+- Use completed and scored attempts.
+- Group attempts according to the selected time range.
+- Apply existing aggregation logic.
+- Preserve chronological order.
+- Handle periods without attempts.
+- Avoid fabricated trend data.
+- Avoid treating missing data as a zero score unless the existing chart explicitly requires it.
+
+### Important
+
+If no attempts exist, show the existing empty-chart state.
+
+---
+
+## 27. Achievements Panel
+
+Preserve the existing Achievements section.
+
+### Example Achievements
+
+- First Topic Completed.
+- 5 Tests Completed.
+- 70% Learning Progress.
+
+### Requirements
+
+- Reuse existing achievement cards.
+- Reuse existing icons.
+- Preserve existing earned-state styling.
+- Preserve existing achievement rules.
+- Do not reset achievements when switching Subjects.
+
+### Important
+
+Achievements may be global or context-specific depending on the existing achievement definition.
+
+Do not force all achievements to become Subject-specific.
+
+---
+
+## 28. Topic-wise Performance
+
+Preserve the existing Topic-wise Performance panel.
+
+### Example Topics
+
+- JavaScript Basics.
+- Functions & Scope.
+- Objects & Arrays.
+- Async JavaScript.
+- DOM & Events.
+
+### Each Row
+
+- Topic icon.
+- Topic name.
+- Performance percentage.
+- Progress bar.
+
+### Requirements
+
+- Reuse existing topic-row component.
+- Use Topics mapped to the selected Subject.
+- Use relevant assessment performance.
+- Preserve existing sorting and display behavior.
+- Avoid unrelated Topics.
+- Avoid hardcoded JavaScript-only data.
+
+---
+
+## 29. Topic Performance Calculation
+
+### Requirements
+
+- Use relevant question-level attempt data.
+- Map questions to Topic IDs.
+- Calculate Topic-level performance consistently.
+- Respect existing score definitions.
+- Avoid double counting.
+- Handle insufficient assessment data.
+
+### Important
+
+Learning completion and Topic Performance are different.
+
+A completed Topic may still have low assessment performance.
+
+---
+
+## 30. Topic-wise Performance — View All
+
+### Action
+
+**View All**
+
+### Requirements
+
+- Preserve existing navigation.
+- Use the existing destination.
+- Preserve active Learning Context.
+- Do not create a duplicate performance page.
+- Do not redesign the destination.
+
+---
+
+## 31. Recent Test Performance
+
+Preserve the existing Recent Test Performance panel.
+
+### Each Item
+
+- Test title.
+- Attempt date.
+- Score.
+- Navigation action.
+
+### Requirements
+
+- Reuse existing test-list component.
+- Filter by selected context.
+- Sort by most recent attempt.
+- Preserve score formatting.
+- Preserve existing navigation.
+- Use valid attempt IDs.
+
+### Important
+
+Do not show tests from unrelated Subjects.
+
+---
+
+## 32. Recent Test Performance — View All Tests
+
+### Action
+
+**View All Tests**
+
+### Requirements
+
+- Preserve the existing destination.
+- Preserve active Learning Context.
+- Do not create a new Test History page.
+- Do not redesign Test History.
+- Keep existing navigation functional.
+
+---
+
+## 33. Next Goal Panel
+
+Preserve the existing Next Goal panel.
+
+### Example
+
+**Complete remaining 2 topics**
+
+Progress:
+
+8 of 10 Topics.
+
+### Requirements
+
+- Reuse existing Goal component.
+- Use selected Subject progress.
+- Identify remaining eligible Topics.
+- Calculate progress consistently.
+- Preserve the Continue Learning action.
+
+### Important
+
+Do not hardcode JavaScript or the remaining Topic count.
+
+---
+
+## 34. Continue Learning Action
+
+### Button
+
+**Continue Learning**
+
+### Requirements
+
+- Reuse existing Button component.
+- Reuse existing Learn navigation.
+- Preserve active Learning Path.
+- Preserve selected Subject.
+- Resume the relevant incomplete Topic when supported.
+- Avoid unrelated Subject navigation.
+
+### Important
+
+Do not create a new learning route.
+
+---
+
+## 35. Context-Specific Data Mapping
+
+The finalized hierarchy is:
+
+Category → Subcategory → Learning Path → Subject → Section → Topic.
+
+### Requirements
+
+- Use stable Category IDs.
+- Use stable Subcategory IDs.
+- Use stable Learning Path IDs.
+- Use stable Subject IDs.
+- Use existing Learning Path–Subject mappings.
+- Use existing Section/Topic relationships.
+- Preserve user enrollment context.
+- Preserve historical attempts.
+
+### Important
+
+Subjects are reusable master records.
+
+Do not duplicate Subject data for each Learning Path.
+
+---
+
+## 36. Shared Subjects Across Learning Paths
+
+A Subject may be available in multiple Learning Paths.
+
+### Example
+
+JavaScript may appear in:
+
+- Frontend Development.
+- Full Stack Development.
+- Web Development.
+
+### Requirements
+
+- Reuse the Subject Master.
+- Preserve stable Subject IDs.
+- Respect Learning Path context.
+- Avoid duplicating progress records.
+- Keep historical attempt context.
+- Reuse shared Topic completion where appropriate.
+
+### Important
+
+Do not incorrectly merge Learning Path-specific assessment attempts.
+
+---
+
+## 37. Initial Page Loading
+
+When `/progress` loads:
+
+### Priority 1
+
+Use the existing active shared Learning Context.
+
+### Priority 2
+
+Use an enrolled Learning Path.
+
+### Priority 3
+
+Use recommended context based on signup Category/Subcategory.
+
+### Priority 4
+
+Show an appropriate empty state.
+
+### Requirements
+
+- Avoid undefined selectors.
+- Avoid stale Subject selections.
+- Avoid automatically enrolling users.
+- Avoid misleading statistics.
+
+---
+
+## 38. Empty States
+
+Handle:
+
+### No Learning Path
+
+`Choose a Learning Path to view your progress.`
+
+### No Subjects
+
+`No subjects are available for this Learning Path.`
+
+### No Learning Progress
+
+`Start learning to track your progress.`
+
+### No Test Attempts
+
+`Complete a Practice Test to see your performance.`
+
+### No Topic Performance
+
+`Practice topic questions to unlock performance insights.`
+
+### No Recent Tests
+
+`Your recent tests will appear here.`
+
+### No Next Goal
+
+Display an appropriate completed or unavailable state.
+
+### Requirements
+
+- Reuse existing empty-state components.
+- Preserve the dashboard structure.
+- Provide relevant recovery actions.
+- Avoid fabricated values.
+
+---
+
+## 39. Mock Data Architecture
+
+This remains a UI-first implementation.
+
+### Reuse Existing Data
+
+- User profile.
+- User enrollments.
+- Categories.
+- Subcategories.
+- Learning Paths.
+- Subject Master.
+- Learning Path–Subject mappings.
+- Sections.
+- Topics.
+- Learning progress.
+- Practice Test records.
+- Practice Test attempts.
+- Interview results where relevant.
+- Revision progress where relevant.
+- Achievement records.
+- Existing chart data structures.
+
+### Important
+
+Do not create duplicate master datasets.
+
+Do not introduce backend integration.
+
+---
+
+## 40. State Management
+
+Reuse the existing application state-management approach.
+
+### Required State
+
+- Active Learning Path.
+- Selected Subject.
+- Context-filtered progress.
+- Topic completion.
+- Test completion.
+- Questions practiced.
+- Overall Score.
+- Learning Progress.
+- Performance Trend.
+- Topic Performance.
+- Recent Tests.
+- Next Goal.
+
+### Requirements
+
+- Reuse shared context.
+- Use stable IDs.
+- Avoid unnecessary global state.
+- Avoid duplicated derived state.
+- Avoid stale calculations.
+- Preserve existing history.
+
+---
+
+## 41. Component Reuse
+
+Reuse existing components wherever possible.
+
+### Existing Component Responsibilities
+
+- Page Header.
+- Learning Context.
+- Learning Journey Banner.
+- Summary Cards.
+- Overall Progress.
+- Performance Trend.
+- Achievements.
+- Topic-wise Performance.
+- Recent Test Performance.
+- Next Goal.
+
+### Important
+
+Do not create new components when equivalent reusable components already exist.
+
+Follow existing folder structure and naming conventions.
+
+---
+
+## 42. Desktop Layout
+
+Follow the attached approved screenshot.
+
+### Requirements
+
+- Preserve Sidebar.
+- Preserve Header.
+- Preserve page title and View Test History.
+- Place Learning Context near the top.
+- Preserve Learning Journey banner.
+- Preserve five summary cards.
+- Preserve Overall Progress.
+- Preserve Performance Trend.
+- Preserve Achievements.
+- Preserve Topic-wise Performance.
+- Preserve Recent Test Performance.
+- Preserve Next Goal.
+
+### Important
+
+Use existing spacing and layout tokens.
+
+---
+
+## 43. Tablet Layout
+
+### Requirements
+
+- Preserve existing tablet navigation.
+- Allow Learning Context fields to wrap.
+- Adapt summary cards.
+- Adapt chart widths.
+- Preserve chart readability.
+- Stack supporting panels when needed.
+- Avoid horizontal overflow.
+
+### Important
+
+Reuse existing responsive breakpoints.
+
+---
+
+## 44. Mobile Layout
+
+### Requirements
+
+- Preserve existing mobile navigation.
+- Stack Learning Context fields.
+- Keep Learning Path selector accessible.
+- Keep Subject selector accessible.
+- Keep Explore Paths accessible.
+- Stack summary cards responsively.
+- Preserve readable charts.
+- Stack supporting panels.
+- Preserve all actions.
+- Avoid horizontal scrolling.
+
+### Important
+
+Do not create a separate mobile route.
+
+---
+
+## 45. Light and Dark Theme
+
+### Requirements
+
+- Reuse existing theme provider.
+- Reuse existing semantic colors.
+- Reuse existing card variants.
+- Reuse existing progress colors.
+- Reuse existing chart theme integration.
+- Preserve theme-switching behavior.
+- Ensure accessible contrast.
+
+### Important
+
+No hardcoded light-theme-only styles.
+
+---
+
+## 46. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Accessible selectors.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible chart labels.
+- Accessible progress values.
+- Correct button labels.
+- Sufficient contrast.
+- Responsive touch targets.
+
+### Important
+
+Preserve existing accessibility patterns.
+
+---
+
+## 47. Performance Requirements
+
+- Avoid unnecessary rerenders.
+- Reuse existing components.
+- Avoid duplicate datasets.
+- Avoid recalculating unrelated Subjects.
+- Preserve chart performance.
+- Keep context switching responsive.
+- Avoid unnecessary dependencies.
+- Use memoization only where justified.
+
+---
+
+## 48. Functional Testing Checklist
+
+### Route and Layout
+
+1. `/progress` loads successfully.
+2. Existing Sidebar remains unchanged.
+3. Existing Header remains unchanged.
+4. Progress menu is active.
+5. Breadcrumb displays correctly.
+6. View Test History button works.
+
+### Learning Context
+
+7. Category displays correctly.
+8. Subcategory displays correctly.
+9. Learning Path loads correctly.
+10. Subject loads correctly.
+11. Learning Path switching works.
+12. Subject switching works.
+13. Explore Paths works.
+14. Shared context remains synchronized.
+
+### Summary Cards
+
+15. Topics count updates.
+16. Completed Topics updates.
+17. Practice Tests count updates.
+18. Completed Tests updates.
+19. Questions Practiced updates.
+20. Correct Answers updates.
+21. Overall Score updates.
+22. Learning Progress updates.
+
+### Dashboard Panels
+
+23. Overall Progress updates.
+24. Performance Trend updates.
+25. Time-range selector works.
+26. Achievements remain functional.
+27. Topic-wise Performance updates.
+28. Topic View All works.
+29. Recent Test Performance updates.
+30. View All Tests works.
+31. Next Goal updates.
+32. Continue Learning works.
+
+### Data Accuracy
+
+33. Only relevant Subject data is displayed.
+34. Learning Path mapping is correct.
+35. Shared Subjects are handled correctly.
+36. No duplicate Topic counting.
+37. No duplicate attempt counting.
+38. Empty states work.
+39. Historical progress is preserved.
+40. Percentages remain consistent.
+
+### Responsive and Theme
+
+41. Desktop layout works.
+42. Tablet layout works.
+43. Mobile layout works.
+44. Light theme works.
+45. Dark theme works.
+46. Keyboard accessibility works.
+47. No horizontal overflow.
+
+### Regression
+
+48. `/learn` remains unchanged.
+49. `/practice` remains unchanged.
+50. `/interview` remains unchanged.
+51. `/revision` remains unchanged.
+52. Existing Test History page remains unchanged.
+53. Existing test-result pages remain unchanged.
+54. Existing interview-result pages remain unchanged.
+55. Admin Panel remains unchanged.
+56. No TypeScript errors.
+57. Application builds successfully.
+
+---
+
+## 49. Final Verification
+
+Before completing, confirm:
+
+- Existing `/progress` route updated.
+- No duplicate Progress page created.
+- Attached screenshot followed.
+- Existing design system reused.
+- Existing theme tokens reused.
+- No hardcoded styling introduced.
+- Shared Learning Context reused.
+- Category/Subcategory display works.
+- Learning Path switching works.
+- Subject switching works.
+- Learning Journey banner preserved.
+- All five summary cards preserved.
+- Overall Progress preserved.
+- Performance Trend preserved.
+- Achievements preserved.
+- Topic-wise Performance preserved.
+- Recent Test Performance preserved.
+- Next Goal preserved.
+- Existing View Test History navigation preserved.
+- Context-aware calculations work.
+- Existing mock data reused.
+- Empty states work.
+- Responsive layout works.
+- Light/Dark theme works.
+- No backend/database integration introduced.
+- No unrelated routes modified.
+
+---
+
+## 50. Final Output Required
+
+After implementation, provide:
+
+1. Summary of `/progress` changes.
+2. Files modified.
+3. New files created, if any.
+4. Existing components reused.
+5. Shared Learning Context integration.
+6. Learning Path switching behavior.
+7. Subject switching behavior.
+8. Summary card calculation logic.
+9. Overall Progress calculation logic.
+10. Performance Trend data mapping.
+11. Topic-wise Performance data mapping.
+12. Recent Test Performance filtering.
+13. Achievement behavior.
+14. Next Goal calculation.
+15. Existing Test History navigation confirmation.
+16. Responsive implementation summary.
+17. Light/Dark theme verification.
+18. Confirmation that existing design tokens were reused.
+19. Confirmation that no manual hardcoded styling was introduced.
+20. Confirmation that unrelated routes remain unchanged.
+21. Any future backend integration requirements.
+
+---
+
+## Final Instruction
+
+**UPDATE ONLY the existing `/progress` main page UI to match the attached approved Progress & Performance screenshot.**
+
+Preserve the existing Progress & Performance architecture, visual design, charts, summary cards, achievements, Topic-wise Performance, Recent Test Performance and Next Goal.
+
+Reuse the shared Learning Context already implemented on `/learn`, `/practice`, `/interview` and `/revision`.
+
+Support Category/Subcategory personalization, Learning Path switching, Subject selection and context-aware progress calculations.
+
+**Do not redesign or modify the existing Test History & Performance inner page.**
+
+Do not modify other User App routes or Admin Panel pages.
+
+Use the existing design system, theme tokens, reusable components, mock data and state-management architecture.
+
+Do not create duplicate routes, duplicate components, hardcoded styling, new UI libraries or backend/database integration.

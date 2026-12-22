@@ -58,7 +58,11 @@ export function evaluateQuestion(
   let isCorrect = false;
   let userAnswerDisplay = '';
 
-  if (question.type === 'mcq' || question.type === 'output') {
+  if (
+    question.type === 'mcq' ||
+    question.type === 'output' ||
+    question.type === 'true-false'
+  ) {
     const selected = typeof rawAnswer === 'string' ? rawAnswer : rawAnswer[0] ?? '';
     isCorrect = selected === question.correctOptionId;
     userAnswerDisplay = formatOptionSelection(question, selected ? [selected] : []);

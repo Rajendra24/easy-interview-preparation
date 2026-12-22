@@ -1,4 +1,11 @@
 import type {
+  LearnCategoryOption,
+  LearnPathOption,
+  LearnSubcategoryOption,
+  LearnSubjectOption,
+  LearnUserContext,
+} from '@/types/learn';
+import type {
   AppHeaderUser,
   AppNavItem,
   AppNotification,
@@ -6,6 +13,7 @@ import type {
 
 export type ProfileTabId =
   | 'overview'
+  | 'learning-profile'
   | 'edit-profile'
   | 'change-password'
   | 'preferences';
@@ -28,6 +36,8 @@ export interface ProfileDetails {
   preparationGoal: string;
   experience: string;
   joinedDate: string;
+  categoryId?: string;
+  subcategoryId?: string;
 }
 
 export interface ProfileTabOption {
@@ -63,7 +73,7 @@ export interface ProfileAchievementItem {
 export interface StudyPreferencesState {
   studyReminders: boolean;
   language: StudyLanguagePreference;
-  defaultSubject: 'javascript';
+  defaultSubject: string;
   questionLevel: StudyLevelPreference;
 }
 
@@ -93,4 +103,9 @@ export interface ProfilePageData {
   defaultPreferences: StudyPreferencesState;
   recentActivity: RecentActivityItem[];
   userTypeOptions: UserTypeOption[];
+  userContext?: LearnUserContext;
+  categoriesMaster?: LearnCategoryOption[];
+  subcategoriesMaster?: LearnSubcategoryOption[];
+  learningPaths?: LearnPathOption[];
+  subjectCatalog?: Record<string, LearnSubjectOption>;
 }

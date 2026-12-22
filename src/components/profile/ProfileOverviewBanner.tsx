@@ -1,17 +1,23 @@
 'use client';
 
-import {BookOpen, Calendar, Code2, Laptop, Pencil} from 'lucide-react';
+import {Calendar, ChevronRight, Layers, Pencil} from 'lucide-react';
 import type {ProfileDetails} from '@/types/profile';
 
 interface ProfileOverviewBannerProps {
   profile: ProfileDetails;
   onEditAvatar: () => void;
+  activePathName?: string;
+  onOpenLearningPaths?: () => void;
 }
 
 export function ProfileOverviewBanner({
   profile,
   onEditAvatar,
+  activePathName,
+  onOpenLearningPaths,
 }: ProfileOverviewBannerProps) {
+  const pathTitle = activePathName || 'No active path';
+
   return (
     <section
       aria-label="User profile overview"
@@ -57,25 +63,45 @@ export function ProfileOverviewBanner({
           </div>
         </div>
 
-        {/* Right: Subtle Theme-Token Workspace Motif */}
-        <div
-          aria-hidden="true"
-          className="hidden items-center gap-3 rounded-card-compact border border-brand/20 bg-surface/80 px-4 py-3 shadow-header md:flex"
-        >
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-control bg-brand-soft text-brand">
-            <Laptop className="h-6 w-6" strokeWidth={1.75} />
-          </span>
-          <div className="flex flex-col gap-0.5">
-            <span className="inline-flex items-center gap-1.5 type-caption font-semibold text-ink">
-              <Code2 className="h-3.5 w-3.5 text-brand" strokeWidth={2} />
-              <span>JavaScript Beginner</span>
+        {/* Right: Active Learning Path Summary */}
+        {onOpenLearningPaths ? (
+          <button
+            type="button"
+            onClick={onOpenLearningPaths}
+            aria-label={`Active Learning Path: ${pathTitle}. Open Learning Profile`}
+            className="hidden items-center gap-3 rounded-card-compact border border-brand/20 bg-surface/85 px-4 py-3 text-left shadow-header transition-colors duration-200 ease-out hover:border-brand/50 hover:bg-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:flex"
+          >
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
+              <Layers className="h-icon-md w-icon-md" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <span className="inline-flex items-center gap-1.5 type-caption text-ink-muted">
-              <BookOpen className="h-3.5 w-3.5 text-brand-secondary" strokeWidth={2} />
-              <span>Active Preparation Track</span>
+            <div className="min-w-0 flex flex-col gap-0.5">
+              <span className="truncate type-small font-semibold text-ink">
+                {pathTitle}
+              </span>
+              <span className="truncate type-caption text-ink-muted">
+                Active Learning Path
+              </span>
+            </div>
+            <ChevronRight className="h-icon-sm w-icon-sm shrink-0 text-ink-muted" strokeWidth={2} aria-hidden="true" />
+          </button>
+        ) : (
+          <div
+            aria-label={`Active Learning Path: ${pathTitle}`}
+            className="hidden items-center gap-3 rounded-card-compact border border-brand/20 bg-surface/85 px-4 py-3 shadow-header md:flex"
+          >
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
+              <Layers className="h-icon-md w-icon-md" strokeWidth={1.75} aria-hidden="true" />
             </span>
+            <div className="min-w-0 flex flex-col gap-0.5">
+              <span className="truncate type-small font-semibold text-ink">
+                {pathTitle}
+              </span>
+              <span className="truncate type-caption text-ink-muted">
+                Active Learning Path
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

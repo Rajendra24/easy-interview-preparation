@@ -1,0 +1,1402 @@
+# Task: Implement Admin Add Practice Question UI — Easy Interview Preparation
+
+## 1. Project Context
+
+We are building the **Easy Interview Preparation** application using Next.js, TypeScript and the existing project design system.
+
+The learner-facing application and Admin Panel exist within the same Next.js project.
+
+We are following the existing **Admin Panel UI-First Plan v1.1**.
+
+### Current Task
+
+Implement **Page 16 — Add Practice Question**.
+
+**Page Name:** Add Practice Question  
+**Image Reference:** `admin-practice-add`  
+**Route:** `/admin/questions/new`
+
+### Reference Materials
+
+1. Attached Add Practice Question UI screenshot — Primary visual reference.
+2. `docs/Admin/Easy_Interview_Preparation_Admin_Panel_UI_First_Plan_v1.1.docx` — Existing Admin planning document, if available.
+3. `/admin/questions` — Existing Practice Questions List.
+4. `/admin/lessons/new` — Existing Add Lesson form and hierarchy behavior.
+5. Existing Admin layout, components and design system.
+
+### Objective
+
+Create a professional, responsive and fully interactive **Add Practice Question** page using client-side mock data.
+
+The form must support five question types with appropriate answer-entry controls and validation.
+
+No backend implementation is required.
+
+---
+
+## 2. Strict Existing Application Protection
+
+The following 15 Admin pages have already been implemented:
+
+1. `/admin/login`
+2. `/admin`
+3. `/admin/categories`
+4. `/admin/categories/new`
+5. `/admin/categories/[categoryId]`
+6. `/admin/learning-paths`
+7. `/admin/learning-paths/new`
+8. `/admin/learning-paths/[pathId]`
+9. `/admin/subjects`
+10. `/admin/subjects/new`
+11. `/admin/subjects/[subjectId]`
+12. `/admin/lessons`
+13. `/admin/lessons/new`
+14. `/admin/lessons/[lessonId]`
+15. `/admin/questions`
+
+### Mandatory Rules
+
+- DO NOT rebuild the application.
+- DO NOT redesign completed pages.
+- DO NOT modify learner-facing pages.
+- DO NOT modify authentication or authorization.
+- DO NOT change the existing Admin Sidebar or Header.
+- DO NOT modify global CSS or theme configuration.
+- DO NOT introduce unnecessary dependencies.
+- DO NOT implement database or backend CRUD.
+- DO NOT modify existing Question List design.
+- Reuse existing components and design tokens.
+- Keep changes isolated to the Practice Questions module.
+- Modify shared mock data or navigation only when necessary.
+- Preserve Light/Dark mode and responsive behavior.
+
+### Allowed Changes
+
+- Create `/admin/questions/new`.
+- Create isolated Add Practice Question components.
+- Reuse or minimally extend existing Practice Question types and mock data.
+- Connect the existing Add Question button to this route.
+- Add minimal UI-only mock save behavior.
+
+---
+
+## 3. Content Hierarchy Architecture
+
+The application uses:
+
+**Category → Subcategory → Learning Path → Subject → Section → Topic**
+
+Each Practice Question must belong to a valid learning context.
+
+### Example
+
+Category: College Student  
+Subcategory: B.Tech  
+Learning Path: B.Tech CSE  
+Subject: Data Structures  
+Section: Arrays  
+Topic: Introduction
+
+### Architecture Rules
+
+1. Subcategory belongs to Category.
+2. Learning Path belongs to Subcategory.
+3. Subjects are reusable master records.
+4. One Subject can belong to multiple Learning Paths.
+5. Learning Path–Subject assignments must use existing mappings.
+6. Section belongs to the relevant Learning Path/Subject context.
+7. Topic belongs to Section.
+8. Question belongs to the selected valid learning context.
+9. Difficulty is a Question-level property.
+
+### Important
+
+Do not store duplicate Category/Subcategory relationships unnecessarily in the Question record.
+
+Derive them through the selected Learning Path.
+
+Do not create duplicate Subject master records.
+
+---
+
+## 4. Page Header and Layout
+
+### Breadcrumb
+
+`Practice Questions > Add Practice Question`
+
+Clicking Practice Questions navigates to:
+
+`/admin/questions`
+
+### Page Title
+
+**Add Practice Question**
+
+### Subtitle
+
+`Create a new practice question with options, answer(s) and explanation.`
+
+### Desktop Layout
+
+Use two columns.
+
+**Left Column:**
+
+1. Select Content Hierarchy
+2. Question Details
+3. Answer Options / Answer Configuration
+4. Explanation
+5. Form Actions
+
+**Right Column:**
+
+1. Question Preview
+2. Question Type Guide
+3. Key Guidelines
+
+### Visual Design
+
+Follow the attached screenshot:
+
+- Clean white/light background.
+- Rounded cards.
+- Thin blue-gray borders.
+- Blue numbered section indicators.
+- Consistent typography.
+- Compact inputs.
+- Blue primary action.
+- Existing Admin Sidebar.
+- Existing Admin Header.
+
+---
+
+## 5. Section 1 — Select Content Hierarchy
+
+Card Title:
+
+**1. Select Content Hierarchy**
+
+Description:
+
+`Choose the category, learning path, subject, section and topic for this question.`
+
+Display six dropdowns.
+
+### Row 1
+
+- Category *
+- Subcategory *
+- Learning Path *
+
+### Row 2
+
+- Subject *
+- Section *
+- Topic *
+
+### Default Values
+
+All selectors should initially display placeholders:
+
+- Select Category
+- Select Subcategory
+- Select Learning Path
+- Select Subject
+- Select Section
+- Select Topic
+
+Do not preselect the screenshot's example hierarchy unless a valid context was explicitly passed from another page.
+
+### Requirements
+
+- Use existing datasets.
+- Use stable IDs.
+- All six fields required.
+- Prevent invalid combinations.
+- Show helpful empty states.
+- Disable dependent selectors until their parent is selected.
+
+---
+
+## 6. Cascading Hierarchy Behavior
+
+### Category Change
+
+Reset:
+
+- Subcategory
+- Learning Path
+- Subject
+- Section
+- Topic
+
+### Subcategory Change
+
+Reset:
+
+- Learning Path
+- Subject
+- Section
+- Topic
+
+### Learning Path Change
+
+Reset:
+
+- Subject
+- Section
+- Topic
+
+### Subject Change
+
+Reset:
+
+- Section
+- Topic
+
+### Section Change
+
+Reset:
+
+- Topic
+
+### Topic Change
+
+Update the selected question context.
+
+### Validation
+
+Before saving, verify:
+
+- Selected Subcategory belongs to Category.
+- Selected Learning Path belongs to Subcategory.
+- Selected Subject is mapped to Learning Path.
+- Selected Section belongs to the selected context.
+- Selected Topic belongs to Section.
+
+### Important
+
+Changing hierarchy must not silently delete Question Text, Answer Options or Explanation.
+
+---
+
+## 7. Section 2 — Question Details
+
+Card Title:
+
+**2. Question Details**
+
+Fields:
+
+1. Question Type
+2. Difficulty Level
+3. Status
+4. Question Text
+
+### Layout
+
+First row: Three dropdowns.
+
+Second row: Full-width Question Text editor.
+
+---
+
+## 8. Question Type
+
+Label:
+
+**Question Type \***
+
+Default:
+
+**MCQ (Single Correct)**
+
+Supported types:
+
+1. MCQ (Single Correct)
+2. Multiple Select
+3. True / False
+4. Coding
+5. Output Based
+
+### Internal Values
+
+```typescript
+type PracticeQuestionType =
+  | "mcq"
+  | "multiple_select"
+  | "true_false"
+  | "coding"
+  | "output_based";
+```
+
+### Requirements
+
+- Selecting a type updates the Answer Configuration section.
+- Update the live Question Preview.
+- Preserve compatible entered values where possible.
+- Avoid carrying invalid answer configurations between types.
+- Do not silently overwrite previously entered data.
+
+---
+
+## 9. Difficulty Level
+
+Label:
+
+**Difficulty Level \***
+
+Options:
+
+- Beginner
+- Intermediate
+- Advanced
+
+Default:
+
+Beginner
+
+### Badge Colors
+
+- Beginner: Green
+- Intermediate: Amber
+- Advanced: Red
+
+### Requirements
+
+- Required.
+- Updates Question Preview.
+- Uses the same values as Practice Questions List.
+- Does not change Subject or Learning Path difficulty settings.
+
+---
+
+## 10. Question Status
+
+Label:
+
+**Status \***
+
+Options:
+
+- Draft
+- In Review
+- Published
+- Archived
+
+Default:
+
+Draft
+
+### Requirements
+
+- Required.
+- Updates Question Preview.
+- Reuse existing status badges.
+- UI-only status selection.
+- No backend publishing.
+
+---
+
+## 11. Question Text
+
+Label:
+
+**Question Text \***
+
+Placeholder:
+
+`Enter the question here...`
+
+### Requirements
+
+- Required.
+- Minimum 10 meaningful characters.
+- Maximum 500 characters.
+- Trim whitespace for validation.
+- Show live character counter.
+- Display inline errors.
+- Update Question Preview as the user types.
+- Preserve line breaks.
+- Support accessible text input.
+
+### Important
+
+For Coding and Output Based questions, a dedicated code field should handle code snippets rather than forcing code into plain Question Text.
+
+---
+
+## 12. Section 3 — Dynamic Answer Configuration
+
+The third section changes based on Question Type.
+
+### Default Card Title
+
+**3. Answer Options (MCQ)**
+
+The selected type determines:
+
+- Required fields.
+- Correct answer controls.
+- Validation.
+- Question Preview layout.
+
+Do not show MCQ option controls for Coding or Output Based questions.
+
+---
+
+## 13. MCQ — Single Correct Answer
+
+When Question Type is MCQ, display:
+
+**3. Answer Options (MCQ) \***
+
+### Default Options
+
+- Option A
+- Option B
+- Option C
+- Option D
+
+Each option contains:
+
+- Drag/reorder handle if functional.
+- Radio button for correct answer.
+- Option label.
+- Editable answer text.
+- Remove button where allowed.
+
+### Requirements
+
+- Minimum 2 options.
+- Maximum 6 options.
+- Default 4 options.
+- Each option must contain meaningful text.
+- Exactly one correct answer required.
+- Correct answer selection uses radio buttons.
+- Add Option button works.
+- Remove Option button works.
+- Prevent removing below the minimum.
+- Reorder controls must work if displayed.
+- Reassign visible labels A, B, C, D, etc. after reordering.
+- Store answer identity using stable option IDs, not visible labels or array indices.
+
+### Add Option
+
+Button:
+
+**+ Add Option**
+
+Append a new empty option until the maximum is reached.
+
+### Correct Answer
+
+Label:
+
+**Mark Correct Answer \***
+
+Helper:
+
+`Select the option that is the correct answer.`
+
+### Important
+
+Selecting an option as correct must update the Question Preview.
+
+---
+
+## 14. Multiple Select — Multiple Correct Answers
+
+When Question Type is Multiple Select, display:
+
+**3. Answer Options (Multiple Select) \***
+
+### Controls
+
+Use checkboxes instead of radio buttons.
+
+### Requirements
+
+- Minimum 3 options.
+- Maximum 6 options.
+- Default 4 options.
+- At least 2 correct answers.
+- At least 1 incorrect answer.
+- Every option must contain meaningful text.
+- Add and Remove work.
+- Correct selections update the preview.
+- Use stable option IDs.
+
+### Validation
+
+If fewer than two correct answers are selected:
+
+`Select at least two correct answers.`
+
+If every option is selected:
+
+`At least one option must remain incorrect.`
+
+---
+
+## 15. True / False Question
+
+When Question Type is True / False, display:
+
+**3. Correct Answer (True / False) \***
+
+### Options
+
+- True
+- False
+
+### Requirements
+
+- Exactly two fixed options.
+- No Add Option button.
+- No Remove Option button.
+- No reordering.
+- Exactly one correct answer.
+- Use radio buttons.
+- Update Question Preview.
+
+### Important
+
+The Question Text must contain a complete statement that can be judged True or False.
+
+Do not attempt to automatically determine factual correctness using AI.
+
+---
+
+## 16. Coding Question
+
+When Question Type is Coding, display:
+
+**3. Coding Question Configuration**
+
+### Fields
+
+1. Programming Language
+2. Starter Code
+3. Expected Solution / Reference Answer
+4. Optional Test Cases
+
+### Programming Language
+
+Examples:
+
+- JavaScript
+- TypeScript
+- Python
+- Java
+- C++
+- SQL
+
+Use existing supported languages where available.
+
+### Starter Code
+
+Multiline code editor.
+
+Example:
+
+```javascript
+function sumArray(numbers) {
+  // Write your solution here
+}
+```
+
+### Expected Solution
+
+Separate multiline editor for the reference solution.
+
+### Optional Test Cases
+
+Each test case may contain:
+
+- Input
+- Expected Output
+
+### Requirements
+
+- Programming Language required.
+- Question Text required.
+- Starter Code optional.
+- Reference Solution required for a complete question.
+- Support adding/removing test cases.
+- Preserve code formatting.
+- Do not execute submitted code.
+- Do not install a code execution engine.
+- Do not implement automatic grading.
+- Do not connect to external compilers.
+
+### Status Behavior
+
+A Coding question with incomplete reference content may remain a Draft if the existing content policy allows incomplete drafts.
+
+Published questions must satisfy all required validation.
+
+---
+
+## 17. Output Based Question
+
+When Question Type is Output Based, display:
+
+**3. Output Based Configuration**
+
+### Fields
+
+1. Programming Language
+2. Code Snippet
+3. Expected Output
+
+### Example
+
+Programming Language: JavaScript
+
+Code Snippet:
+
+```javascript
+console.log(typeof null);
+```
+
+Expected Output:
+
+```text
+object
+```
+
+### Requirements
+
+- Programming Language required.
+- Code Snippet required.
+- Expected Output required for a complete question.
+- Preserve code formatting.
+- Use a monospace code editor.
+- Show the code in Question Preview.
+- Do not execute code.
+- Do not automatically calculate the output.
+- Do not create fake code execution results.
+
+---
+
+## 18. Question Type Switching Behavior
+
+Changing Question Type must:
+
+1. Update the Answer Configuration section.
+2. Update the Question Preview.
+3. Preserve the Question Text.
+4. Preserve Difficulty.
+5. Preserve Status.
+6. Preserve Explanation.
+7. Preserve hierarchy selections.
+8. Preserve type-specific draft values within the current form session where practical.
+9. Validate only the active type's fields.
+10. Save only the active type's relevant answer configuration.
+
+### Example
+
+Admin enters MCQ options.
+
+Admin switches to Coding.
+
+Coding fields appear.
+
+Admin switches back to MCQ.
+
+Previously entered MCQ options should remain available until the form is canceled or submitted.
+
+Do not silently destroy user input.
+
+---
+
+## 19. Section 4 — Explanation
+
+Card Title:
+
+**4. Explanation (Optional)**
+
+### Placeholder
+
+`Explain why the answer is correct (e.g., concept, example or reference)...`
+
+### Requirements
+
+- Optional.
+- Maximum 1,000 characters of meaningful text.
+- Live character counter.
+- Reuse the existing rich text editor if suitable.
+- Preserve formatting.
+- Support basic paragraph and list formatting.
+- Store explanation in form state.
+- Update preview if an explanation preview is supported.
+
+### Toolbar
+
+Reuse existing functional controls:
+
+- Paragraph
+- Bold
+- Italic
+- Underline
+- Inline Code
+- Bullet List
+- Numbered List
+- Alignment
+- Insert Link
+- Expand Editor
+
+Do not display toolbar buttons that do nothing.
+
+Avoid unsafe unsanitized HTML.
+
+---
+
+## 20. Right Panel — Question Preview
+
+Card Title:
+
+**Question Preview**
+
+Create a live preview matching the screenshot.
+
+### Default State
+
+Display badges:
+
+- MCQ
+- Beginner
+- Draft
+
+Question placeholder:
+
+`Q. Your question will appear here...`
+
+Options:
+
+- A. Option A
+- B. Option B
+- C. Option C
+- D. Option D
+
+### Dynamic Behavior
+
+Update preview when:
+
+- Question Type changes.
+- Difficulty changes.
+- Status changes.
+- Question Text changes.
+- Answer Options change.
+- Options are added or removed.
+- Correct answer changes.
+- Code snippet changes.
+
+### Important
+
+The preview should resemble the learner-facing question format without modifying learner-facing pages.
+
+Do not reveal correct answers in the ordinary learner-style preview unless an explicit Admin-only answer-key toggle is provided.
+
+### Different Question Types
+
+**MCQ:** Radio options.
+
+**Multiple Select:** Checkbox options.
+
+**True / False:** True and False options.
+
+**Coding:** Question text, language badge and code preview.
+
+**Output Based:** Question text and code snippet.
+
+### Preview Requirements
+
+- Clearly marked as a preview.
+- No real submission or grading.
+- Responsive.
+- Accessible.
+- Consistent with existing design.
+
+---
+
+## 21. Right Panel — Question Type Guide
+
+Card Title:
+
+**Question Type Guide**
+
+Display five question types with short descriptions.
+
+### MCQ
+
+`Single correct answer (e.g., A, B, C, D).`
+
+### Multiple Select
+
+`More than one correct answer.`
+
+### True / False
+
+`Question with True or False answer.`
+
+### Coding
+
+`Programming question (code-based).`
+
+### Output Based
+
+`Predict the output of the given code.`
+
+### Requirements
+
+- Use appropriate icons.
+- Use compact rows.
+- Highlight the currently selected Question Type if consistent with the design.
+- Informational only.
+- Do not add unnecessary navigation.
+
+---
+
+## 22. Right Panel — Key Guidelines
+
+Card Title:
+
+**Key Guidelines**
+
+Display:
+
+1. Select the correct hierarchy (Category → Topic).
+2. Write a clear and concise question (max 500 characters).
+3. Add relevant answer options (2–6 options where applicable).
+4. Mark the correct answer(s).
+5. Provide a short explanation for better learning (optional).
+6. Choose an appropriate difficulty level.
+7. Set the initial status (Draft, In Review or Published).
+
+### Requirements
+
+- Use green check icons.
+- Keep text readable.
+- Match screenshot spacing.
+- Support Light/Dark mode.
+
+---
+
+## 23. Form Action Buttons
+
+At the bottom, display:
+
+### Back to Questions
+
+Navigate to:
+
+`/admin/questions`
+
+### Cancel
+
+Behavior:
+
+- Discard unsaved form state.
+- Navigate to `/admin/questions`.
+- Do not modify existing mock records.
+
+### Save Question
+
+Primary blue button with Save icon.
+
+### Requirements
+
+- Validate before saving.
+- Show inline errors.
+- Focus the first invalid field where practical.
+- Avoid duplicate submissions.
+- Show loading state only when an actual asynchronous action exists.
+- Preserve entered data when validation fails.
+
+---
+
+## 24. Validation Rules
+
+### Hierarchy
+
+All six selections required and relationships must be valid.
+
+### Question Type
+
+Required.
+
+### Difficulty
+
+Required.
+
+### Status
+
+Required.
+
+### Question Text
+
+- Minimum 10 meaningful characters.
+- Maximum 500 characters.
+
+### MCQ
+
+- 2–6 valid options.
+- Exactly one correct answer.
+
+### Multiple Select
+
+- 3–6 valid options.
+- At least two correct answers.
+- At least one incorrect answer.
+
+### True / False
+
+- Exactly one correct answer.
+
+### Coding
+
+- Language required.
+- Reference Solution required for a complete question.
+- Validate test case fields when supplied.
+
+### Output Based
+
+- Language required.
+- Code Snippet required.
+- Expected Output required for a complete question.
+
+### Explanation
+
+- Optional.
+- Maximum 1,000 characters.
+
+### Draft Handling
+
+If the existing Admin architecture permits incomplete Draft records, support draft-specific validation separately from Published/In Review validation.
+
+At minimum, require a valid hierarchy, Question Type and meaningful Question Text for saving a Draft.
+
+Do not allow incomplete questions to be Published.
+
+---
+
+## 25. Suggested TypeScript Models
+
+Reuse existing models where available.
+
+### Question Type
+
+```typescript
+type PracticeQuestionType =
+  | "mcq"
+  | "multiple_select"
+  | "true_false"
+  | "coding"
+  | "output_based";
+```
+
+### Difficulty
+
+```typescript
+type QuestionDifficulty =
+  | "beginner"
+  | "intermediate"
+  | "advanced";
+```
+
+### Status
+
+```typescript
+type ContentStatus =
+  | "draft"
+  | "in_review"
+  | "published"
+  | "archived";
+```
+
+### Answer Option
+
+```typescript
+interface QuestionOption {
+  id: string;
+  text: string;
+  isCorrect: boolean;
+}
+```
+
+### Coding Test Case
+
+```typescript
+interface CodingTestCase {
+  id: string;
+  input: string;
+  expectedOutput: string;
+}
+```
+
+### Add Practice Question Form
+
+```typescript
+interface AddPracticeQuestionForm {
+  categoryId: string;
+  subcategoryId: string;
+  learningPathId: string;
+  subjectId: string;
+  sectionId: string;
+  topicId: string;
+
+  questionType: PracticeQuestionType;
+  difficulty: QuestionDifficulty;
+  status: ContentStatus;
+
+  questionText: string;
+  explanation: string;
+
+  options: QuestionOption[];
+
+  programmingLanguage?: string;
+  starterCode?: string;
+  referenceSolution?: string;
+  testCases?: CodingTestCase[];
+
+  codeSnippet?: string;
+  expectedOutput?: string;
+}
+```
+
+### Important
+
+Category and Subcategory should be derived from Learning Path when constructing the persistent Question model.
+
+The form may maintain these values for cascading UI selection.
+
+Use stable IDs and valid relationships.
+
+Do not store incompatible answer configurations in the final Question record.
+
+---
+
+## 26. Mock Save Behavior
+
+This is a UI-first implementation.
+
+### On Valid Save
+
+If the existing application has a shared client-side mock data store:
+
+1. Generate a unique mock Question ID.
+2. Create the Question record.
+3. Store the selected hierarchy references.
+4. Store Question Type, Difficulty and Status.
+5. Store only relevant answer configuration.
+6. Store Explanation.
+7. Add the record to the mock store.
+8. Navigate to `/admin/questions` if consistent with the existing application.
+9. Display accurate UI-only feedback.
+
+### If No Shared Mock Store Exists
+
+- Validate the form.
+- Show a success-style validation message.
+- Do not claim permanent saving.
+
+Example:
+
+`Question validated successfully (UI demo — not saved permanently).`
+
+### Important
+
+Do not pretend data is stored in a database.
+
+Do not silently overwrite existing questions.
+
+---
+
+## 27. Integration with Practice Questions List
+
+Existing route:
+
+`/admin/questions`
+
+### Requirements
+
+- Connect the existing Add Question button to `/admin/questions/new`.
+- Preserve the existing Practice Questions List design.
+- Preserve existing search, filters and pagination.
+- Preserve List/Grid switching.
+- Preserve existing mock data.
+- Do not modify unrelated navigation.
+- Do not implement Edit Question in this task.
+
+### Future Route
+
+`/admin/questions/[questionId]`
+
+This will be implemented separately.
+
+---
+
+## 28. Responsive Design
+
+Support:
+
+- Desktop: 1440px+
+- Laptop: 1024px
+- Tablet: 768px
+- Mobile: 375px and 430px
+
+### Desktop
+
+Two-column layout:
+
+- Left: Form
+- Right: Preview and guides
+
+### Tablet
+
+Stack or proportionally resize columns.
+
+### Mobile
+
+Single-column layout.
+
+### Requirements
+
+- Hierarchy dropdowns wrap.
+- Question Details fields stack.
+- Answer Options remain readable.
+- Add/Remove controls remain accessible.
+- Rich text editor remains usable.
+- Preview card stacks below the form or follows existing mobile patterns.
+- Buttons remain accessible.
+- Avoid horizontal overflow.
+
+---
+
+## 29. Light and Dark Theme
+
+Reuse the existing application theme.
+
+### Requirements
+
+- Do not introduce a new theme system.
+- Use existing CSS variables and tokens.
+- Ensure form inputs work in both themes.
+- Ensure cards and borders have appropriate contrast.
+- Ensure status and difficulty badges remain readable.
+- Ensure code editors are usable in Dark Mode.
+- Preserve the existing theme toggle behavior.
+
+---
+
+## 30. Accessibility
+
+Implement:
+
+- Semantic headings.
+- Associated input labels.
+- Required field indicators.
+- Keyboard-operable dropdowns.
+- Accessible radio buttons.
+- Accessible checkboxes.
+- Visible focus states.
+- Screen-reader-friendly error messages.
+- Accessible option Add/Remove controls.
+- Accessible form actions.
+- Proper contrast.
+
+Do not rely only on color to indicate correctness or status.
+
+---
+
+## 31. UI-First Scope Restrictions
+
+DO NOT implement:
+
+- Backend APIs
+- Database integration
+- Authentication changes
+- Real publishing
+- Real question grading
+- Code execution
+- AI answer generation
+- AI correctness verification
+- Video uploads
+- File uploads
+- New global state architecture
+- New external editor dependencies without approval
+- Learner-facing changes
+- Edit Practice Question page
+- Interview Question management pages
+
+Only implement the requested Add Practice Question UI and minimal integration.
+
+---
+
+## 32. Functional Testing Checklist
+
+### Test 1 — Route
+
+Open `/admin/questions/new`.
+
+Verify the page loads correctly.
+
+### Test 2 — Sidebar
+
+Verify Practice Questions is highlighted.
+
+### Test 3 — Hierarchy
+
+Select Category → Subcategory → Learning Path → Subject → Section → Topic.
+
+Verify cascading behavior.
+
+### Test 4 — Invalid Hierarchy
+
+Change Category.
+
+Verify incompatible downstream selections reset.
+
+### Test 5 — Question Details
+
+Change Question Type, Difficulty and Status.
+
+Verify preview updates.
+
+### Test 6 — Question Text
+
+Enter text.
+
+Verify character counter and preview.
+
+### Test 7 — MCQ
+
+- Add options.
+- Remove options.
+- Select one correct answer.
+- Verify validation.
+
+### Test 8 — Multiple Select
+
+- Select multiple correct answers.
+- Verify at least two correct answers are required.
+- Verify at least one incorrect option remains.
+
+### Test 9 — True / False
+
+Verify fixed options and single correct answer.
+
+### Test 10 — Coding
+
+Verify language, code fields and test cases.
+
+### Test 11 — Output Based
+
+Verify code snippet and expected output.
+
+### Test 12 — Type Switching
+
+Switch between types and back.
+
+Verify entered values are preserved appropriately.
+
+### Test 13 — Explanation
+
+Enter formatted explanation.
+
+Verify content is retained.
+
+### Test 14 — Live Preview
+
+Verify preview updates for all five types.
+
+### Test 15 — Validation
+
+Try saving invalid form data.
+
+Verify inline errors.
+
+### Test 16 — Save
+
+Save a valid Question.
+
+Verify accurate UI-only feedback.
+
+### Test 17 — Cancel
+
+Verify unsaved changes are discarded.
+
+### Test 18 — Back Navigation
+
+Verify Back to Questions works.
+
+### Test 19 — Responsive
+
+Test desktop, tablet and mobile.
+
+### Test 20 — Theme
+
+Verify Light/Dark mode.
+
+### Test 21 — Existing Pages
+
+Verify all 15 completed Admin pages remain unchanged.
+
+### Test 22 — Learner Application
+
+Verify learner-facing pages remain unchanged.
+
+---
+
+## 33. Final Verification
+
+Before completing, confirm:
+
+- `/admin/questions/new` works.
+- Correct page header and breadcrumb.
+- Six hierarchy selectors work.
+- Cascading selections work.
+- Valid hierarchy relationships are enforced.
+- Five Question Types work.
+- Difficulty and Status selectors work.
+- Question Text validation works.
+- MCQ options work.
+- Multiple Select options work.
+- True / False works.
+- Coding configuration works.
+- Output Based configuration works.
+- Correct answer selection works.
+- Explanation editor works.
+- Live Preview works.
+- Question Type Guide renders.
+- Key Guidelines render.
+- Save validation works.
+- UI-only feedback is accurate.
+- Cancel works.
+- Back to Questions works.
+- Responsive design works.
+- Light/Dark mode works.
+- No TypeScript errors.
+- No build errors.
+- No unnecessary dependencies.
+- Existing completed pages remain unchanged.
+
+### Final Output Required
+
+Provide:
+
+1. Implementation summary.
+2. Created files.
+3. Modified files.
+4. Confirmation of five Question Types.
+5. Confirmation of hierarchy validation.
+6. Confirmation of live preview.
+7. Confirmation of answer validation.
+8. Confirmation of navigation integration.
+9. Confirmation that existing 15 pages remain unchanged.
+10. Pending limitations.
+
+**Implement ONLY Page 16 — Add Practice Question at `/admin/questions/new`. Do not implement the Edit Practice Question page yet.**
